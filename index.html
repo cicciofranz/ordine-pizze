@@ -56,6 +56,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
 <symbol id="i-near" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6a2 2 0 0 1-2-2 2 2 0 0 1 2-2h11v4"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M7 3v0"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
 <symbol id="art-oven" viewBox="0 0 240 160">
 <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -225,6 +226,25 @@ select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #dlg.on{display:grid}
 #dlg>div{background:var(--bg);border-radius:16px;padding:20px;max-width:400px}
 </style>
+<style>
+#tf{max-width:760px;margin:24px auto 32px;padding:0 16px}
+#tf a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+#tf a:hover{border-color:var(--red)}
+#tf .ico{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+#tf .ico .ic{width:26px;height:26px}
+#tf b{display:block;font-size:17px;line-height:1.25}
+#tf .go{background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600;white-space:nowrap}
+#tf small{display:block;color:var(--mut);font-size:13px;margin-top:6px;text-align:center}
+@media(max-width:480px){#tf a{grid-template-columns:auto minmax(0,1fr)}#tf .go{grid-column:1/-1;text-align:center}}
+</style>
+<aside id="tf" aria-label="Prenota un tavolo">
+<a id="tfLink" href="https://www.thefork.it/" target="_blank" rel="noopener sponsored">
+<span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg></span>
+<span><b>Stasera pizza al tavolo?</b><span class="mut">Trova e prenota un tavolo nella tua pizzeria preferita su TheFork.</span></span>
+<span class="go">Prenota su TheFork</span>
+</a>
+<small id="tfNote" hidden>Link affiliato: se prenoti da qui, l'app riceve una piccola commissione senza costi per te.</small>
+</aside>
 <div id="toast"></div>
 <div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
 
@@ -273,6 +293,9 @@ if(cur!=='it'){
 /* Chiave Google Maps (Maps JavaScript API + Places API New).
    Vuota = ricerca semplice senza stelle né telefono automatico. */
 const GOOGLE_MAPS_KEY = "";
+
+/* Link di affiliazione TheFork (da Awin). Vuoto = link normale al sito TheFork. */
+const THEFORK_LINK = "";
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDVmG1VOSChW64iGTETGDIthAKZiJ-kjYM",
@@ -625,6 +648,8 @@ function saveDraft(){if($('#home').hidden)return;LS.set('pz-draft',{v:DRAFT.map(
 function loadDraft(){const d=LS.get('pz-draft',null);if(!d||!Array.isArray(d.v))return;DRAFT.forEach((id,i)=>{if(d.v[i]!=null&&d.v[i]!=='')$(id).value=d.v[i]});if(d.picked&&d.picked.name===$('#nPlace').value){pick(d.picked);$('#nPhone').value=d.v[2]||''}hideSug()}
 DRAFT.forEach(id=>$(id).addEventListener('change',saveDraft));
 addEventListener('pagehide',saveDraft);
+
+if(/^https:\/\//.test(THEFORK_LINK)){$('#tfLink').href=THEFORK_LINK;$('#tfNote').hidden=false}
 
 /* ---------- pagamenti ---------- */
 const clean=(v,re)=>String(v||'').trim().replace(re,'').replace(/^@/,'').replace(/\/.*$/,'');
