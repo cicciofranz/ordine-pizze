@@ -334,7 +334,8 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div id="toast"></div>
 <div id="ren" class="rdlg" role="dialog" aria-modal="true" aria-labelledby="renT"><div><p id="renT" style="margin-top:0;font-weight:600">Rinomina la sessione</p><input id="renIn" maxlength="60" aria-label="Nuovo nome"><p class="mut" id="renNote" style="margin:8px 0 0"></p><div class="acts"><button class="sec" id="renNo">Annulla</button><button class="pri" id="renOk">Salva</button></div></div></div>
 <style>.rdlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:8}.rdlg.on{display:grid}.rdlg>div{background:var(--bg);border-radius:16px;padding:20px;max-width:400px;width:100%}
-.mact{display:flex;gap:6px;align-items:center}.mact .ren{min-height:44px;padding:0 12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-size:14px}</style>
+.mact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center}.mact .rm{color:var(--acc)}
+@media(max-width:520px){#mine .ord{grid-template-columns:minmax(0,1fr)}#mine .ord>span:empty{display:none}#mine .mact{justify-content:flex-start}#mine .mact>*{flex:1 1 0}}.mact .ren{min-height:44px;padding:0 12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-size:14px}</style>
 <div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
 
 <style>
@@ -471,7 +472,7 @@ function showLanding(){
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   const m=mine();
-  $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><span class="mact"><button class="ren" data-ren="${esc(x.id)}" aria-label="Rinomina ${esc(x.title)}">Rinomina</button><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></span></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+  $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><span class="mact"><button class="ren" data-ren="${esc(x.id)}" aria-label="Rinomina ${esc(x.title)}">Rinomina</button><button class="ren rm" data-rm="${esc(x.id)}" aria-label="Elimina ${esc(x.title)}">Elimina</button><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></span></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
 }
 $('#tiles').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){e.preventDefault();go(null,a.dataset.cat)}});
 document.querySelectorAll('.toLanding').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(null)}));
@@ -491,6 +492,12 @@ $('#mine').addEventListener('click',async e=>{
     if(!nt||nt===x.title)return;
     if(x.owner){try{await S.update(id,{title:nt})}catch(err){toast('Nome non salvato: controlla la connessione');return}}
     LS.set('pz-mine',mine().map(y=>y.id===id?{...y,title:nt,local:!x.owner}:y));showLanding();toast('Sessione rinominata');return}
+  const rm=e.target.closest('[data-rm]');
+  if(rm){const id=rm.dataset.rm,x=mine().find(y=>y.id===id);if(!x)return;
+    if(x.owner){if(!await ask(`Eliminare definitivamente "${x.title}" e tutti i suoi ordini? Il link smetterà di funzionare per tutti.`))return;
+      try{await S.remove(id)}catch(err){toast('Eliminazione non riuscita: controlla la connessione');return}}
+    else if(!await ask(`Togliere "${x.title}" dalle tue sessioni? L'ordine resta attivo per gli altri e potrai riaprirlo dal link.`))return;
+    forget(id);showLanding();toast(x.owner?'Sessione eliminata':'Sessione tolta dall\'elenco');return}
   const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 function askName(v,note){return new Promise(res=>{const d=$('#ren'),i=$('#renIn');i.value=v;$('#renNote').textContent=note;d.classList.add('on');i.focus();i.select();
   const done=val=>{d.classList.remove('on');$('#renOk').onclick=$('#renNo').onclick=i.onkeydown=null;res(val)};
