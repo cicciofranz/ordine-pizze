@@ -112,7 +112,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 
 <!-- ===== PAGINA INIZIALE ===== -->
 <div id="landing" hidden>
-<header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
+<header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo WhatsApp: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
 <main>
 <style>
 #tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
@@ -134,7 +134,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <div id="home" hidden>
 <header><div>
 <div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" class="toLanding">‹ Home</a></div>
-<div class="hd"><div><h1 id="cTitle" translate="no">Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use id="cArt" href="#art-pizza"/></svg></div></div></header>
+<div class="hd"><div><h1 id="cTitle" translate="no">Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo WhatsApp, ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use id="cArt" href="#art-pizza"/></svg></div></div></header>
 <main>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
 <h2><svg class="ic" aria-hidden="true"><use class="ic1" href="#i-oven"/></svg>Nuovo ordine</h2>
@@ -606,7 +606,7 @@ function renderCart(){
 function renderOrders(){
   if(!sess)return;
   let n=0,t=0,miss=0;
-  const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#${ICONS[CAT][2]}"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
+  const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#${ICONS[CAT][2]}"/></svg>Nessun ordine ancora. Manda il link nel gruppo WhatsApp.</p>';
   $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
     const canDel=isOwner()||(o.uid===S.uid&&isOpen()),canEd=o.uid===S.uid&&isOpen();
     return `<div class="ord${editing&&editing.id===o.id?' editing':''}"><div translate="no"><b>${esc(o.name)}</b><span class="mut">${esc(itemsTxt(o))}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span><span class="oa">${canEd?`<button class="edit" data-ed="${esc(o.id)}">Modifica</button>`:''}${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:''}</span></div>`}).join(''):empty;
