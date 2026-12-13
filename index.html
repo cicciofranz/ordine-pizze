@@ -536,6 +536,8 @@ function pzLines(){
   return ['',`*Pizzeria:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
 }
 
+if(!GOOGLE_MAPS_KEY){$('#nPhone').placeholder='Es. 0586 123456';$('#nPlace').placeholder='Es. Da Gennaro';$('#near').lastChild.textContent='Cerca pizzerie qui vicino su Google Maps'}
+
 /* ---------- pagamenti ---------- */
 const clean=(v,re)=>String(v||'').trim().replace(re,'').replace(/^@/,'').replace(/\/.*$/,'');
 const ibanFmt=v=>String(v||'').replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
