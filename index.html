@@ -52,6 +52,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11.5V4h7.5L21 14.5 13.5 22z"/><circle cx="7.5" cy="8" r="1.4"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2 2 0 0 1-2 2C9.9 19 4.9 14 4.5 5.6A2 2 0 0 1 5 3.5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-near" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
 <symbol id="art-oven" viewBox="0 0 240 160">
 <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +82,25 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>Nuovo ordine</h2>
 <label for="nTitle">Nome della serata</label><input id="nTitle" value="Pizza di stasera" maxlength="60">
-<label for="nPlace">Pizzeria (facoltativo)</label><input id="nPlace" maxlength="60" placeholder="Es. Da Gennaro">
+<style>
+.ps{position:relative}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--bg);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;z-index:5;max-height:360px;overflow:auto}
+#sug button,.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;color:var(--ink);font-weight:400;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px}
+#sug button:hover,#sug button:focus-visible{background:var(--redk)}
+#sug b,.pz b{font-weight:600}
+.stars{color:var(--red);font-size:14px;white-space:nowrap}
+.addr{grid-column:1/-1;color:var(--mut);font-size:14px}
+.pz{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.pz .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.pz .acts{margin-top:10px}.pz .acts>*{flex:1 1 160px}
+.pz .btn .ic,#near .ic{width:20px;height:20px}
+#near{margin-top:8px;width:100%}
+</style>
+<label for="nPlace">Pizzeria (facoltativo)</label>
+<div class="ps"><input id="nPlace" maxlength="80" placeholder="Scrivi il nome della pizzeria" autocomplete="off" role="combobox" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox" hidden></div></div>
+<button class="sec" id="near" type="button"><svg class="ic" aria-hidden="true"><use href="#i-near"/></svg>Cerca pizzerie qui vicino</button>
+<div id="picked"></div>
+<label for="nPhone">Telefono pizzeria (più numeri separati da virgola)</label><input id="nPhone" type="tel" maxlength="80" placeholder="Si compila da solo se scegli da Google Maps">
 <label for="nTime">Ritiro alle (facoltativo)</label><input id="nTime" type="time">
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Menù e prezzi</summary>
 <p class="mut">Una pizza per riga: nome; prezzo. I prezzi di partenza sono di esempio. Il prezzo si può lasciare vuoto.</p>
@@ -101,6 +122,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 </div></header>
 <main>
 <p class="note" id="arch" hidden>Questa sessione è archiviata: puoi consultarla ma non si possono più aggiungere ordini.</p>
+<div id="pzCard" hidden></div>
 <p class="note" id="gone" hidden>Questa sessione non esiste più o il link è sbagliato.</p>
 
 <style>
@@ -181,6 +203,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
    (Console Firebase › Impostazioni progetto › Le tue app › Web).
    Se resta null, l'app gira in modalità demo (solo questo dispositivo).
    ============================================================ */
+/* Chiave Google Maps (Maps JavaScript API + Places API New).
+   Vuota = ricerca semplice senza stelle né telefono automatico. */
+const GOOGLE_MAPS_KEY = "";
+
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDVmG1VOSChW64iGTETGDIthAKZiJ-kjYM",
   authDomain: "stasera-pizza.firebaseapp.com",
@@ -261,8 +287,9 @@ $('#create').addEventListener('click',async()=>{
   const title=$('#nTitle').value.trim()||'Pizza';
   $('#create').disabled=true;
   try{
-    const id=await S.create({title,place:$('#nPlace').value.trim().slice(0,60),time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),menu:menuArr,prices});
-    remember(id,title,true);go(id);toast('Sessione creata: ora invita il gruppo');
+    const pz=pizzeriaData();
+    const id=await S.create({title,place:pz?pz.name:'',pizzeria:pz,time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),menu:menuArr,prices});
+    remember(id,title,true);clearPick();$('#nPlace').value='';$('#nPhone').value='';go(id);toast('Sessione creata: ora invita il gruppo');
   }catch(e){toast('Creazione non riuscita: controlla la connessione')}
   $('#create').disabled=false;
 });
@@ -291,7 +318,8 @@ function renderSess(){
   document.title=sess.title+' · Stasera Pizza?';
   $('#sTitle').textContent=sess.title;
   $('#sSub').textContent=[sess.place,sess.time&&'ritiro alle '+sess.time].filter(Boolean).join(' · ');
-  $('#invite').href=wa(`🍕 ${sess.title}: aggiungi qui le tue pizze\n${linkOf(sid)}`);
+  $('#invite').href=wa(`🍕 ${sess.title}${sess.place?' da '+sess.place:''}: aggiungi qui le tue pizze\n${linkOf(sid)}`);
+  renderPz();
   $('#arch').hidden=isOpen();$('#orderBox').hidden=!isOpen();
   $('#ownerBox').hidden=!isOwner();
   $('#archive').textContent=isOpen()?'Archivia (chiudi gli ordini)':'Riapri la sessione';
@@ -341,10 +369,11 @@ function summary(){
   if(!orders.length)return '';
   const agg=new Map();let n=0,t=0,miss=0;
   orders.forEach(o=>o.items.forEach(i=>{const lbl=nameOf(i.k)+(i.note?' — '+i.note:'');agg.set(lbl,(agg.get(lbl)||0)+i.q);n+=i.q;const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q}));
-  const head=[sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
+  const head=[sess.pizzeria?'':sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
   return [`🍕 *${sess.title}* — riepilogo`,head,`${n} pizze · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} pizze senza prezzo)`:''}`,'','*Da ordinare in pizzeria*',
     ...[...agg].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([l,q])=>`${q}× ${l}`),'','*Quanto paga ciascuno*',
-    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}`})].filter((l,i)=>l!==''||i>2).join('\n');
+    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}`}),
+    ...pzLines()].filter((l,i)=>l!==''||i>2).join('\n');
 }
 
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)addToCart(b.dataset.k,nameOf(b.dataset.k))});
@@ -392,6 +421,89 @@ $('#delete').addEventListener('click',async()=>{
   if(!await ask('Eliminare definitivamente la sessione e tutti gli ordini? Il link smetterà di funzionare.'))return;
   try{unsub.forEach(u=>u&&u());unsub=[];await S.remove(sid);forget(sid);toast('Sessione eliminata');go(null)}catch(e){toast('Eliminazione non riuscita')}
 });
+
+/* ---------- pizzeria: Google Maps ---------- */
+const FIELDS=['id','displayName','formattedAddress','rating','userRatingCount','nationalPhoneNumber','internationalPhoneNumber','googleMapsURI','location'];
+let gm=null,picked=null,myLoc=null,seq=0,results=[];
+function maps(){
+  if(!GOOGLE_MAPS_KEY)return Promise.resolve(null);
+  if(!gm)gm=new Promise((res,rej)=>{window.__gmcb=()=>google.maps.importLibrary('places').then(res,rej);
+    const sc=document.createElement('script');
+    sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_MAPS_KEY)+'&v=weekly&loading=async&language=it&region=IT&callback=__gmcb';
+    sc.async=true;sc.onerror=()=>{gm=null;rej(new Error('maps'))};document.head.append(sc)});
+  return gm;
+}
+const plain=p=>({id:p.id||'',name:p.displayName||'',address:p.formattedAddress||'',rating:p.rating??null,count:p.userRatingCount??0,
+  phones:[p.nationalPhoneNumber].filter(Boolean),phoneIntl:p.internationalPhoneNumber||'',maps:p.googleMapsURI||'',
+  lat:p.location?p.location.lat():null,lng:p.location?p.location.lng():null});
+const fmtN=n=>Number(n).toLocaleString('it-IT');
+const starTxt=p=>p.rating==null?'':`★ ${String(p.rating.toFixed(1)).replace('.',',')} (${fmtN(p.count)})`;
+function km(p){if(!myLoc||p.lat==null)return '';const R=6371,r=x=>x*Math.PI/180,dl=r(p.lat-myLoc.lat),dn=r(p.lng-myLoc.lng);
+  const a=Math.sin(dl/2)**2+Math.cos(r(myLoc.lat))*Math.cos(r(p.lat))*Math.sin(dn/2)**2,d=2*R*Math.asin(Math.sqrt(a));
+  return d<1?Math.round(d*1000)+' m':String(d.toFixed(1)).replace('.',',')+' km'}
+const mapsUrl=p=>p.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.name+' '+(p.address||'')).trim())+(p.id?'&query_place_id='+encodeURIComponent(p.id):''));
+const telHref=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
+
+function showSug(list,label){
+  results=list;const box=$('#sug');
+  if(!list.length){box.innerHTML=`<p class="mut" style="padding:10px 12px;margin:0">${esc(label||'Nessuna pizzeria trovata')}</p>`}
+  else box.innerHTML=list.map((p,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc([km(p),p.address].filter(Boolean).join(' · '))}</span></button>`).join('');
+  box.hidden=false;$('#nPlace').setAttribute('aria-expanded','true');
+}
+function hideSug(){$('#sug').hidden=true;$('#nPlace').setAttribute('aria-expanded','false')}
+function pick(p){
+  picked=p;hideSug();$('#nPlace').value=p.name;$('#nPhone').value=p.phones.join(', ');
+  $('#picked').innerHTML=`<div class="pz"><div class="top"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia pizzeria</button></div></div>`;
+}
+function clearPick(){picked=null;$('#picked').innerHTML=''}
+function pizzeriaData(){
+  const name=$('#nPlace').value.trim().slice(0,80);if(!name)return null;
+  const phones=$('#nPhone').value.split(/[,;\/]+/).map(x=>x.trim()).filter(Boolean).slice(0,4);
+  const base=picked&&picked.name===name?picked:{id:'',name,address:'',rating:null,count:0,maps:''};
+  return {id:base.id,name,address:base.address,rating:base.rating,count:base.count,phones,maps:mapsUrl(base)};
+}
+let tq;
+$('#nPlace').addEventListener('input',e=>{
+  if(picked&&e.target.value!==picked.name)clearPick();
+  clearTimeout(tq);const q=e.target.value.trim();
+  if(q.length<3||!GOOGLE_MAPS_KEY){hideSug();return}
+  tq=setTimeout(async()=>{const my=++seq;
+    try{const P=await maps();const req={textQuery:q,fields:FIELDS,maxResultCount:6,language:'it',region:'it'};
+      if(myLoc)req.locationBias={center:myLoc,radius:20000};
+      const {places}=await P.Place.searchByText(req);if(my===seq)showSug(places.map(plain))}
+    catch(err){if(my===seq)showSug([],'Ricerca Google non disponibile: scrivi il nome a mano')}},500);
+});
+$('#nPlace').addEventListener('keydown',e=>{if(e.key==='Escape')hideSug();if(e.key==='ArrowDown'){const b=$('#sug button');if(b){e.preventDefault();b.focus()}}});
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(results[+b.dataset.i])});
+$('#sug').addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;if(e.key==='ArrowDown'){e.preventDefault();b.nextElementSibling?.focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||$('#nPlace')).focus()}if(e.key==='Escape'){hideSug();$('#nPlace').focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.ps'))hideSug();if(e.target.id==='unpick'){clearPick();$('#nPlace').value='';$('#nPhone').value='';$('#nPlace').focus()}});
+$('#near').addEventListener('click',async()=>{
+  if(!GOOGLE_MAPS_KEY){window.open('https://www.google.com/maps/search/pizzeria/','_blank','noopener');return}
+  if(!navigator.geolocation){toast('Posizione non disponibile su questo dispositivo');return}
+  $('#near').disabled=true;showSug([],'Cerco le pizzerie vicino a te…');
+  try{
+    const pos=await new Promise((r,j)=>navigator.geolocation.getCurrentPosition(r,j,{timeout:12000,maximumAge:300000}));
+    myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    const P=await maps();
+    let {places}=await P.Place.searchNearby({fields:FIELDS,locationRestriction:{center:myLoc,radius:4000},includedPrimaryTypes:['pizza_restaurant'],maxResultCount:10,language:'it',region:'it'});
+    if(!places.length)({places}=await P.Place.searchByText({textQuery:'pizzeria',fields:FIELDS,maxResultCount:10,locationBias:{center:myLoc,radius:5000},language:'it',region:'it'}));
+    showSug(places.map(plain),'Nessuna pizzeria nei dintorni');
+  }catch(err){showSug([],err&&err.code===1?'Hai negato l\'accesso alla posizione':'Ricerca nei dintorni non riuscita')}
+  $('#near').disabled=false;
+});
+
+function renderPz(){
+  const p=sess.pizzeria,box=$('#pzCard');
+  if(!p||!p.name){box.hidden=true;return}
+  box.hidden=false;
+  box.innerHTML=`<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>La pizzeria</h2><div class="pz" style="margin-top:0"><div class="top"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address||'')}</span></div>
+  <div class="acts">${(p.phones||[]).map(n=>`<a class="btn wa" href="${esc(telHref(n))}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>${esc(n)}</a>`).join('')}
+  <a class="btn sec" href="${esc(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Apri in Google Maps</a></div></div>`;
+}
+function pzLines(){
+  const p=sess.pizzeria;if(!p||!p.name)return [];
+  return ['',`*Pizzeria:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
+}
 
 /* ---------- navigazione ---------- */
 function go(id){

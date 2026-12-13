@@ -49,3 +49,15 @@ In Firebase apri **Authentication › Impostazioni › Domini autorizzati** e ag
 - **Solo tu**, che hai creato la sessione, puoi archiviarla (gli ordini si chiudono e la lista resta leggibile; puoi riaprirla) oppure eliminarla del tutto.
 
 Nota: il ruolo di "creatore" è legato al browser con cui hai creato la sessione. Se gestisci gli ordini sempre dallo stesso telefono, non ci sono problemi.
+
+## 5. Pizzerie da Google Maps (facoltativo)
+Serve per avere i suggerimenti con le stelle, la ricerca "qui vicino", il telefono e il link Maps compilati da soli. Senza chiave l'app funziona lo stesso: il nome e il telefono si scrivono a mano e "Cerca pizzerie qui vicino" apre Google Maps.
+
+1. Vai su https://console.cloud.google.com e in alto scegli il progetto **stasera-pizza**, che è lo stesso di Firebase.
+2. Apri **Fatturazione** e collega un account di fatturazione. Google chiede la carta, ma ogni mese ci sono richieste gratuite: con l'uso tra amici non si paga nulla.
+3. Apri **API e servizi › Libreria** e abilita **Maps JavaScript API** e **Places API (New)**.
+4. Apri **API e servizi › Credenziali** e scegli **Crea credenziali › Chiave API**. Poi modifica la chiave:
+   - in "Restrizioni delle applicazioni" scegli **Siti web** e aggiungi `https://cicciofranz.github.io/*`;
+   - in "Restrizioni API" scegli **Limita chiave** e seleziona le due API del punto 3.
+5. Per stare tranquillo, in **API e servizi › Places API (New) › Quote** imposta un limite giornaliero basso (per esempio 50 richieste al giorno) e in **Fatturazione › Budget e avvisi** crea un avviso a 1 €.
+6. Copia la chiave in `index.html` nella riga `const GOOGLE_MAPS_KEY = "";`, oppure mandala a Claude.
