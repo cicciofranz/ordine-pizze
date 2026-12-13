@@ -143,7 +143,14 @@ header .wa{background:var(--ok);color:#fff}
    (Console Firebase › Impostazioni progetto › Le tue app › Web).
    Se resta null, l'app gira in modalità demo (solo questo dispositivo).
    ============================================================ */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDVmG1VOSChW64iGTETGDIthAKZiJ-kjYM",
+  authDomain: "stasera-pizza.firebaseapp.com",
+  projectId: "stasera-pizza",
+  storageBucket: "stasera-pizza.firebasestorage.app",
+  messagingSenderId: "1000465496533",
+  appId: "1:1000465496533:web:1317ab18ef20b812b4a55c"
+};
 
 const MENU0=[["Margherita",6],["Marinara",5],["Diavola",7],["Capricciosa",8],["Prosciutto e funghi",7.5],["Quattro formaggi",8],["Napoli",7],["Tonno e cipolla",7.5],["Vegetariana",7.5],["Wurstel e patatine",7.5],["Bufala",9],["Calzone",8]];
 const $=s=>document.querySelector(s);
