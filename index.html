@@ -62,6 +62,17 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <symbol id="i-near" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6a2 2 0 0 1-2-2 2 2 0 0 1 2-2h11v4"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
 <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M7 3v0"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
+<symbol id="i-maki" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-chop" viewBox="0 0 24 24"><path d="M6 3l9 14M10 3l8 13"/><path d="M3 19h18"/><path d="M5 19c0-2.5 3-3.5 7-3.5s7 1 7 3.5"/></symbol>
+<symbol id="i-nigiri" viewBox="0 0 24 24"><rect x="4" y="12" width="16" height="7" rx="3.5"/><path d="M3 12.5c1.5-4.5 16.5-5 18-.5.3 1-.6 1.5-1.8 1.5H4.6c-1.2 0-1.9-.3-1.6-1z"/><path d="M9 9l1.5 3M13 8.5l1.5 3.5"/></symbol>
+<symbol id="i-rollpin" viewBox="0 0 24 24"><rect x="6" y="9.5" width="12" height="5" rx="2.5" transform="rotate(-30 12 12)"/><path d="M3 17.5l3-1.7M18 8.2l3-1.7"/></symbol>
+<symbol id="i-piada" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M5 17q2-1.5 4 0t4 0t4 0t3 0"/><circle cx="10" cy="12" r=".7"/><circle cx="14" cy="11" r=".7"/></symbol>
+<symbol id="i-rotolo" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="8" rx="4"/><ellipse cx="16.5" cy="12" rx="3.5" ry="4"/><ellipse cx="16.5" cy="12" rx="1.5" ry="1.8"/></symbol>
+<symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 10c0-4 16-4 16 0z"/><path d="M3.5 13q1.4-1.4 2.8 0t2.8 0t2.8 0t2.8 0t2.8 0t2.8 0"/><rect x="4" y="14.5" width="16" height="2.5" rx="1.2"/><path d="M4.5 19h15"/></symbol>
+<symbol id="i-fries" viewBox="0 0 24 24"><path d="M6 11h12l-1.6 10H7.6z"/><path d="M8 11 7 3.5M10.5 11 10 3M13.5 11l.5-8M16 11l1-7"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M6.5 7h11l-1.5 14H8z"/><path d="M5.5 7h13"/><path d="M13 7l2-4.5"/></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18c0 5-4 8-9 8s-9-3-9-8z"/><path d="M7 12c.5-2 2-3 3.5-2M12 12c.5-2.5 3-3 4.5-1M15.5 6 20 2.5M14 5l4.5-3.5"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-5 10-6 14-1l4-3v8l-4-3c-4 5-11 4-14-1z"/><circle cx="8" cy="11" r=".8"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
 <symbol id="art-sushi" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><path d="M28 130h150v10H28z"/><path d="M44 140v8M162 140v8"/>
 <rect x="44" y="104" width="46" height="22" rx="11"/><path d="M38 106c4-16 54-18 58-4 1 5-2 7-7 7H46c-5 0-9-1-8-3z" fill="currentColor" fill-opacity=".22"/><path d="M52 98l6 10M64 96l6 12M76 96l6 12" opacity=".6"/>
@@ -122,11 +133,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <!-- ===== NUOVO ORDINE (per categoria) ===== -->
 <div id="home" hidden>
 <header><div>
-<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" class="toLanding">‹ Tutte le scelte</a></div>
+<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" class="toLanding">‹ Home</a></div>
 <div class="hd"><div><h1 id="cTitle" translate="no">Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use id="cArt" href="#art-pizza"/></svg></div></div></header>
 <main>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
-<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>Nuovo ordine</h2>
+<h2><svg class="ic" aria-hidden="true"><use class="ic1" href="#i-oven"/></svg>Nuovo ordine</h2>
 <label for="nTitle">Nome della serata</label><input id="nTitle" value="" maxlength="60">
 <style>
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
@@ -169,7 +180,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .brand a:hover{text-decoration:underline}
 #sTitle{font-size:clamp(26px,6.5vw,40px)}
 </style>
-<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" id="back">‹ Le mie sessioni</a></div>
+<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" id="back">‹ Home</a></div>
 <div class="hd"><div><h1 id="sTitle" translate="no">…</h1><div class="sub" id="sSub" translate="no"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use id="sArt" href="#art-pizza"/></svg></div>
 <div id="stats"><span><b id="sN">0</b><span id="sUnit">pizze</span></span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
@@ -203,7 +214,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 #custom button{grid-column:1/-1}
 </style>
 <section id="orderBox">
-<h2><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg>Il tuo ordine</h2>
+<h2><svg class="ic" aria-hidden="true"><use class="ic2" href="#i-hat"/></svg>Il tuo ordine</h2>
 <label for="who">Il tuo nome</label><input id="who" placeholder="Es. Marco" maxlength="40" autocomplete="given-name">
 <div id="mtools"><select id="brandSel" aria-label="Catena" hidden></select><input id="mq" type="search" placeholder="Cerca nel menu" aria-label="Cerca nel menu"></div>
 <p class="mut" style="margin:0 0 8px">Tocca un prodotto per aggiungerlo; tocca la <b>i</b> per vedere illustrazione e ingredienti.</p>
@@ -222,7 +233,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .del{min-height:40px;min-width:40px;padding:0;background:transparent;color:var(--mut);font-size:22px}
 .tbd{color:var(--acc);font-weight:600}
 </style>
-<h2><svg class="ic" aria-hidden="true"><use href="#i-peel"/></svg>Ordini raccolti</h2>
+<h2><svg class="ic" aria-hidden="true"><use class="ic3" href="#i-peel"/></svg>Ordini raccolti</h2>
 <div id="orders"><p class="mut">Nessun ordine ancora.</p></div>
 
 <style>
@@ -396,12 +407,16 @@ const F=window.FOOD;
 let CAT='pizza';
 const C=()=>F.CATS[CAT];
 const TH={pizza:['#d7261e','#fff'],sushi:['#1f2a44','#fff'],piadina:['#0f766e','#fff'],hamburger:['#f2b705','#1d1716'],poke:['#0b6fa4','#fff']};
+const ICONS={pizza:['i-oven','i-hat','i-peel'],sushi:['i-maki','i-chop','i-nigiri'],piadina:['i-rollpin','i-piada','i-rotolo'],hamburger:['i-fries','i-burger','i-cup'],poke:['i-bowl','i-chop','i-fish']};
+const FAV=e=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${e}</text></svg>`);
+function setFav(e){const l=document.querySelector('link[rel=icon]');if(l)l.href=FAV(e)}
 const NEAR={pizza:'pizzerie',sushi:'ristoranti di sushi',piadina:'piadinerie',hamburger:'hamburgerie',poke:'pokerie'};
 function setCat(c){
   CAT=F.CATS[c]?c:'pizza';const d=C();document.documentElement.dataset.cat=CAT;
   $('#cTitle').textContent=d.t;$('#cArt').setAttribute('href','#art-'+CAT);$('#sArt').setAttribute('href','#art-'+CAT);
   $('#lPlace').textContent=d.place+' (facoltativo)';$('#sUnit').textContent=d.unit;
   $('#tfT').textContent=`Stasera ${d.short} al tavolo?`;
+  ICONS[CAT].forEach((h,i)=>document.querySelectorAll('.ic'+(i+1)).forEach(u=>u.setAttribute('href','#'+h)));setFav(d.e);
   $('#near').lastChild.textContent=`Cerca ${NEAR[CAT]} qui vicino${GOOGLE_MAPS_KEY?'':' su Google Maps'}`;
 }
 
@@ -449,7 +464,7 @@ function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 
 /* ---------- HOME ---------- */
 function showLanding(){
-  CAT='pizza';document.documentElement.dataset.cat='home';$('#tfT').textContent='Stasera al ristorante?';
+  CAT='pizza';document.documentElement.dataset.cat='home';setFav('🍽️');$('#tfT').textContent='Stasera al ristorante?';
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   const m=mine();
@@ -570,7 +585,7 @@ function renderCart(){
 function renderOrders(){
   if(!sess)return;
   let n=0,t=0,miss=0;
-  const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#i-peel"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
+  const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#${ICONS[CAT][2]}"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
   $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
     const canDel=isOwner()||(o.uid===S.uid&&isOpen()),canEd=o.uid===S.uid&&isOpen();
     return `<div class="ord${editing&&editing.id===o.id?' editing':''}"><div translate="no"><b>${esc(o.name)}</b><span class="mut">${esc(itemsTxt(o))}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span><span class="oa">${canEd?`<button class="edit" data-ed="${esc(o.id)}">Modifica</button>`:''}${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:''}</span></div>`}).join(''):empty;
