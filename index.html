@@ -190,6 +190,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .me{background:var(--redk);border-radius:14px;padding:14px;margin:8px 0}
 .me b{font-size:28px;display:block;line-height:1.1}
 #payForm input{margin-bottom:2px}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
+select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pmr{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin-top:10px}
+.pmr .hdr{display:flex;justify-content:space-between;align-items:center}
+.pmr .hdr b{font-weight:600}
 </style>
 <section id="payBox" hidden>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Pagamenti</h2>
@@ -202,12 +207,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <h2><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Gestione sessione</h2>
 <p class="mut">Questa parte la vedi solo tu, che hai creato la sessione.</p>
 <details id="payForm"><summary style="cursor:pointer;font-weight:600">Come vuoi ricevere i soldi</summary>
-<p class="mut">Compila solo quello che usi. Questi dati saranno visibili a chiunque abbia il link dell'ordine.</p>
-<label for="pSat">Satispay: numero di telefono</label><input id="pSat" type="tel" maxlength="20" placeholder="Es. 333 1234567">
-<label for="pPP">PayPal.me: nome utente</label><input id="pPP" maxlength="40" placeholder="Es. franzrossi (da paypal.me/franzrossi)">
-<label for="pRev">Revolut: nome utente (Revtag)</label><input id="pRev" maxlength="40" placeholder="Es. franzr (da revolut.me/franzr)">
-<label for="pIban">IBAN</label><input id="pIban" maxlength="42" placeholder="IT00 X000 0000 0000 0000 0000 000" autocapitalize="characters">
-<label for="pHold">Intestatario del conto</label><input id="pHold" maxlength="60">
+<p class="mut">Scegli dal menu i metodi che usi e compila i dati. Saranno visibili a chiunque abbia il link dell'ordine.</p>
+<div id="pmRows"></div>
+<label for="pmAdd">Aggiungi un metodo di pagamento</label>
+<select id="pmAdd"></select>
 <div class="acts"><button class="sec" id="paySave">Salva metodi di pagamento</button></div>
 </details>
 <div class="acts"><button class="sec" id="archive">Archivia</button><button class="pri" id="delete">Elimina sessione</button></div>
@@ -592,17 +595,46 @@ addEventListener('pagehide',saveDraft);
 const clean=(v,re)=>String(v||'').trim().replace(re,'').replace(/^@/,'').replace(/\/.*$/,'');
 const ibanFmt=v=>String(v||'').replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
 const amt=n=>(Math.round(n*100)/100).toFixed(2);
-const hasPay=p=>p&&(p.satispay||p.paypal||p.revolut||p.iban);
-function fillPayForm(){
-  const p=sess.pay||{},f=document.activeElement;
-  [['#pSat',p.satispay],['#pPP',p.paypal],['#pRev',p.revolut],['#pIban',p.iban?ibanFmt(p.iban):''],['#pHold',p.holder]].forEach(([id,v])=>{if(f!==$(id))$(id).value=v||''});
+/* Metodi di pagamento: a = campo principale, b = campo secondario */
+const enc=encodeURIComponent;
+const PM={
+  satispay:{n:'Satispay',a:['Numero di telefono','tel','Es. 333 1234567'],how:'Apri Satispay e invia {amt} a questo numero',copy:'Copia numero'},
+  paypal:{n:'PayPal',a:['Nome utente PayPal.me','text','Es. franzrossi'],clean:/^(https?:\/\/)?(www\.)?paypal\.me\//i,show:v=>'paypal.me/'+v,link:(v,x)=>`https://paypal.me/${enc(v)}${x?'/'+x+'EUR':''}`,amtInLink:true},
+  revolut:{n:'Revolut',a:['Revtag','text','Es. franzr'],clean:/^(https?:\/\/)?(www\.)?revolut\.me\//i,show:v=>'revolut.me/'+v,link:v=>`https://revolut.me/${enc(v)}`},
+  wise:{n:'Wise',a:['Wisetag','text','Es. franzr'],clean:/^(https?:\/\/)?(www\.)?wise\.com\/pay\/me\//i,show:v=>'wise.com/pay/me/'+v,link:v=>`https://wise.com/pay/me/${enc(v)}`},
+  iban:{n:'Bonifico (IBAN)',a:['IBAN','text','IT00 X000 0000 0000 0000 0000 000'],b:['Intestatario del conto','text','Nome e cognome']},
+  bancomat:{n:'Bancomat Pay',a:['Numero di telefono','tel','Es. 333 1234567'],how:"Dall'app della tua banca apri Bancomat Pay e invia {amt} a questo numero",copy:'Copia numero'},
+  postepay:{n:'PostePay',a:['Numero di telefono','tel','Es. 333 1234567'],how:"Dall'app PostePay scegli «Invia denaro» e manda {amt} a questo numero",copy:'Copia numero'},
+  hype:{n:'Hype',a:['Numero di telefono','tel','Es. 333 1234567'],how:"Dall'app Hype invia {amt} a questo contatto",copy:'Copia numero'},
+  n26:{n:'N26',a:['Telefono o email','text','Es. 333 1234567'],how:"Dall'app N26 usa «Invia denaro» e manda {amt} a",copy:'Copia'},
+  cash:{n:'Contanti',a:['Dove e quando (facoltativo)','text','Es. al ritiro delle pizze'],opt:true,how:'Paga {amt} in contanti'},
+  other:{n:'Altro',a:['Nome del servizio','text','Es. Tinaba'],b:['Istruzioni o riferimento','text','Es. numero, email o link']}
+};
+function payList(p){
+  p=p||{};if(Array.isArray(p.list))return p.list.filter(x=>PM[x.t]);
+  const l=[];if(p.satispay)l.push({t:'satispay',a:p.satispay});if(p.paypal)l.push({t:'paypal',a:p.paypal});
+  if(p.revolut)l.push({t:'revolut',a:p.revolut});if(p.iban)l.push({t:'iban',a:p.iban,b:p.holder||''});return l;
 }
+const hasPay=p=>payList(p).length>0;
+let pmDraft=[],pmDirty=false;
+function renderPmForm(){
+  $('#pmRows').innerHTML=pmDraft.map((m,i)=>{const d=PM[m.t];const fld=(f,which)=>`<label for="pm${i}${which}">${esc(f[0])}</label><input id="pm${i}${which}" data-i="${i}" data-f="${which}" type="${f[1]}" placeholder="${esc(f[2])}" maxlength="${m.t==='other'&&which==='b'?120:60}" value="${esc(m.t==='iban'&&which==='a'?ibanFmt(m[which]):m[which]||'')}">`;
+    return `<div class="pmr"><div class="hdr"><b>${esc(d.n)}</b><button class="del" type="button" data-rm="${i}" aria-label="Togli ${esc(d.n)}">×</button></div>${fld(d.a,'a')}${d.b?fld(d.b,'b'):''}</div>`}).join('');
+  const used=new Set(pmDraft.map(m=>m.t));
+  $('#pmAdd').innerHTML='<option value="">Scegli dal menu…</option>'+Object.entries(PM).filter(([k])=>!used.has(k)||k==='other').map(([k,d])=>`<option value="${k}">${esc(d.n)}</option>`).join('');
+}
+function fillPayForm(){if(pmDirty)return;pmDraft=payList(sess.pay).map(x=>({...x}));renderPmForm()}
+$('#pmAdd').addEventListener('change',e=>{const t=e.target.value;if(!t)return;pmDraft.push({t,a:'',b:''});pmDirty=true;renderPmForm();$('#pm'+(pmDraft.length-1)+'a').focus()});
+$('#pmRows').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;pmDraft[+i][e.target.dataset.f]=e.target.value;pmDirty=true});
+$('#pmRows').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;pmDraft.splice(+b.dataset.rm,1);pmDirty=true;renderPmForm()});
 $('#paySave').addEventListener('click',async()=>{
-  const iban=$('#pIban').value.replace(/\s/g,'').toUpperCase();
-  if(iban&&!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)){toast('IBAN non valido');return}
-  const pay={satispay:$('#pSat').value.trim(),paypal:clean($('#pPP').value,/^(https?:\/\/)?(www\.)?paypal\.me\//i),
-    revolut:clean($('#pRev').value,/^(https?:\/\/)?(www\.)?revolut\.me\//i),iban,holder:$('#pHold').value.trim()};
-  try{await S.update(sid,{pay});toast('Metodi di pagamento salvati')}catch(e){toast('Non salvato')}
+  const list=[];
+  for(const m of pmDraft){const d=PM[m.t];let a=String(m.a||'').trim(),b=String(m.b||'').trim();
+    if(d.clean)a=clean(a,d.clean);
+    if(m.t==='iban'){a=a.replace(/\s/g,'').toUpperCase();if(a&&!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(a)){toast('IBAN non valido');return}}
+    if(!a&&!d.opt)continue;
+    list.push(d.b?{t:m.t,a,b}:{t:m.t,a});}
+  try{await S.update(sid,{pay:{list}});pmDirty=false;fillPayForm();toast(list.length?'Metodi di pagamento salvati':'Metodi di pagamento tolti')}catch(e){toast('Non salvato')}
 });
 const r2=n=>Math.round(n*100)/100;
 function payState(o){
@@ -625,11 +657,15 @@ function renderPay(){
   const done=me.t>0&&me.rem===0;
   $('#payMe').innerHTML=me.t||me.miss?`<div class="me">${done?(me.back?'Hai pagato più del dovuto: ti verranno restituiti':'Hai già pagato tutto ✓'):me.rem<r2(me.t)?'Ti resta da pagare':'Il tuo totale'}<b>${eur(done?me.back||me.t:me.rem)}</b>${me.rem&&me.rem<r2(me.t)?`<span class="mut">su un totale di ${eur(me.t)}: il prezzo di qualche pizza è cambiato</span>`:''}${me.miss?'<span class="tbd">+ pizze senza prezzo: controlla in "Prezzi"</span>':''}</div>`:'';
   const a=me.rem>0?amt(me.rem):'';const meAmt=me.rem>0?me.rem:0;
-  const m=[];
-  if(p.satispay)m.push(`<div class="pz"><div class="top"><b>Satispay</b><span></span><span class="addr">Apri Satispay e invia${a?' '+esc(eur(meAmt)):''} al numero <code>${esc(p.satispay)}</code></span></div><div class="acts"><button class="sec" data-copy="${esc(p.satispay)}">Copia numero</button></div></div>`);
-  if(p.paypal)m.push(`<div class="pz"><div class="top"><b>PayPal</b><span></span><span class="addr">paypal.me/${esc(p.paypal)}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(p.paypal)}${a?'/'+a+'EUR':''}">Paga${a?' '+esc(eur(meAmt)):''} con PayPal</a></div></div>`);
-  if(p.revolut)m.push(`<div class="pz"><div class="top"><b>Revolut</b><span></span><span class="addr">revolut.me/${esc(p.revolut)}${a?' · importo da inserire: '+esc(eur(meAmt)):''}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://revolut.me/${encodeURIComponent(p.revolut)}">Paga con Revolut</a></div></div>`);
-  if(p.iban)m.push(`<div class="pz"><div class="top"><b>Bonifico</b><span></span><span class="addr"><code>${esc(ibanFmt(p.iban))}</code>${p.holder?'<br>Intestato a '+esc(p.holder):''}<br>Causale: ${esc(causale)}</span></div><div class="acts"><button class="sec" data-copy="${esc(p.iban)}">Copia IBAN</button><button class="sec" data-copy="${esc(causale)}">Copia causale</button></div></div>`);
+  const A=meAmt?eur(meAmt):"l'importo";
+  const m=payList(p).map(x=>{const d=PM[x.t];let info='',btns='';
+    if(x.t==='iban'){info=`<code>${esc(ibanFmt(x.a))}</code>${x.b?'<br>Intestato a '+esc(x.b):''}<br>Causale: ${esc(causale)}${meAmt?'<br>Importo: '+esc(eur(meAmt)):''}`;
+      btns=`<button class="sec" data-copy="${esc(x.a)}">Copia IBAN</button><button class="sec" data-copy="${esc(causale)}">Copia causale</button>`}
+    else if(x.t==='other'){info=`${x.b?esc(x.b):''}${meAmt?'<br>Importo: '+esc(eur(meAmt)):''}`;btns=x.b?`<button class="sec" data-copy="${esc(x.b)}">Copia</button>`:''}
+    else if(d.link){info=esc(d.show(x.a))+(meAmt&&!d.amtInLink?' · importo da inserire: '+esc(eur(meAmt)):'');
+      btns=`<a class="btn wa" target="_blank" rel="noopener" href="${esc(d.link(x.a,d.amtInLink&&a?a:''))}">Paga${d.amtInLink&&meAmt?' '+esc(eur(meAmt)):''} con ${esc(d.n)}</a>`}
+    else{info=esc(d.how.replace('{amt}',A))+(x.a?(x.t==='cash'?' · '+esc(x.a):` <code>${esc(x.a)}</code>`):'');if(d.copy&&x.a)btns=`<button class="sec" data-copy="${esc(x.a)}">${esc(d.copy)}</button>`}
+    return `<div class="pz"><div class="top"><b>${esc(x.t==='other'&&x.a?x.a:d.n)}</b><span></span><span class="addr">${info}</span></div>${btns?`<div class="acts">${btns}</div>`:''}</div>`});
   $('#payMeth').innerHTML=m.length?m.join(''):'<p class="mut">Non hai ancora indicato come ricevere i soldi: compila "Come vuoi ricevere i soldi" qui sotto.</p>';
   const own=isOwner();
   $('#payList').innerHTML=`<p class="mut" style="margin:16px 0 4px">${own?'Segna chi ti ha già pagato:':'Chi ha già pagato:'}</p>`+orders.map(o=>{const r=ordTot(o),ps=payState(o),ok=ps.st==='ok';
@@ -637,7 +673,7 @@ function renderPay(){
 }
 $('#payBox').addEventListener('click',async e=>{
   const c=e.target.closest('[data-copy]');
-  if(c){try{await navigator.clipboard.writeText(c.dataset.copy.replace(/\s/g,c.textContent.includes('IBAN')?'':' '));toast('Copiato')}catch(err){toast(c.dataset.copy)}return}
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('Copiato')}catch(err){toast(c.dataset.copy)}return}
   const b=e.target.closest('[data-paid]');
   if(b&&isOwner()){const id=b.dataset.paid,o=orders.find(x=>x.id===id);if(!o)return;const ps=payState(o);
     if(ps.st==='ok'&&!await ask(`Annullare il pagamento di ${o.name}?`))return;
@@ -646,10 +682,8 @@ $('#payBox').addEventListener('click',async e=>{
 function payLines(){
   const p=sess.pay;if(!hasPay(p)||isOpen())return [];
   const l=['','*Come pagare*'];
-  if(p.satispay)l.push('Satispay: '+p.satispay);
-  if(p.paypal)l.push('PayPal: https://paypal.me/'+p.paypal);
-  if(p.revolut)l.push('Revolut: https://revolut.me/'+p.revolut);
-  if(p.iban)l.push('IBAN: '+ibanFmt(p.iban)+(p.holder?' ('+p.holder+')':''));
+  payList(p).forEach(x=>{const d=PM[x.t];
+    l.push(x.t==='iban'?`IBAN: ${ibanFmt(x.a)}${x.b?' ('+x.b+')':''}`:x.t==='other'?`${x.a}: ${x.b||''}`:x.t==='cash'?`Contanti${x.a?': '+x.a:''}`:d.link?`${d.n}: https://${d.show(x.a)}`:`${d.n}: ${x.a}`)});
   l.push('Importi personali e link diretti: '+linkOf(sid));
   return l;
 }
