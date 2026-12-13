@@ -50,6 +50,9 @@ h2{display:flex;align-items:center;gap:10px}h2 .ic{color:var(--acc);width:26px;h
 .art{width:clamp(120px,32vw,230px);height:auto;color:var(--on);margin-bottom:-26px}
 #sess .art{margin-bottom:0}
 .art.sm{width:clamp(96px,22vw,150px)}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hr .btn{min-height:40px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.hr .btn .ic{width:20px;height:20px}
 header{position:relative;overflow:hidden}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#ffffff40 0 10px,transparent 10px 20px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -127,7 +130,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 @media(max-width:420px){#inst{grid-template-columns:44px minmax(0,1fr)}#inst button{grid-column:1/-1}}
 </style>
 <div id="inst" hidden><img src="icons/icon-192.png" alt=""><div><b>Installa l'app sul telefono</b><span id="instTx">Icona nella schermata Home e apertura a schermo intero, senza browser.</span></div><button class="pri" id="instBtn" type="button">Installa</button></div>
-<header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo WhatsApp: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
+<header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo WhatsApp: ognuno aggiunge il suo.</div></div><div class="hr"><a class="btn wa" id="shareApp" target="_blank" rel="noopener" aria-label="Condividi l'app con gli amici su WhatsApp"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.6c.3 2.6 2.2 4.6 4.8 5.2l1.2-1.1 1.6.9-.4 1.4c-3.4.5-7.6-3-7.6-7.3l1.4-.6.9 1.6z" fill="currentColor" stroke="none"/></svg>Condividi l'app</a><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></div></header>
 <main>
 <style>
 #tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
@@ -531,6 +534,7 @@ function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 function showLanding(){
   CAT='pizza';document.documentElement.dataset.cat='home';document.querySelector('meta[name=theme-color]').content='#2b2624';setFav('🍽️');$('#tfT').textContent='Stasera al ristorante?';
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
+  $('#shareApp').href=wa(`🍽️ Stasera? Cosa mangiamo?\nCon questa app organizziamo gli ordini di gruppo (pizza, sushi, piadina, hamburger, poke) e il riepilogo arriva su WhatsApp. Si può anche installare sul telefono:\n${location.origin+location.pathname}`);
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   guideLanding();
   const m=mine();
