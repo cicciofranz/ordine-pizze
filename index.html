@@ -332,6 +332,9 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="acts"><button class="pri" id="infoAdd">Aggiungi al mio ordine</button></div>
 </div></div>
 <div id="toast"></div>
+<div id="ren" class="rdlg" role="dialog" aria-modal="true" aria-labelledby="renT"><div><p id="renT" style="margin-top:0;font-weight:600">Rinomina la sessione</p><input id="renIn" maxlength="60" aria-label="Nuovo nome"><p class="mut" id="renNote" style="margin:8px 0 0"></p><div class="acts"><button class="sec" id="renNo">Annulla</button><button class="pri" id="renOk">Salva</button></div></div></div>
+<style>.rdlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:8}.rdlg.on{display:grid}.rdlg>div{background:var(--bg);border-radius:16px;padding:20px;max-width:400px;width:100%}
+.mact{display:flex;gap:6px;align-items:center}.mact .ren{min-height:44px;padding:0 12px;background:transparent;border:2px solid var(--line);color:var(--ink);font-size:14px}</style>
 <div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
 
 <style>
@@ -459,7 +462,7 @@ async function initStore(){
 
 /* ---------- le mie sessioni (su questo dispositivo) ---------- */
 const mine=()=>LS.get('pz-mine',[]);
-function remember(id,title,owner,cat){const m=mine().filter(x=>x.id!==id);m.unshift({id,title,cat:cat||'pizza',owner:owner||mine().find(x=>x.id===id)?.owner||false,ts:Date.now()});LS.set('pz-mine',m.slice(0,30))}
+function remember(id,title,owner,cat){const old=mine().find(x=>x.id===id);const m=mine().filter(x=>x.id!==id);m.unshift({id,title:old&&old.local?old.title:title,local:!!(old&&old.local),cat:cat||'pizza',owner:owner||old?.owner||false,ts:Date.now()});LS.set('pz-mine',m.slice(0,30))}
 function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 
 /* ---------- HOME ---------- */
@@ -468,7 +471,7 @@ function showLanding(){
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   const m=mine();
-  $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+  $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><span class="mact"><button class="ren" data-ren="${esc(x.id)}" aria-label="Rinomina ${esc(x.title)}">Rinomina</button><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></span></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
 }
 $('#tiles').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){e.preventDefault();go(null,a.dataset.cat)}});
 document.querySelectorAll('.toLanding').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(null)}));
@@ -481,7 +484,18 @@ function showHome(c){
   $('#nMenu').value=d.brandList?'':(LS.get('pz-menu-'+CAT,null)??F.ITEMS[CAT].map(x=>x.name+'; '+(x.price==null?'':String(x.price).replace('.',','))).join('\n'));
   setTimeout(loadDraft,0);
 }
-$('#mine').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+$('#mine').addEventListener('click',async e=>{
+  const r=e.target.closest('[data-ren]');
+  if(r){const id=r.dataset.ren,x=mine().find(y=>y.id===id);if(!x)return;
+    const nt=await askName(x.title,x.owner?'Il nuovo nome sarà visibile a tutti i partecipanti.':'Hai solo partecipato: il nome cambia solo su questo dispositivo.');
+    if(!nt||nt===x.title)return;
+    if(x.owner){try{await S.update(id,{title:nt})}catch(err){toast('Nome non salvato: controlla la connessione');return}}
+    LS.set('pz-mine',mine().map(y=>y.id===id?{...y,title:nt,local:!x.owner}:y));showLanding();toast('Sessione rinominata');return}
+  const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+function askName(v,note){return new Promise(res=>{const d=$('#ren'),i=$('#renIn');i.value=v;$('#renNote').textContent=note;d.classList.add('on');i.focus();i.select();
+  const done=val=>{d.classList.remove('on');$('#renOk').onclick=$('#renNo').onclick=i.onkeydown=null;res(val)};
+  $('#renOk').onclick=()=>done(i.value.trim().slice(0,60));$('#renNo').onclick=()=>done(null);
+  i.onkeydown=ev=>{if(ev.key==='Enter')done(i.value.trim().slice(0,60));if(ev.key==='Escape')done(null)}})}
 $('#create').addEventListener('click',async()=>{
   const d=C(),menuArr=[],prices={};
   if(!d.brandList){
