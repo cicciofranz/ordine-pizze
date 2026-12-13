@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ordine pizze</title>
+<title>Stasera Pizza?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ header .wa{background:var(--ok);color:#fff}
 
 <!-- ===== HOME ===== -->
 <div id="home" hidden>
-<header><div><h1>Ordine pizze</h1><div class="sub">Crea una sessione, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div></header>
+<header><div><h1>Stasera Pizza?</h1><div class="sub">Crea una sessione, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div></header>
 <main>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
 <h2>Nuova sessione</h2>
@@ -208,7 +208,7 @@ function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 
 /* ---------- HOME ---------- */
 function showHome(){
-  $('#home').hidden=false;$('#sess').hidden=true;document.title='Ordine pizze';
+  $('#home').hidden=false;$('#sess').hidden=true;document.title='Stasera Pizza?';
   if(!$('#nMenu').value)$('#nMenu').value=LS.get('pz-menu',MENU0).map(m=>m[0]+'; '+(m[1]==null?'':String(m[1]).replace('.',','))).join('\n');
   const m=mine();
   $('#mine').innerHTML=m.length?m.map(x=>`<div class="ord"><div><b>${esc(x.title)}</b><span class="mut">${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
@@ -250,7 +250,7 @@ function showSess(id){
   ];
 }
 function renderSess(){
-  document.title=sess.title+' · Ordine pizze';
+  document.title=sess.title+' · Stasera Pizza?';
   $('#sTitle').textContent=sess.title;
   $('#sSub').textContent=[sess.place,sess.time&&'ritiro alle '+sess.time].filter(Boolean).join(' · ');
   $('#invite').href=wa(`🍕 ${sess.title}: aggiungi qui le tue pizze\n${linkOf(sid)}`);

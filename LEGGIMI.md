@@ -1,4 +1,4 @@
-# Ordine pizze: come metterla online (circa 15 minuti, gratis)
+# Stasera Pizza?: come metterla online (circa 15 minuti, gratis)
 
 Finché non colleghi Firebase, l'app funziona in **modalità demo**: puoi provarla, ma i dati restano sul tuo telefono o PC.
 
