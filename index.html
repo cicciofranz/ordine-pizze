@@ -117,7 +117,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <div id="sess" hidden>
 <header><div>
 <a href="?" id="back" class="mut" style="color:#ffe3df;text-decoration:none">‹ Le mie sessioni</a>
-<div class="hd"><div><h1 id="sTitle">…</h1><div class="sub" id="sSub"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-oven"/></svg></div>
+<div class="hd"><div><h1 id="sTitle" translate="no">…</h1><div class="sub" id="sSub" translate="no"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-oven"/></svg></div>
 <div id="stats"><span><b id="sN">0</b>pizze</span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
 </div></header>
@@ -176,7 +176,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 
 <style>#sum{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Rubik,system-ui,sans-serif;margin:0}</style>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Riepilogo per il gruppo</h2>
-<pre id="sum" class="mut">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
+<pre id="sum" class="mut" translate="no">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
 <div class="acts"><a class="btn wa" id="sendSum" target="_blank" rel="noopener">Manda il riepilogo su WhatsApp</a><button class="sec" id="copySum">Copia testo</button></div>
 
 <style>
@@ -228,6 +228,41 @@ select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 <div id="toast"></div>
 <div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
 
+<style>
+#lang{position:absolute;top:10px;right:10px;z-index:7;display:flex;align-items:center;gap:6px;background:#fff;color:var(--red);border-radius:999px;padding:0 4px 0 10px;box-shadow:0 2px 10px #0002}
+#lang .ic{width:20px;height:20px}
+#langSel{border:0;background:transparent;color:#1d1716;font-weight:600;min-height:40px;padding:6px 6px;width:auto;max-width:150px}
+#langSel:focus-visible{outline:3px solid var(--red)}
+header{padding-top:58px}
+.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+body{top:0!important;position:static!important}
+.goog-text-highlight,font font{background:none!important;box-shadow:none!important}
+</style>
+<div id="lang" translate="no"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select id="langSel" aria-label="Lingua / Language"></select></div>
+<div id="google_translate_element" hidden></div>
+<script>
+{
+const L=[["it", "Italiano"], ["en", "English"], ["af", "Afrikaans"], ["sq", "Shqip"], ["am", "አማርኛ"], ["ar", "العربية"], ["hy", "Հայերեն"], ["az", "Azərbaycan"], ["eu", "Euskara"], ["be", "Беларуская"], ["bn", "বাংলা"], ["bs", "Bosanski"], ["bg", "Български"], ["ca", "Català"], ["ceb", "Cebuano"], ["ny", "Chichewa"], ["zh-CN", "中文 (简体)"], ["zh-TW", "中文 (繁體)"], ["co", "Corsu"], ["hr", "Hrvatski"], ["cs", "Čeština"], ["da", "Dansk"], ["nl", "Nederlands"], ["eo", "Esperanto"], ["et", "Eesti"], ["tl", "Filipino"], ["fi", "Suomi"], ["fr", "Français"], ["fy", "Frysk"], ["gl", "Galego"], ["ka", "ქართული"], ["de", "Deutsch"], ["el", "Ελληνικά"], ["gu", "ગુજરાતી"], ["ht", "Kreyòl ayisyen"], ["ha", "Hausa"], ["haw", "ʻŌlelo Hawaiʻi"], ["iw", "עברית"], ["hi", "हिन्दी"], ["hmn", "Hmoob"], ["hu", "Magyar"], ["is", "Íslenska"], ["ig", "Igbo"], ["id", "Bahasa Indonesia"], ["ga", "Gaeilge"], ["ja", "日本語"], ["jw", "Basa Jawa"], ["kn", "ಕನ್ನಡ"], ["kk", "Қазақ"], ["km", "ខ្មែរ"], ["rw", "Kinyarwanda"], ["ko", "한국어"], ["ku", "Kurdî"], ["ky", "Кыргызча"], ["lo", "ລາວ"], ["la", "Latina"], ["lv", "Latviešu"], ["lt", "Lietuvių"], ["lb", "Lëtzebuergesch"], ["mk", "Македонски"], ["mg", "Malagasy"], ["ms", "Bahasa Melayu"], ["ml", "മലയാളം"], ["mt", "Malti"], ["mi", "Māori"], ["mr", "मराठी"], ["mn", "Монгол"], ["my", "မြန်မာ"], ["ne", "नेपाली"], ["no", "Norsk"], ["or", "ଓଡ଼ିଆ"], ["ps", "پښتو"], ["fa", "فارسی"], ["pl", "Polski"], ["pt", "Português"], ["pa", "ਪੰਜਾਬੀ"], ["ro", "Română"], ["ru", "Русский"], ["sm", "Gagana Samoa"], ["gd", "Gàidhlig"], ["sr", "Српски"], ["st", "Sesotho"], ["sn", "Shona"], ["sd", "سنڌي"], ["si", "සිංහල"], ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["so", "Soomaali"], ["es", "Español"], ["su", "Basa Sunda"], ["sw", "Kiswahili"], ["sv", "Svenska"], ["tg", "Тоҷикӣ"], ["ta", "தமிழ்"], ["tt", "Татар"], ["te", "తెలుగు"], ["th", "ไทย"], ["tr", "Türkçe"], ["tk", "Türkmen"], ["uk", "Українська"], ["ur", "اردو"], ["ug", "ئۇيغۇرچە"], ["uz", "Oʻzbek"], ["vi", "Tiếng Việt"], ["cy", "Cymraeg"], ["xh", "isiXhosa"], ["yi", "ייִדיש"], ["yo", "Yorùbá"], ["zu", "isiZulu"]];
+const sel=document.getElementById('langSel');
+const first=L.slice(0,2),rest=L.slice(2).sort((a,b)=>a[1].localeCompare(b[1]));
+sel.innerHTML=[...first,...rest].map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('');
+const m=document.cookie.match(/(?:^|; )googtrans=\/it\/([^;]+)/);
+const cur=m?decodeURIComponent(m[1]):'it';
+sel.value=L.some(x=>x[0]===cur)?cur:'it';
+const setCookie=v=>{const h=location.hostname;
+  for(const d of ['',';domain='+h,';domain=.'+h])document.cookie='googtrans='+v+';path=/'+d+(v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT')};
+sel.addEventListener('change',()=>{const l=sel.value;
+  if(l==='it')setCookie('');else{setCookie('');document.cookie='googtrans=/it/'+l+';path=/'}
+  location.reload()});
+if(cur!=='it'){
+  document.documentElement.lang=cur;
+  window.gtInit=()=>{new google.translate.TranslateElement({pageLanguage:'it',autoDisplay:false},'google_translate_element')};
+  const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=gtInit';sc.async=true;
+  sc.onerror=()=>{const t=document.getElementById('toast');if(t){t.textContent='Traduzione non disponibile in questo momento';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)}};
+  document.head.appendChild(sc);
+}
+}
+</script>
 <script type="module">
 /* ============================================================
    CONFIGURAZIONE FIREBASE
@@ -308,7 +343,7 @@ function showHome(){
   $('#home').hidden=false;$('#sess').hidden=true;document.title='Stasera Pizza?';
   if(!$('#nMenu').value)$('#nMenu').value=LS.get('pz-menu',MENU0).map(m=>m[0]+'; '+(m[1]==null?'':String(m[1]).replace('.',','))).join('\n');
   const m=mine();
-  $('#mine').innerHTML=m.length?m.map(x=>`<div class="ord"><div><b>${esc(x.title)}</b><span class="mut">${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+  $('#mine').innerHTML=m.length?m.map(x=>`<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
 }
 $('#mine').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 $('#create').addEventListener('click',async()=>{
@@ -361,7 +396,7 @@ function renderSess(){
   renderMenu();renderOrders();
 }
 function renderMenu(){
-  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}"><svg class="ic" aria-hidden="true"><use href="#i-pizza"/></svg>${esc(nameOf(k))}<span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
+  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}"><svg class="ic" aria-hidden="true"><use href="#i-pizza"/></svg><span translate="no" style="color:inherit;font-size:inherit">${esc(nameOf(k))}</span><span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
 }
 function addToCart(k,name,price){
   const c=cart.find(x=>x.k===k&&!x.note);
@@ -371,7 +406,7 @@ function addToCart(k,name,price){
 function renderCart(){
   $('#cart').innerHTML=cart.map((c,i)=>{const p=c.price??priceOf(c.k);return `<div class="row" data-i="${i}">
     <div class="qty"><button data-d="-1" aria-label="Togli una">−</button><b>${c.q}</b><button data-d="1" aria-label="Aggiungi una">+</button></div>
-    <div><div class="nm">${esc(c.name)}</div><input data-n placeholder="Note (ben cotta, senza origano…)" value="${esc(c.note)}" maxlength="80"></div>
+    <div><div class="nm" translate="no">${esc(c.name)}</div><input data-n placeholder="Note (ben cotta, senza origano…)" value="${esc(c.note)}" maxlength="80"></div>
     <div>${p==null?'<span class="tbd">da def.</span>':eur(p*c.q)}</div></div>`}).join('');
 }
 function renderOrders(){
@@ -380,7 +415,7 @@ function renderOrders(){
   const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#i-peel"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
   $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
     const canDel=isOwner()||(o.uid===S.uid&&isOpen()),canEd=o.uid===S.uid&&isOpen();
-    return `<div class="ord${editing&&editing.id===o.id?' editing':''}"><div><b>${esc(o.name)}</b><span class="mut">${esc(itemsTxt(o))}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span><span class="oa">${canEd?`<button class="edit" data-ed="${esc(o.id)}">Modifica</button>`:''}${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:''}</span></div>`}).join(''):empty;
+    return `<div class="ord${editing&&editing.id===o.id?' editing':''}"><div translate="no"><b>${esc(o.name)}</b><span class="mut">${esc(itemsTxt(o))}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span><span class="oa">${canEd?`<button class="edit" data-ed="${esc(o.id)}">Modifica</button>`:''}${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:''}</span></div>`}).join(''):empty;
   $('#sN').textContent=n;$('#sP').textContent=orders.length;$('#sT').textContent=eur(t)+(miss?'+':'');
   renderPrices();
   renderPay();
@@ -395,7 +430,7 @@ function renderPrices(){
   const canP=isOpen()||isOwner(),sig=ks.join('|')+(canP?'1':'0');
   if(box.dataset.ks!==sig){
     box.dataset.ks=sig;
-    box.innerHTML=ks.map(k=>`<div class="pr" data-k="${esc(k)}"><span>${esc(nameOf(k))}</span><input inputmode="decimal" placeholder="€ ?" aria-label="Prezzo ${esc(nameOf(k))}" ${canP?'':'disabled'}></div>`).join('');
+    box.innerHTML=ks.map(k=>`<div class="pr" data-k="${esc(k)}"><span translate="no">${esc(nameOf(k))}</span><input inputmode="decimal" placeholder="€ ?" aria-label="Prezzo ${esc(nameOf(k))}" ${canP?'':'disabled'}></div>`).join('');
   }
   box.querySelectorAll('.pr').forEach(r=>{const k=r.dataset.k,p=priceOf(k),inp=r.querySelector('input');
     r.classList.toggle('miss',p==null);
@@ -495,14 +530,14 @@ const telHref=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
 function showSug(list,label){
   results=list;const box=$('#sug');
   if(!list.length){box.innerHTML=`<p class="mut" style="padding:10px 12px;margin:0">${esc(label||'Nessuna pizzeria trovata')}</p>`}
-  else box.innerHTML=list.map((p,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc([km(p),p.address].filter(Boolean).join(' · '))}</span></button>`).join('');
+  else box.innerHTML=list.map((p,i)=>`<button type="button" role="option" data-i="${i}"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc([km(p),p.address].filter(Boolean).join(' · '))}</span></button>`).join('');
   if(!GOOGLE_MAPS_KEY)box.insertAdjacentHTML('beforeend','<p class="mut" style="padding:6px 12px;margin:0;font-size:13px">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></p>');
   box.hidden=false;$('#nPlace').setAttribute('aria-expanded','true');
 }
 function hideSug(){$('#sug').hidden=true;$('#nPlace').setAttribute('aria-expanded','false')}
 function pick(p){
   picked=p;hideSug();$('#nPlace').value=p.name;$('#nPhone').value=p.phones.join(', ');
-  $('#picked').innerHTML=`<div class="pz"><div class="top"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia pizzeria</button></div></div>`;
+  $('#picked').innerHTML=`<div class="pz"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia pizzeria</button></div></div>`;
   if(p.osm&&!p.phones.length){osmPhones(p).then(ph=>{if(picked!==p||!ph.length)return;p.phones=ph;if(!$('#nPhone').value.trim()){$('#nPhone').value=ph.join(', ');toast('Telefono trovato su OpenStreetMap')}}).catch(()=>{})}
 }
 function clearPick(){picked=null;$('#picked').innerHTML=''}
@@ -566,7 +601,7 @@ function renderPz(){
   const p=sess.pizzeria,box=$('#pzCard');
   if(!p||!p.name){box.hidden=true;return}
   box.hidden=false;
-  box.innerHTML=`<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>La pizzeria</h2><div class="pz" style="margin-top:0"><div class="top"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address||'')}</span></div>
+  box.innerHTML=`<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>La pizzeria</h2><div class="pz" style="margin-top:0"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address||'')}</span></div>
   <div class="acts">${(p.phones||[]).map(n=>`<a class="btn wa" href="${esc(telHref(n))}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>${esc(n)}</a>`).join('')}
   <a class="btn sec" href="${esc(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Apri in Google Maps</a></div></div>`;
 }
@@ -669,7 +704,7 @@ function renderPay(){
   $('#payMeth').innerHTML=m.length?m.join(''):'<p class="mut">Non hai ancora indicato come ricevere i soldi: compila "Come vuoi ricevere i soldi" qui sotto.</p>';
   const own=isOwner();
   $('#payList').innerHTML=`<p class="mut" style="margin:16px 0 4px">${own?'Segna chi ti ha già pagato:':'Chi ha già pagato:'}</p>`+orders.map(o=>{const r=ordTot(o),ps=payState(o),ok=ps.st==='ok';
-    return `<div class="payrow"><b>${esc(o.name)}</b><span>${eur(r.t)}${r.miss?'+':''}</span>${own?`<button class="chk ${ok?'on':''}" data-paid="${esc(o.id)}" aria-pressed="${ok}">${esc(payLabel(ps))}</button>`:`<span class="${ok?'paid':'mut'}">${esc(payLabel(ps))}</span>`}</div>`}).join('')+(own?'<p class="mut">Tocca per segnare come pagato l\'importo attuale. Se poi cambi un prezzo, qui vedrai quanto manca o quanto restituire.</p>':'');
+    return `<div class="payrow"><b translate="no">${esc(o.name)}</b><span>${eur(r.t)}${r.miss?'+':''}</span>${own?`<button class="chk ${ok?'on':''}" data-paid="${esc(o.id)}" aria-pressed="${ok}">${esc(payLabel(ps))}</button>`:`<span class="${ok?'paid':'mut'}">${esc(payLabel(ps))}</span>`}</div>`}).join('')+(own?'<p class="mut">Tocca per segnare come pagato l\'importo attuale. Se poi cambi un prezzo, qui vedrai quanto manca o quanto restituire.</p>':'');
 }
 $('#payBox').addEventListener('click',async e=>{
   const c=e.target.closest('[data-copy]');
