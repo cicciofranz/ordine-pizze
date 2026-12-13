@@ -119,6 +119,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 
 <!-- ===== PAGINA INIZIALE ===== -->
 <div id="landing" hidden>
+<style>
+#inst{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(16px,calc((100% - 760px)/2))}
+#inst img{width:44px;height:44px;border-radius:10px}
+#inst b{display:block;font-size:15px}#inst span{font-size:13px;color:var(--mut)}
+#inst button{min-height:44px}
+@media(max-width:420px){#inst{grid-template-columns:44px minmax(0,1fr)}#inst button{grid-column:1/-1}}
+</style>
+<div id="inst" hidden><img src="icons/icon-192.png" alt=""><div><b>Installa l'app sul telefono</b><span id="instTx">Icona nella schermata Home e apertura a schermo intero, senza browser.</span></div><button class="pri" id="instBtn" type="button">Installa</button></div>
 <header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo WhatsApp: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
 <main>
 <style>
@@ -154,14 +162,6 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 @media (prefers-reduced-motion:reduce){.guide .gtrack{scroll-behavior:auto}}
 </style>
 <div id="gLanding"></div>
-<style>
-#inst{margin:12px 0 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
-#inst img{width:44px;height:44px;border-radius:10px}
-#inst b{display:block;font-size:15px}#inst span{font-size:13px;color:var(--mut)}
-#inst button{min-height:44px}
-@media(max-width:420px){#inst{grid-template-columns:44px minmax(0,1fr)}#inst button{grid-column:1/-1}}
-</style>
-<div id="inst" hidden><img src="icons/icon-192.png" alt=""><div><b>Installa l'app sul telefono</b><span id="instTx">Icona nella schermata Home e apertura a schermo intero, senza browser.</span></div><button class="pri" id="instBtn" type="button">Installa</button></div>
 <div id="tiles"></div>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
 <div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
@@ -423,6 +423,8 @@ let deferred=null;
 const box=()=>document.getElementById('inst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){box().hidden=false}});
 addEventListener('appinstalled',()=>{box().hidden=true;deferred=null});
+const place=()=>{const b=box(),l=document.getElementById('lang');if(!b||!l)return;const on=!b.hidden&&b.offsetParent!==null;l.style.top=(on?b.offsetHeight+10:10)+'px'};
+addEventListener('DOMContentLoaded',()=>{try{const ro=new ResizeObserver(place);ro.observe(box());new MutationObserver(place).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']})}catch(e){}});
 addEventListener('DOMContentLoaded',()=>{
   if(standalone)return;
   if(ios){box().hidden=false;document.getElementById('instTx').textContent='Su iPhone: tocca il pulsante Condividi di Safari, poi "Aggiungi alla schermata Home".';document.getElementById('instBtn').hidden=true}
