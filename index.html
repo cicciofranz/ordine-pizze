@@ -153,12 +153,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <p class="mut">Se non sai il prezzo lascialo vuoto: chiunque abbia il link potrà inserirlo dopo in "Prezzi".</p>
 </details>
 <div id="cart"></div>
-<div class="acts"><button class="pri" id="save">Aggiungi alla lista</button></div>
+<div class="acts"><button class="pri" id="save">Aggiungi alla lista</button><button class="sec" id="cancelEd" hidden>Annulla modifica</button></div>
 </section>
 
 <style>
 .ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
-.ord b{display:block}.ord .eur{font-weight:700}
+.ord b{display:block}.oa{display:flex;gap:4px;align-items:center}.edit{min-height:40px;padding:0 12px;font-size:14px;background:var(--redk);color:var(--ink)}.ord.editing{background:var(--redk);border-radius:10px;padding-inline:8px}.ord .eur{font-weight:700}
 .del{min-height:40px;min-width:40px;padding:0;background:transparent;color:var(--mut);font-size:22px}
 .tbd{color:var(--red);font-weight:600}
 </style>
@@ -171,7 +171,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .pr.miss input{border-color:var(--red)}
 </style>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Prezzi</h2>
-<p class="mut">Chiunque abbia il link può correggerli. Il totale si aggiorna per tutti.</p>
+<p class="mut">Finché la raccolta è aperta chiunque abbia il link può correggerli; dopo, solo chi ha creato l'ordine. Totali e pagamenti si aggiornano per tutti.</p>
 <div id="prices"><p class="mut">Compariranno qui le pizze ordinate.</p></div>
 
 <style>#sum{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Rubik,system-ui,sans-serif;margin:0}</style>
@@ -325,7 +325,8 @@ $('#create').addEventListener('click',async()=>{
 });
 
 /* ---------- SESSIONE ---------- */
-let sid=null,sess=null,orders=[],cart=[],unsub=[];
+let sid=null,sess=null,orders=[],cart=[],unsub=[],editing=null;
+const itemsTxt=o=>o.items.map(i=>i.q+'× '+nameOf(i.k)+(i.note?' – '+i.note:'')).join(', ');
 const priceOf=k=>sess?.prices?.[k]?.price??null;
 const nameOf=k=>sess?.prices?.[k]?.name??k;
 const isOwner=()=>sess&&sess.owner===S.uid;
@@ -333,7 +334,7 @@ const isOpen=()=>sess&&sess.status==='open';
 const ordTot=o=>{let t=0,miss=0;o.items.forEach(i=>{const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q});return{t,miss}};
 
 function showSess(id){
-  sid=id;sess=null;orders=[];cart=[];
+  sid=id;sess=null;orders=[];cart=[];editing=null;$('#save').textContent='Aggiungi alla lista';$('#cancelEd').hidden=true;
   $('#home').hidden=true;$('#sess').hidden=false;$('#gone').hidden=true;
   $('#who').value=LS.get('pz-name','');
   renderCart();
@@ -341,7 +342,7 @@ function showSess(id){
   const fail=()=>{$('#gone').hidden=false;$('#orderBox').hidden=true};
   unsub=[
     S.watchSession(id,s=>{if(!s){fail();$('#sTitle').textContent='Sessione non trovata';return}sess=s;remember(id,s.title,s.owner===S.uid);renderSess()},fail),
-    S.watchOrders(id,o=>{orders=o;renderOrders()},()=>{})
+    S.watchOrders(id,o=>{orders=o;if(editing&&!o.some(x=>x.id===editing.id)){editing=null;$('#save').textContent='Aggiungi alla lista';$('#cancelEd').hidden=true}renderOrders()},()=>{})
   ];
 }
 function renderSess(){
@@ -375,8 +376,8 @@ function renderOrders(){
   let n=0,t=0,miss=0;
   const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#i-peel"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
   $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
-    const canDel=isOwner()||(o.uid===S.uid&&isOpen());
-    return `<div class="ord"><div><b>${esc(o.name)}</b><span class="mut">${o.items.map(i=>esc(i.q+'× '+nameOf(i.k)+(i.note?' ('+i.note+')':''))).join(', ')}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span>${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:'<span></span>'}</div>`}).join(''):empty;
+    const canDel=isOwner()||(o.uid===S.uid&&isOpen()),canEd=o.uid===S.uid&&isOpen();
+    return `<div class="ord${editing&&editing.id===o.id?' editing':''}"><div><b>${esc(o.name)}</b><span class="mut">${esc(itemsTxt(o))}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span><span class="oa">${canEd?`<button class="edit" data-ed="${esc(o.id)}">Modifica</button>`:''}${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:''}</span></div>`}).join(''):empty;
   $('#sN').textContent=n;$('#sP').textContent=orders.length;$('#sT').textContent=eur(t)+(miss?'+':'');
   renderPrices();
   renderPay();
@@ -388,10 +389,10 @@ function renderPrices(){
   const ks=[...new Set(orders.flatMap(o=>o.items.map(i=>i.k)))];
   const box=$('#prices');
   if(!ks.length){box.innerHTML='<p class="mut">Compariranno qui le pizze ordinate.</p>';box.dataset.ks='';return}
-  const sig=ks.join('|')+(isOpen()?'1':'0');
+  const canP=isOpen()||isOwner(),sig=ks.join('|')+(canP?'1':'0');
   if(box.dataset.ks!==sig){
     box.dataset.ks=sig;
-    box.innerHTML=ks.map(k=>`<div class="pr" data-k="${esc(k)}"><span>${esc(nameOf(k))}</span><input inputmode="decimal" placeholder="€ ?" aria-label="Prezzo ${esc(nameOf(k))}" ${isOpen()?'':'disabled'}></div>`).join('');
+    box.innerHTML=ks.map(k=>`<div class="pr" data-k="${esc(k)}"><span>${esc(nameOf(k))}</span><input inputmode="decimal" placeholder="€ ?" aria-label="Prezzo ${esc(nameOf(k))}" ${canP?'':'disabled'}></div>`).join('');
   }
   box.querySelectorAll('.pr').forEach(r=>{const k=r.dataset.k,p=priceOf(k),inp=r.querySelector('input');
     r.classList.toggle('miss',p==null);
@@ -404,7 +405,8 @@ function summary(){
   const head=[sess.pizzeria?'':sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
   return [`🍕 *${sess.title}* — riepilogo`,head,`${n} pizze · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} pizze senza prezzo)`:''}`,'','*Da ordinare in pizzeria*',
     ...[...agg].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([l,q])=>`${q}× ${l}`),'','*Quanto paga ciascuno*',
-    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}${sess.paid?.[o.id]?' ✅ pagato':''}`}),
+    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);const ps=payState(o),st=ps.st==='ok'?' ✅ pagato':ps.st==='part'?` — mancano ${eur(ps.diff)}`:ps.st==='over'?` — da restituire ${eur(-ps.diff)}`:'';
+      return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''} (${itemsTxt(o)})${st}`}),
     ...pzLines(),...payLines()].filter((l,i)=>l!==''||i>2).join('\n');
 }
 
@@ -429,12 +431,23 @@ $('#save').addEventListener('click',async()=>{
       if(!cur)patch['prices.'+c.k]={name:c.name,price:c.price??null,menu:false};
       else if(cur.price==null&&c.price!=null)patch['prices.'+c.k]={...cur,price:c.price};}
     if(Object.keys(patch).length)await S.update(sid,patch);
-    await S.addOrder(sid,{name,uid:S.uid,ts:Date.now(),items:cart.map(c=>({k:c.k,q:c.q,note:c.note.trim()}))});
-    cart=[];renderCart();renderMenu();toast('Ordine aggiunto alla lista');
+    const was=editing;
+    await S.addOrder(sid,{name,uid:S.uid,ts:was?was.ts:Date.now(),items:cart.map(c=>({k:c.k,q:c.q,note:c.note.trim()}))});
+    if(was){try{await S.delOrder(sid,was.id)}catch(e){}}
+    endEdit();cart=[];renderCart();renderMenu();toast(was?'Ordine aggiornato':'Ordine aggiunto alla lista');
   }catch(e){toast('Non salvato: la sessione potrebbe essere chiusa')}
   $('#save').disabled=false;
 });
-$('#orders').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;if(!await ask('Eliminare questo ordine?'))return;try{await S.delOrder(sid,b.dataset.id)}catch(err){toast('Non hai i permessi per eliminarlo')}});
+function endEdit(){editing=null;$('#save').textContent='Aggiungi alla lista';$('#cancelEd').hidden=true;renderOrders()}
+$('#cancelEd').addEventListener('click',()=>{cart=[];endEdit();renderCart();renderMenu()});
+$('#orders').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-ed]');
+  if(ed){const o=orders.find(x=>x.id===ed.dataset.ed);if(!o)return;
+    editing={id:o.id,ts:o.ts};$('#who').value=o.name;
+    cart=o.items.map(i=>({k:i.k,name:nameOf(i.k),q:i.q,note:i.note||''}));
+    $('#save').textContent='Salva le modifiche';$('#cancelEd').hidden=false;
+    renderCart();renderMenu();renderOrders();$('#orderBox').scrollIntoView({behavior:'smooth'});toast('Modifica il tuo ordine e salva');return}
+  const b=e.target.closest('.del');if(!b)return;if(!await ask('Eliminare questo ordine?'))return;try{await S.delOrder(sid,b.dataset.id)}catch(err){toast('Non hai i permessi per eliminarlo')}});
 $('#prices').addEventListener('change',async e=>{
   const inp=e.target.closest('input');if(!inp)return;const k=inp.closest('.pr').dataset.k,p=num(inp.value);
   if(Number.isNaN(p)){toast('Prezzo non valido');renderPrices();return}
@@ -571,8 +584,17 @@ $('#paySave').addEventListener('click',async()=>{
     revolut:clean($('#pRev').value,/^(https?:\/\/)?(www\.)?revolut\.me\//i),iban,holder:$('#pHold').value.trim()};
   try{await S.update(sid,{pay});toast('Metodi di pagamento salvati')}catch(e){toast('Non salvato')}
 });
+const r2=n=>Math.round(n*100)/100;
+function payState(o){
+  const due=r2(ordTot(o).t),raw=sess.paid?.[o.id];
+  if(raw==null||raw===false||raw===0)return{due,paid:0,diff:due,st:due>0?'todo':'ok0'};
+  const paid=raw===true?due:r2(+raw||0),diff=r2(due-paid);
+  return{due,paid,diff,st:diff>0.004?'part':diff<-0.004?'over':'ok'};
+}
+function payLabel(ps){return ps.st==='ok'?'Pagato ✓':ps.st==='part'?'Mancano '+eur(ps.diff):ps.st==='over'?'Da restituire '+eur(-ps.diff):ps.st==='ok0'?'—':'Da pagare'}
 function myDue(){
-  let t=0,miss=0;orders.filter(o=>o.uid===S.uid).forEach(o=>{const r=ordTot(o);t+=r.t;miss+=r.miss});return{t,miss};
+  let t=0,miss=0,rem=0,back=0;orders.filter(o=>o.uid===S.uid).forEach(o=>{const r=ordTot(o),ps=payState(o);t+=r.t;miss+=r.miss;if(ps.diff>0)rem+=ps.diff;else back-=ps.diff});
+  return{t,miss,rem:r2(rem),back:r2(back)};
 }
 function renderPay(){
   const p=sess.pay||{},box=$('#payBox');
@@ -580,23 +602,26 @@ function renderPay(){
   box.hidden=!show;if(!show)return;
   const me=myDue(),myName=orders.find(o=>o.uid===S.uid)?.name||'';
   const causale=`${sess.title}${myName?' - '+myName:''}`;
-  $('#payMe').innerHTML=me.t||me.miss?`<div class="me">Il tuo totale<b>${eur(me.t)}</b>${me.miss?'<span class="tbd">+ pizze senza prezzo: controlla in "Prezzi"</span>':''}</div>`:'';
-  const a=me.t>0?amt(me.t):'';
+  const done=me.t>0&&me.rem===0;
+  $('#payMe').innerHTML=me.t||me.miss?`<div class="me">${done?(me.back?'Hai pagato più del dovuto: ti verranno restituiti':'Hai già pagato tutto ✓'):me.rem<r2(me.t)?'Ti resta da pagare':'Il tuo totale'}<b>${eur(done?me.back||me.t:me.rem)}</b>${me.rem&&me.rem<r2(me.t)?`<span class="mut">su un totale di ${eur(me.t)}: il prezzo di qualche pizza è cambiato</span>`:''}${me.miss?'<span class="tbd">+ pizze senza prezzo: controlla in "Prezzi"</span>':''}</div>`:'';
+  const a=me.rem>0?amt(me.rem):'';const meAmt=me.rem>0?me.rem:0;
   const m=[];
-  if(p.satispay)m.push(`<div class="pz"><div class="top"><b>Satispay</b><span></span><span class="addr">Apri Satispay e invia${a?' '+esc(eur(me.t)):''} al numero <code>${esc(p.satispay)}</code></span></div><div class="acts"><button class="sec" data-copy="${esc(p.satispay)}">Copia numero</button></div></div>`);
-  if(p.paypal)m.push(`<div class="pz"><div class="top"><b>PayPal</b><span></span><span class="addr">paypal.me/${esc(p.paypal)}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(p.paypal)}${a?'/'+a+'EUR':''}">Paga${a?' '+esc(eur(me.t)):''} con PayPal</a></div></div>`);
-  if(p.revolut)m.push(`<div class="pz"><div class="top"><b>Revolut</b><span></span><span class="addr">revolut.me/${esc(p.revolut)}${a?' · importo da inserire: '+esc(eur(me.t)):''}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://revolut.me/${encodeURIComponent(p.revolut)}">Paga con Revolut</a></div></div>`);
+  if(p.satispay)m.push(`<div class="pz"><div class="top"><b>Satispay</b><span></span><span class="addr">Apri Satispay e invia${a?' '+esc(eur(meAmt)):''} al numero <code>${esc(p.satispay)}</code></span></div><div class="acts"><button class="sec" data-copy="${esc(p.satispay)}">Copia numero</button></div></div>`);
+  if(p.paypal)m.push(`<div class="pz"><div class="top"><b>PayPal</b><span></span><span class="addr">paypal.me/${esc(p.paypal)}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(p.paypal)}${a?'/'+a+'EUR':''}">Paga${a?' '+esc(eur(meAmt)):''} con PayPal</a></div></div>`);
+  if(p.revolut)m.push(`<div class="pz"><div class="top"><b>Revolut</b><span></span><span class="addr">revolut.me/${esc(p.revolut)}${a?' · importo da inserire: '+esc(eur(meAmt)):''}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://revolut.me/${encodeURIComponent(p.revolut)}">Paga con Revolut</a></div></div>`);
   if(p.iban)m.push(`<div class="pz"><div class="top"><b>Bonifico</b><span></span><span class="addr"><code>${esc(ibanFmt(p.iban))}</code>${p.holder?'<br>Intestato a '+esc(p.holder):''}<br>Causale: ${esc(causale)}</span></div><div class="acts"><button class="sec" data-copy="${esc(p.iban)}">Copia IBAN</button><button class="sec" data-copy="${esc(causale)}">Copia causale</button></div></div>`);
   $('#payMeth').innerHTML=m.length?m.join(''):'<p class="mut">Non hai ancora indicato come ricevere i soldi: compila "Come vuoi ricevere i soldi" qui sotto.</p>';
   const own=isOwner();
-  $('#payList').innerHTML=`<p class="mut" style="margin:16px 0 4px">${own?'Segna chi ti ha già pagato:':'Chi ha già pagato:'}</p>`+orders.map(o=>{const r=ordTot(o),pd=!!sess.paid?.[o.id];
-    return `<div class="payrow"><b>${esc(o.name)}</b><span>${eur(r.t)}${r.miss?'+':''}</span>${own?`<button class="chk ${pd?'on':''}" data-paid="${esc(o.id)}" aria-pressed="${pd}">${pd?'Pagato ✓':'Da pagare'}</button>`:`<span class="${pd?'paid':'mut'}">${pd?'Pagato ✓':'Da pagare'}</span>`}</div>`}).join('');
+  $('#payList').innerHTML=`<p class="mut" style="margin:16px 0 4px">${own?'Segna chi ti ha già pagato:':'Chi ha già pagato:'}</p>`+orders.map(o=>{const r=ordTot(o),ps=payState(o),ok=ps.st==='ok';
+    return `<div class="payrow"><b>${esc(o.name)}</b><span>${eur(r.t)}${r.miss?'+':''}</span>${own?`<button class="chk ${ok?'on':''}" data-paid="${esc(o.id)}" aria-pressed="${ok}">${esc(payLabel(ps))}</button>`:`<span class="${ok?'paid':'mut'}">${esc(payLabel(ps))}</span>`}</div>`}).join('')+(own?'<p class="mut">Tocca per segnare come pagato l\'importo attuale. Se poi cambi un prezzo, qui vedrai quanto manca o quanto restituire.</p>':'');
 }
 $('#payBox').addEventListener('click',async e=>{
   const c=e.target.closest('[data-copy]');
   if(c){try{await navigator.clipboard.writeText(c.dataset.copy.replace(/\s/g,c.textContent.includes('IBAN')?'':' '));toast('Copiato')}catch(err){toast(c.dataset.copy)}return}
   const b=e.target.closest('[data-paid]');
-  if(b&&isOwner()){const id=b.dataset.paid;try{await S.update(sid,{['paid.'+id]:!sess.paid?.[id]})}catch(err){toast('Non salvato')}}
+  if(b&&isOwner()){const id=b.dataset.paid,o=orders.find(x=>x.id===id);if(!o)return;const ps=payState(o);
+    if(ps.st==='ok'&&!await ask(`Annullare il pagamento di ${o.name}?`))return;
+    try{await S.update(sid,{['paid.'+id]:ps.st==='ok'?null:ps.due})}catch(err){toast('Non salvato')}}
 });
 function payLines(){
   const p=sess.pay;if(!hasPay(p)||isOpen())return [];
