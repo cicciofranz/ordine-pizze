@@ -3,11 +3,11 @@ from draw import *
 APP_RED = '#d7261e'
 
 def bg_cache(fn):
-    s, c = surface(); fn(c); return s
+    return fn
 
-def paint(ctx, s, dx=0, dy=0, sc=1.0):
+def paint(ctx, fn, dx=0, dy=0, sc=1.0):
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.translate(-W / 2 + dx, -H / 2 + dy)
-    ctx.set_source_surface(s, 0, 0); ctx.paint(); ctx.restore()
+    fn(ctx); ctx.restore()
 
 # =========================================================== 1. TITLE
 def s_title():
@@ -84,7 +84,7 @@ def s_piazza():
 def s_office():
     T = 6.0
     def bg(c):
-        src(c, '#d9dfe6'); c.paint()
+        src(c, '#d9dfe6'); c.rectangle(-W, -H, 3 * W, 3 * H); c.fill()
         # window with city at dusk
         vgrad(c, 120, 90, 560, 330, [(0, '#2b3a6e'), (1, '#f0915f')])
         c.save(); c.rectangle(120, 90, 560, 330); c.clip()
@@ -130,7 +130,7 @@ def s_office():
 def s_study():
     T = 6.0
     def bg(c):
-        src(c, '#3b2f45'); c.paint()
+        src(c, '#3b2f45'); c.rectangle(-W, -H, 3 * W, 3 * H); c.fill()
         # window night with hills
         vgrad(c, 760, 80, 380, 260, [(0, '#141a3a'), (1, '#3a3a6a')])
         c.save(); c.rectangle(760, 80, 380, 260); c.clip(); stars(c, 0, 30, 9, 80, 260)
@@ -339,7 +339,7 @@ def s_app():
         rnd = random.Random(4)
         for i in range(18):
             pizza_icon(c, rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(14, 28), ['#d8452b', '#2f8f46'])
-        src(c, '#ffffff', 0.55); c.paint()
+        src(c, '#ffffff', 0.55); c.rectangle(-W, -H, 3 * W, 3 * H); c.fill()
     B = bg_cache(bg)
     seats = [(170, 300, 1), (170, 640, 1), (1110, 300, -1), (1110, 640, -1)]
     def f(ctx, t):
@@ -526,7 +526,7 @@ def s_house():
 def s_party():
     T = 9.0
     def bg(c):
-        src(c, '#7a5a44'); c.paint()
+        src(c, '#7a5a44'); c.rectangle(-W, -H, 3 * W, 3 * H); c.fill()
         rnd = random.Random(3)
         src(c, '#8d6a50')
         for i in range(120):

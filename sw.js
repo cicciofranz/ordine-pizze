@@ -1,6 +1,6 @@
 /* Service worker di "Stasera? Cosa mangiamo?"
    Rete prima di tutto (così gli aggiornamenti arrivano subito), copia locale se la connessione manca. */
-const CACHE = 'stasera-v2';
+const CACHE = 'stasera-v3';
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 

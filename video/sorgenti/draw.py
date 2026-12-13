@@ -205,7 +205,9 @@ def head(ctx, x, y, P, s, face=1, talk=0.0, look=0.0):
     r = 23 * s
     st = P['style']
     if st == 'long':
-        src(ctx, P['hair']); rr(ctx, x - r * 1.08, y - r * 0.6, r * 2.16, r * 2.3, r * 0.8); ctx.fill()
+        src(ctx, P['hair']); rr(ctx, x - r * 1.08, y - r * 0.7, r * 2.16, r * 1.55, r * 0.8); ctx.fill()
+        rr(ctx, x - r * 1.18, y - r * 0.2, r * 0.6, r * 1.85, r * 0.3); ctx.fill()
+        rr(ctx, x + r * 0.58, y - r * 0.2, r * 0.6, r * 1.85, r * 0.3); ctx.fill()
     circle(ctx, x, y, r, P['skin'])
     # hair
     src(ctx, P['hair'])
@@ -226,21 +228,30 @@ def head(ctx, x, y, P, s, face=1, talk=0.0, look=0.0):
         src(ctx, '#ffffff'); rr(ctx, x - r * 1.1, y - 8 * s, r * 2.2, 7 * s, 3 * s); ctx.fill()
     # face
     ex = 7 * s * face + look * 4 * s
+    for dx in (-1, 1):  # ears
+        circle(ctx, x + dx * r * 0.98, y + 3 * s, 5 * s, P['skin'])
     for dx in (-8, 8):
-        circle(ctx, x + ex + dx * s * 0.9, y + 1 * s, 2.6 * s, '#2b1d16')
+        ctx.save(); ctx.translate(x + ex + dx * s * 0.9, y + 1 * s); ctx.scale(1, 1.25)
+        ctx.arc(0, 0, 4.2 * s, 0, 2 * math.pi); src(ctx, '#ffffff'); ctx.fill(); ctx.restore()
+        circle(ctx, x + ex + dx * s * 0.9 + look * 1.2 * s + face * 0.6 * s, y + 1.6 * s, 2.7 * s, '#3a2516')
+        circle(ctx, x + ex + dx * s * 0.9 + look * 1.2 * s + face * 0.6 * s + 0.9 * s, y + 0.6 * s, 0.9 * s, '#ffffff')
+        ctx.set_line_width(1.8 * s); src(ctx, P['hair'] if P['hair'] != '#e3b04b' else '#b8862f')
+        ctx.move_to(x + ex + dx * s * 0.9 - 4 * s, y - 7 * s); ctx.curve_to(x + ex + dx * s * 0.9 - 1 * s, y - 9.5 * s, x + ex + dx * s * 0.9 + 2 * s, y - 9.5 * s, x + ex + dx * s * 0.9 + 4.5 * s, y - 7.5 * s); ctx.stroke()
+    ctx.set_line_width(1.6 * s); src(ctx, '#000000', 0.18)
+    ctx.move_to(x + ex + face * 1 * s, y + 3 * s); ctx.curve_to(x + ex + face * 4 * s, y + 7 * s, x + ex + face * 2 * s, y + 8 * s, x + ex - face * 0.5 * s, y + 8 * s); ctx.stroke()
     if P.get('glasses'):
         ctx.set_line_width(1.8 * s); src(ctx, '#2b1d16')
         for dx in (-8, 8):
-            ctx.arc(x + ex + dx * s * 0.9, y + 1 * s, 6 * s, 0, 2 * math.pi); ctx.stroke()
-        ctx.move_to(x + ex - 1.8 * s, y + 1 * s); ctx.line_to(x + ex + 1.8 * s, y + 1 * s); ctx.stroke()
-    circle(ctx, x + ex - 12 * s, y + 8 * s, 3.4 * s, '#f28b82', 0.45)
-    circle(ctx, x + ex + 12 * s, y + 8 * s, 3.4 * s, '#f28b82', 0.45)
-    ctx.set_line_width(2.2 * s); src(ctx, '#7a3b2e')
+            ctx.arc(x + ex + dx * s * 0.9, y + 1 * s, 6.5 * s, 0, 2 * math.pi); ctx.stroke()
+        ctx.move_to(x + ex - 1.6 * s, y + 1 * s); ctx.line_to(x + ex + 1.6 * s, y + 1 * s); ctx.stroke()
+    circle(ctx, x + ex - 12 * s, y + 9 * s, 3.6 * s, '#f28b82', 0.4)
+    circle(ctx, x + ex + 12 * s, y + 9 * s, 3.6 * s, '#f28b82', 0.4)
+    ctx.set_line_width(2.2 * s); src(ctx, '#8a3b2e')
     if talk > 0:
         o = 2 + 4 * abs(math.sin(talk * 12))
-        src(ctx, '#7a2e2e'); ctx.save(); ctx.translate(x + ex, y + 11 * s); ctx.scale(1, o / 6); ctx.arc(0, 0, 5 * s, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        src(ctx, '#7a2e2e'); ctx.save(); ctx.translate(x + ex, y + 13 * s); ctx.scale(1, o / 6); ctx.arc(0, 0, 5 * s, 0, 2 * math.pi); ctx.restore(); ctx.fill()
     else:
-        ctx.arc(x + ex, y + 6 * s, 7 * s, 0.2 * math.pi, 0.8 * math.pi); ctx.stroke()
+        ctx.arc(x + ex, y + 8 * s, 6.5 * s, 0.18 * math.pi, 0.82 * math.pi); ctx.stroke()
 
 def person(ctx, name, x, yb, s=1.0, pose='stand', phase=0.0, face=1, phone=False, talk=0.0, arm_up=0.0, look=0.0, wave=0.0):
     P = PEOPLE[name]
@@ -350,7 +361,14 @@ def phone_frame(ctx, x, y, w, h):
     sx, sy, sw, sh = x + 12, y + 14, w - 24, h - 28
     return sx, sy, sw, sh
 
+DEFER = None  # when a list, captions and fades are queued and drawn after the camera
+
 def caption(ctx, s, t, T, sub=None):
+    if DEFER is not None:
+        DEFER.append(lambda c: _caption(c, s, t, T, sub)); return
+    _caption(ctx, s, t, T, sub)
+
+def _caption(ctx, s, t, T, sub=None):
     a = ease((t - 0.35) / 0.45) * (1 - ease((t - (T - 0.6)) / 0.4))
     if a <= 0: return
     size = 30
@@ -361,6 +379,11 @@ def caption(ctx, s, t, T, sub=None):
     if sub: text(ctx, sub, W / 2, y + 70, 20, '#ffd27a', 'normal', 'center', a)
 
 def fade(ctx, t, T, fin=0.35, fout=0.35):
+    if DEFER is not None:
+        DEFER.append(lambda c: _fade(c, t, T, fin, fout)); return
+    _fade(ctx, t, T, fin, fout)
+
+def _fade(ctx, t, T, fin=0.35, fout=0.35):
     a = max(1 - t / fin if fin else 0, 1 - (T - t) / fout if fout else 0)
     if a > 0:
         src(ctx, '#000000', clamp(a)); ctx.paint()
