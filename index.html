@@ -374,6 +374,14 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <p id="infoIng"></p><p id="infoPrice" class="mut"></p>
 <div class="acts"><button class="pri" id="infoAdd">Aggiungi al mio ordine</button></div>
 </div></div>
+<style>
+#ptr{position:fixed;left:50%;top:0;z-index:20;transform:translate(-50%,-60px);display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;font-size:14px;font-weight:600;box-shadow:0 6px 20px #0003;pointer-events:none;opacity:0;transition:opacity .15s}
+#ptr svg{width:22px;height:22px;color:var(--acc);transition:transform .15s}
+#ptr.ready svg{transform:rotate(180deg)}
+#ptr.spin svg{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+</style>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg><span>Trascina per aggiornare</span></div>
 <div id="toast"></div>
 <div id="ren" class="rdlg" role="dialog" aria-modal="true" aria-labelledby="renT"><div><p id="renT" style="margin-top:0;font-weight:600">Rinomina la sessione</p><input id="renIn" maxlength="60" aria-label="Nuovo nome"><p class="mut" id="renNote" style="margin:8px 0 0"></p><div class="acts"><button class="sec" id="renNo">Annulla</button><button class="pri" id="renOk">Salva</button></div></div></div>
 <style>.rdlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:8}.rdlg.on{display:grid}.rdlg>div{background:var(--bg);border-radius:16px;padding:20px;max-width:400px;width:100%}
@@ -434,6 +442,25 @@ addEventListener('DOMContentLoaded',()=>{
   if(standalone)return;
   if(ios){box().hidden=false;document.getElementById('instTx').textContent='Su iPhone: tocca il pulsante Condividi di Safari, poi "Aggiungi alla schermata Home".';document.getElementById('instBtn').hidden=true}
   document.getElementById('instBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r&&r.outcome==='accepted')box().hidden=true});
+});
+}
+</script>
+<script>
+/* Trascina verso il basso per aggiornare (solo nell'app installata) */
+{
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone)addEventListener('DOMContentLoaded',()=>{
+  const el=document.getElementById('ptr'),tx=el.querySelector('span'),TH=90;let y0=null,dy=0,busy=false;
+  const blocked=t=>t.closest('.gtrack,#info,#dlg,#ren,input,textarea,select,#sug')||document.querySelector('#info.on,#dlg.on,#ren.on');
+  const show=d=>{const p=Math.min(d,TH*1.4);el.style.transform=`translate(-50%,${p*0.7-50}px)`;el.style.opacity=Math.min(1,d/40);el.classList.toggle('ready',d>=TH);tx.textContent=d>=TH?'Rilascia per aggiornare':'Trascina per aggiornare'};
+  const hide=()=>{el.style.transform='translate(-50%,-60px)';el.style.opacity=0;el.classList.remove('ready')};
+  addEventListener('touchstart',e=>{if(busy||scrollY>0||e.touches.length!==1||blocked(e.target)){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0&&scrollY<=0)show(dy);else hide()},{passive:true});
+  addEventListener('touchend',async()=>{if(y0==null)return;y0=null;
+    if(dy>=TH){busy=true;el.classList.remove('ready');el.classList.add('spin');tx.textContent='Aggiornamento…';el.style.transform='translate(-50%,24px)';el.style.opacity=1;
+      try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}
+      setTimeout(()=>location.reload(),300)}
+    else hide()},{passive:true});
 });
 }
 </script>
