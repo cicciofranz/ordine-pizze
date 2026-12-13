@@ -55,6 +55,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2 2 0 0 1-2 2C9.9 19 4.9 14 4.5 5.6A2 2 0 0 1 5 3.5z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
 <symbol id="i-near" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6a2 2 0 0 1-2-2 2 2 0 0 1 2-2h11v4"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
 <symbol id="art-oven" viewBox="0 0 240 160">
 <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -121,7 +122,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
 </div></header>
 <main>
-<p class="note" id="arch" hidden>Questa sessione è archiviata: puoi consultarla ma non si possono più aggiungere ordini.</p>
+<p class="note" id="arch" hidden>La raccolta degli ordini è chiusa: la lista resta consultabile. Qui sotto trovi quanto devi e come pagare.</p>
 <div id="pzCard" hidden></div>
 <p class="note" id="gone" hidden>Questa sessione non esiste più o il link è sbagliato.</p>
 
@@ -178,9 +179,37 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <pre id="sum" class="mut">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
 <div class="acts"><a class="btn wa" id="sendSum" target="_blank" rel="noopener">Manda il riepilogo su WhatsApp</a><button class="sec" id="copySum">Copia testo</button></div>
 
+<style>
+.payrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.paid{color:var(--ok);font-weight:600}
+.chk{min-height:40px;padding:6px 12px;font-size:14px;background:var(--redk);color:var(--ink)}
+.chk.on{background:var(--ok);color:#fff}
+.meth{display:grid;gap:8px;margin:12px 0}
+.meth .pz{margin:0}
+.meth code{font-size:15px;overflow-wrap:anywhere}
+.me{background:var(--redk);border-radius:14px;padding:14px;margin:8px 0}
+.me b{font-size:28px;display:block;line-height:1.1}
+#payForm input{margin-bottom:2px}
+</style>
+<section id="payBox" hidden>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Pagamenti</h2>
+<div id="payMe"></div>
+<div class="meth" id="payMeth"></div>
+<div id="payList"></div>
+</section>
+
 <section id="ownerBox" hidden>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Gestione sessione</h2>
 <p class="mut">Questa parte la vedi solo tu, che hai creato la sessione.</p>
+<details id="payForm"><summary style="cursor:pointer;font-weight:600">Come vuoi ricevere i soldi</summary>
+<p class="mut">Compila solo quello che usi. Questi dati saranno visibili a chiunque abbia il link dell'ordine.</p>
+<label for="pSat">Satispay: numero di telefono</label><input id="pSat" type="tel" maxlength="20" placeholder="Es. 333 1234567">
+<label for="pPP">PayPal.me: nome utente</label><input id="pPP" maxlength="40" placeholder="Es. franzrossi (da paypal.me/franzrossi)">
+<label for="pRev">Revolut: nome utente (Revtag)</label><input id="pRev" maxlength="40" placeholder="Es. franzr (da revolut.me/franzr)">
+<label for="pIban">IBAN</label><input id="pIban" maxlength="42" placeholder="IT00 X000 0000 0000 0000 0000 000" autocapitalize="characters">
+<label for="pHold">Intestatario del conto</label><input id="pHold" maxlength="60">
+<div class="acts"><button class="sec" id="paySave">Salva metodi di pagamento</button></div>
+</details>
 <div class="acts"><button class="sec" id="archive">Archivia</button><button class="pri" id="delete">Elimina sessione</button></div>
 </section>
 </main>
@@ -322,7 +351,8 @@ function renderSess(){
   renderPz();
   $('#arch').hidden=isOpen();$('#orderBox').hidden=!isOpen();
   $('#ownerBox').hidden=!isOwner();
-  $('#archive').textContent=isOpen()?'Archivia (chiudi gli ordini)':'Riapri la sessione';
+  $('#archive').textContent=isOpen()?'Chiudi la raccolta e passa ai pagamenti':'Riapri la raccolta ordini';
+  fillPayForm();
   renderMenu();renderOrders();
 }
 function renderMenu(){
@@ -348,6 +378,7 @@ function renderOrders(){
     return `<div class="ord"><div><b>${esc(o.name)}</b><span class="mut">${o.items.map(i=>esc(i.q+'× '+nameOf(i.k)+(i.note?' ('+i.note+')':''))).join(', ')}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span>${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:'<span></span>'}</div>`}).join(''):empty;
   $('#sN').textContent=n;$('#sP').textContent=orders.length;$('#sT').textContent=eur(t)+(miss?'+':'');
   renderPrices();
+  renderPay();
   const s=summary();
   $('#sum').textContent=s||'Il riepilogo comparirà qui appena arriva il primo ordine.';$('#sum').className=s?'':'mut';
   $('#sendSum').href=s?wa(s):'#';$('#sendSum').style.opacity=s?1:.5;
@@ -372,8 +403,8 @@ function summary(){
   const head=[sess.pizzeria?'':sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
   return [`🍕 *${sess.title}* — riepilogo`,head,`${n} pizze · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} pizze senza prezzo)`:''}`,'','*Da ordinare in pizzeria*',
     ...[...agg].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([l,q])=>`${q}× ${l}`),'','*Quanto paga ciascuno*',
-    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}`}),
-    ...pzLines()].filter((l,i)=>l!==''||i>2).join('\n');
+    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}${sess.paid?.[o.id]?' ✅ pagato':''}`}),
+    ...pzLines(),...payLines()].filter((l,i)=>l!==''||i>2).join('\n');
 }
 
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)addToCart(b.dataset.k,nameOf(b.dataset.k))});
@@ -414,8 +445,8 @@ $('#copySum').addEventListener('click',async()=>{const s=summary();if(!s){toast(
 $('#sendSum').addEventListener('click',e=>{if(!orders.length){e.preventDefault();toast('Ancora nessun ordine')}});
 $('#archive').addEventListener('click',async()=>{
   const open=isOpen();
-  if(open&&!await ask('Archiviare la sessione? Nessuno potrà più aggiungere ordini, ma la lista resta consultabile. Puoi riaprirla quando vuoi.'))return;
-  try{await S.update(sid,{status:open?'archived':'open'});toast(open?'Sessione archiviata':'Sessione riaperta')}catch(e){toast('Operazione non riuscita')}
+  if(open&&!await ask('Chiudere la raccolta? Nessuno potrà più aggiungere ordini e a tutti comparirà la sezione Pagamenti. Puoi riaprirla quando vuoi.'))return;
+  try{await S.update(sid,{status:open?'archived':'open'});toast(open?'Raccolta chiusa: ora si paga':'Raccolta riaperta')}catch(e){toast('Operazione non riuscita')}
 });
 $('#delete').addEventListener('click',async()=>{
   if(!await ask('Eliminare definitivamente la sessione e tutti gli ordini? Il link smetterà di funzionare.'))return;
@@ -503,6 +534,60 @@ function renderPz(){
 function pzLines(){
   const p=sess.pizzeria;if(!p||!p.name)return [];
   return ['',`*Pizzeria:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
+}
+
+/* ---------- pagamenti ---------- */
+const clean=(v,re)=>String(v||'').trim().replace(re,'').replace(/^@/,'').replace(/\/.*$/,'');
+const ibanFmt=v=>String(v||'').replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
+const amt=n=>(Math.round(n*100)/100).toFixed(2);
+const hasPay=p=>p&&(p.satispay||p.paypal||p.revolut||p.iban);
+function fillPayForm(){
+  const p=sess.pay||{},f=document.activeElement;
+  [['#pSat',p.satispay],['#pPP',p.paypal],['#pRev',p.revolut],['#pIban',p.iban?ibanFmt(p.iban):''],['#pHold',p.holder]].forEach(([id,v])=>{if(f!==$(id))$(id).value=v||''});
+}
+$('#paySave').addEventListener('click',async()=>{
+  const iban=$('#pIban').value.replace(/\s/g,'').toUpperCase();
+  if(iban&&!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)){toast('IBAN non valido');return}
+  const pay={satispay:$('#pSat').value.trim(),paypal:clean($('#pPP').value,/^(https?:\/\/)?(www\.)?paypal\.me\//i),
+    revolut:clean($('#pRev').value,/^(https?:\/\/)?(www\.)?revolut\.me\//i),iban,holder:$('#pHold').value.trim()};
+  try{await S.update(sid,{pay});toast('Metodi di pagamento salvati')}catch(e){toast('Non salvato')}
+});
+function myDue(){
+  let t=0,miss=0;orders.filter(o=>o.uid===S.uid).forEach(o=>{const r=ordTot(o);t+=r.t;miss+=r.miss});return{t,miss};
+}
+function renderPay(){
+  const p=sess.pay||{},box=$('#payBox');
+  const show=!isOpen()&&orders.length&&(hasPay(p)||isOwner());
+  box.hidden=!show;if(!show)return;
+  const me=myDue(),myName=orders.find(o=>o.uid===S.uid)?.name||'';
+  const causale=`${sess.title}${myName?' - '+myName:''}`;
+  $('#payMe').innerHTML=me.t||me.miss?`<div class="me">Il tuo totale<b>${eur(me.t)}</b>${me.miss?'<span class="tbd">+ pizze senza prezzo: controlla in "Prezzi"</span>':''}</div>`:'';
+  const a=me.t>0?amt(me.t):'';
+  const m=[];
+  if(p.satispay)m.push(`<div class="pz"><div class="top"><b>Satispay</b><span></span><span class="addr">Apri Satispay e invia${a?' '+esc(eur(me.t)):''} al numero <code>${esc(p.satispay)}</code></span></div><div class="acts"><button class="sec" data-copy="${esc(p.satispay)}">Copia numero</button></div></div>`);
+  if(p.paypal)m.push(`<div class="pz"><div class="top"><b>PayPal</b><span></span><span class="addr">paypal.me/${esc(p.paypal)}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://paypal.me/${encodeURIComponent(p.paypal)}${a?'/'+a+'EUR':''}">Paga${a?' '+esc(eur(me.t)):''} con PayPal</a></div></div>`);
+  if(p.revolut)m.push(`<div class="pz"><div class="top"><b>Revolut</b><span></span><span class="addr">revolut.me/${esc(p.revolut)}${a?' · importo da inserire: '+esc(eur(me.t)):''}</span></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://revolut.me/${encodeURIComponent(p.revolut)}">Paga con Revolut</a></div></div>`);
+  if(p.iban)m.push(`<div class="pz"><div class="top"><b>Bonifico</b><span></span><span class="addr"><code>${esc(ibanFmt(p.iban))}</code>${p.holder?'<br>Intestato a '+esc(p.holder):''}<br>Causale: ${esc(causale)}</span></div><div class="acts"><button class="sec" data-copy="${esc(p.iban)}">Copia IBAN</button><button class="sec" data-copy="${esc(causale)}">Copia causale</button></div></div>`);
+  $('#payMeth').innerHTML=m.length?m.join(''):'<p class="mut">Non hai ancora indicato come ricevere i soldi: compila "Come vuoi ricevere i soldi" qui sotto.</p>';
+  const own=isOwner();
+  $('#payList').innerHTML=`<p class="mut" style="margin:16px 0 4px">${own?'Segna chi ti ha già pagato:':'Chi ha già pagato:'}</p>`+orders.map(o=>{const r=ordTot(o),pd=!!sess.paid?.[o.id];
+    return `<div class="payrow"><b>${esc(o.name)}</b><span>${eur(r.t)}${r.miss?'+':''}</span>${own?`<button class="chk ${pd?'on':''}" data-paid="${esc(o.id)}" aria-pressed="${pd}">${pd?'Pagato ✓':'Da pagare'}</button>`:`<span class="${pd?'paid':'mut'}">${pd?'Pagato ✓':'Da pagare'}</span>`}</div>`}).join('');
+}
+$('#payBox').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy.replace(/\s/g,c.textContent.includes('IBAN')?'':' '));toast('Copiato')}catch(err){toast(c.dataset.copy)}return}
+  const b=e.target.closest('[data-paid]');
+  if(b&&isOwner()){const id=b.dataset.paid;try{await S.update(sid,{['paid.'+id]:!sess.paid?.[id]})}catch(err){toast('Non salvato')}}
+});
+function payLines(){
+  const p=sess.pay;if(!hasPay(p)||isOpen())return [];
+  const l=['','*Come pagare*'];
+  if(p.satispay)l.push('Satispay: '+p.satispay);
+  if(p.paypal)l.push('PayPal: https://paypal.me/'+p.paypal);
+  if(p.revolut)l.push('Revolut: https://revolut.me/'+p.revolut);
+  if(p.iban)l.push('IBAN: '+ibanFmt(p.iban)+(p.holder?' ('+p.holder+')':''));
+  l.push('Importi personali e link diretti: '+linkOf(sid));
+  return l;
 }
 
 /* ---------- navigazione ---------- */
