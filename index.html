@@ -418,10 +418,12 @@ if(cur!=='it'){
 {
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+const ua=navigator.userAgent,ipadOS=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+const phone=(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||ipadOS;
+const ios=(/iphone|ipad|ipod/i.test(ua)||ipadOS)&&!/crios|fxios/i.test(ua);
 let deferred=null;
 const box=()=>document.getElementById('inst');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){box().hidden=false}});
+addEventListener('beforeinstallprompt',e=>{if(!phone)return;e.preventDefault();deferred=e;if(!standalone){box().hidden=false}});
 addEventListener('appinstalled',()=>{box().hidden=true;deferred=null});
 const place=()=>{const b=box(),l=document.getElementById('lang');if(!b||!l)return;const on=!b.hidden&&b.offsetParent!==null;l.style.top=(on?b.offsetHeight+10:10)+'px'};
 addEventListener('DOMContentLoaded',()=>{try{const ro=new ResizeObserver(place);ro.observe(box());new MutationObserver(place).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']})}catch(e){}});
