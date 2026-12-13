@@ -124,6 +124,27 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .catchip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--redk);color:var(--ink);margin-left:6px}
 </style>
+<style>
+.guide{margin:20px 0 0;background:var(--redk);border-radius:16px;padding:12px 12px 8px;position:relative}
+.guide .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.guide .gtrack::-webkit-scrollbar{display:none}
+.guide .gs{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;min-height:84px;padding-right:30px}
+.guide .gi{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--acc);position:relative}
+.guide .gi .ic{width:28px;height:28px}
+.guide .gi b{position:absolute;top:-4px;right:-4px;background:var(--red);color:var(--on);border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center}
+.guide .gt{font-weight:700;font-size:16px;line-height:1.25}
+.guide .gx{font-size:14px;line-height:1.4;color:var(--ink);opacity:.85;margin-top:2px}
+.guide .gnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.guide .gnav button{min-height:36px;min-width:44px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:14px}
+.guide .gnav button:disabled{opacity:.35}
+.guide .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.guide .dots i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.25}
+.guide .dots i.on{opacity:.9;background:var(--acc)}
+.guide .gclose{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:transparent;color:var(--mut);font-size:20px}
+.gopen{margin:16px 0 0;background:none;color:var(--acc);padding:0;min-height:32px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.guide .gtrack{scroll-behavior:auto}}
+</style>
+<div id="gLanding"></div>
 <div id="tiles"></div>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
 <div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
@@ -136,6 +157,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" class="toLanding">‹ Home</a></div>
 <div class="hd"><div><h1 id="cTitle" translate="no">Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo WhatsApp, ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use id="cArt" href="#art-pizza"/></svg></div></div></header>
 <main>
+<div id="gHome"></div>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
 <h2><svg class="ic" aria-hidden="true"><use class="ic1" href="#i-oven"/></svg>Nuovo ordine</h2>
 <label for="nTitle">Nome della serata</label><input id="nTitle" value="" maxlength="60">
@@ -186,6 +208,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
 </div></header>
 <main>
+<div id="gSess"></div>
 <p class="note" id="arch" hidden>La raccolta degli ordini è chiusa: la lista resta consultabile. Qui sotto trovi quanto devi e come pagare.</p>
 <div id="pzCard" hidden></div>
 <p class="note" id="gone" hidden>Questa sessione non esiste più o il link è sbagliato.</p>
@@ -471,6 +494,7 @@ function showLanding(){
   CAT='pizza';document.documentElement.dataset.cat='home';setFav('🍽️');$('#tfT').textContent='Stasera al ristorante?';
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
+  guideLanding();
   const m=mine();
   $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><span class="mact"><button class="ren" data-ren="${esc(x.id)}" aria-label="Rinomina ${esc(x.title)}">Rinomina</button><button class="ren rm" data-rm="${esc(x.id)}" aria-label="Elimina ${esc(x.title)}">Elimina</button><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></span></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
 }
@@ -483,6 +507,7 @@ function showHome(c){
   $('#nBrand').innerHTML=(d.brandList||[]).map(b=>`<option>${esc(b)}</option>`).join('');
   $('#nTitle').value='';$('#nTitle').placeholder=d.def;$('#nPlace').value='';$('#nPhone').value='';$('#nTime').value='';clearPick();hideSug();
   $('#nMenu').value=d.brandList?'':(LS.get('pz-menu-'+CAT,null)??F.ITEMS[CAT].map(x=>x.name+'; '+(x.price==null?'':String(x.price).replace('.',','))).join('\n'));
+  guideHome();
   setTimeout(loadDraft,0);
 }
 $('#mine').addEventListener('click',async e=>{
@@ -555,6 +580,7 @@ function renderSess(){
   $('#ownerBox').hidden=!isOwner();
   $('#archive').textContent=isOpen()?'Chiudi la raccolta e passa ai pagamenti':'Riapri la raccolta ordini';
   fillPayForm();
+  {const g=sid+CAT+isOwner();if($('#gSess').dataset.g!==g){$('#gSess').dataset.g=g;guideSess()}}
   renderMenu();renderOrders();
 }
 function menuItems(){
@@ -824,6 +850,50 @@ DRAFT.forEach(id=>$(id).addEventListener('change',saveDraft));
 addEventListener('pagehide',saveDraft);
 
 if(/^https:\/\//.test(THEFORK_LINK)){$('#tfLink').href=THEFORK_LINK;$('#tfNote').hidden=false}
+
+/* ---------- guida "Come funziona" (finestra a scorrimento) ---------- */
+function guide(id,key,steps){
+  const box=$('#'+id);if(!box)return;
+  const closed=LS.get('pz-guide-'+key,false);
+  if(closed){box.innerHTML='<button class="gopen" type="button">ⓘ Come funziona?</button>';box.firstChild.onclick=()=>{LS.set('pz-guide-'+key,false);guide(id,key,steps)};return}
+  box.innerHTML=`<section class="guide" aria-label="Come funziona" aria-roledescription="carosello"><button class="gclose" type="button" aria-label="Nascondi la guida">×</button><div class="gtrack" tabindex="0">${steps.map((s,i)=>`<div class="gs" role="group" aria-label="Passo ${i+1} di ${steps.length}"><div class="gi"><svg class="ic" aria-hidden="true"><use href="#${s[0]}"/></svg><b>${i+1}</b></div><div><div class="gt">${esc(s[1])}</div><div class="gx">${esc(s[2])}</div></div></div>`).join('')}</div><div class="gnav"><button type="button" class="gp" aria-label="Spiegazione precedente">‹ Indietro</button><span class="dots">${steps.map(()=>'<i></i>').join('')}</span><button type="button" class="gn" aria-label="Spiegazione successiva">Avanti ›</button></div></section>`;
+  const tr=box.querySelector('.gtrack'),dots=[...box.querySelectorAll('.dots i')],p=box.querySelector('.gp'),n=box.querySelector('.gn');
+  const idx=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
+  const upd=()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',j===i));p.disabled=i===0;n.textContent=i>=steps.length-1?'Ricomincia ↺':'Avanti ›'};
+  const goTo=i=>tr.scrollTo({left:i*tr.clientWidth});
+  p.onclick=()=>goTo(Math.max(0,idx()-1));
+  n.onclick=()=>{const i=idx();goTo(i>=steps.length-1?0:i+1)};
+  tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(upd,60)});
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.onclick()}if(e.key==='ArrowLeft'){e.preventDefault();p.onclick()}});
+  box.querySelector('.gclose').onclick=()=>{LS.set('pz-guide-'+key,true);guide(id,key,steps)};
+  upd();
+}
+const ICO={pizza:'i-pizza',sushi:'i-nigiri',piadina:'i-piada',hamburger:'i-burger',poke:'i-bowl'};
+function guideLanding(){guide('gLanding','landing',[
+  ['i-list','Scegli cosa mangiare','Tocca Pizza, Sushi, Piadina, Hamburger o Poke qui sotto.'],
+  ['i-pin','Crea l\'ordine','Dai un nome alla serata, scegli il locale e premi "Crea ordine e ottieni il link".'],
+  ['i-chat','Invita il gruppo WhatsApp','Manda il link nel gruppo WhatsApp: chi lo apre può ordinare, senza registrarsi.'],
+  ['i-hat','Ognuno sceglie il suo','Ognuno aggiunge i suoi prodotti e la lista si aggiorna per tutti in tempo reale.'],
+  ['i-tag','Riepilogo pronto','Chi ha creato l\'ordine chiude la raccolta e manda il riepilogo su WhatsApp: quantità da ordinare e quanto paga ciascuno.'],
+  ['i-wallet','Raccogli i soldi','Ognuno vede il suo totale e paga con Satispay, PayPal, bonifico o gli altri metodi indicati.'],
+  ['i-list','Ritrova i tuoi ordini','In "Le tue sessioni" puoi riaprire, rinominare o eliminare gli ordini.']])}
+function guideHome(){const d=C(),br=!!d.brandList;guide('gHome','home-'+CAT,[
+  [ICONS[CAT][0],'Dai un nome alla serata',`Per esempio "Venerdì con i colleghi". Se lo lasci vuoto si chiamerà "${d.def}".`],
+  ...(br?[['i-list','Scegli la catena','Indica la catena o il locale: il menu è già pronto e chi partecipa può cambiarlo dal menu a tendina.']]:[]),
+  ['i-pin',`Indica ${d.place.toLowerCase()==='locale'?'il locale':'la '+d.place.toLowerCase()}`,'Scrivi il nome e scegli tra i suggerimenti, oppure cercalo su Google Maps. Indirizzo, telefono e mappa saranno visibili a tutti.'],
+  ['i-phone','Telefono e orario','Il telefono serve per chiamare e ordinare; l\'orario di ritiro compare nel riepilogo. Sono facoltativi.'],
+  br?['i-tag','Prezzi','I prezzi delle catene cambiano da locale a locale: si inseriscono dopo, nella sezione Prezzi dell\'ordine.']
+    :['i-tag','Menù e prezzi','Apri "Menù e prezzi" per cambiare prodotti e prezzi di esempio: un prodotto per riga, nome; prezzo.'],
+  ['i-chat','Crea e invita','Premi "Crea ordine e ottieni il link", poi "Invita il gruppo su WhatsApp".']])}
+function guideSess(){const d=C(),br=!!d.brandList,own=isOwner();guide('gSess','sess-'+CAT,[
+  ['i-hat','Scrivi il tuo nome','Così nel riepilogo si vede chi ha ordinato cosa.'],
+  [ICO[CAT]||'i-list','Scegli i prodotti',`Tocca un prodotto per aggiungerlo${br?', cambia catena dal menu a tendina':''} e usa la ricerca per trovarlo prima.`],
+  ['i-list','Guarda la "i"','La "i" su ogni prodotto mostra l\'illustrazione grande e gli ingredienti.'],
+  ['i-peel','Aggiungi alla lista','Controlla quantità e note nel carrello, poi premi "Aggiungi alla lista". Puoi modificarlo finché la raccolta è aperta.'],
+  ['i-tag','Completa i prezzi','In "Prezzi" chiunque può inserire quelli mancanti finché la raccolta è aperta; i totali si aggiornano per tutti.'],
+  own?['i-key','Chiudi e manda il riepilogo','Quando tutti hanno ordinato, in "Gestione sessione" chiudi la raccolta e manda il riepilogo su WhatsApp.']
+     :['i-chat','Il riepilogo','Chi ha creato l\'ordine chiude la raccolta e manda il riepilogo nel gruppo WhatsApp.'],
+  ['i-wallet','Paga la tua parte','Dopo la chiusura compare "Pagamenti": vedi il tuo totale e paghi con il metodo indicato.']])}
 
 /* ---------- pagamenti ---------- */
 const clean=(v,re)=>String(v||'').trim().replace(re,'').replace(/^@/,'').replace(/\/.*$/,'');
