@@ -66,3 +66,13 @@ Serve per avere i suggerimenti con le stelle, la ricerca "qui vicino", il telefo
 L'app ha cinque sezioni: pizza, sushi, piadina, hamburger e poke. Menu, ingredienti e illustrazioni stanno nel file `catalog.js`. Una riga per prodotto, nel formato `nome|illustrazione|ingredienti|prezzo`; le righe che iniziano con `#` sono titoli di sezione.
 Per hamburger, piadina e poke ci sono i cataloghi delle catene principali più una lista "Altro". I menu delle catene cambiano spesso: aggiorna `catalog.js` quando serve. I prezzi delle catene restano vuoti, perché variano da locale a locale.
 Le illustrazioni sono disegni originali: non vengono usate foto né loghi delle catene.
+
+## Privacy: cancellazione automatica dopo 90 giorni
+
+Ogni sessione e ogni ordine hanno un campo `exp` con la data di scadenza (90 giorni dalla creazione). Per far cancellare a Firebase i dati scaduti, una volta sola:
+
+1. Apri la console Firebase → **Firestore Database** → scheda **TTL** (o "Criteri TTL").
+2. **Crea criterio**: gruppo di raccolte `sessions`, campo `exp` → Salva.
+3. Crea un secondo criterio: gruppo di raccolte `orders`, campo `exp` → Salva.
+
+Firebase cancella i documenti scaduti entro circa 24 ore dalla scadenza. L'informativa è in `privacy.html`.
