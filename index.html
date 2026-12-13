@@ -493,12 +493,14 @@ function showSug(list,label){
   results=list;const box=$('#sug');
   if(!list.length){box.innerHTML=`<p class="mut" style="padding:10px 12px;margin:0">${esc(label||'Nessuna pizzeria trovata')}</p>`}
   else box.innerHTML=list.map((p,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc([km(p),p.address].filter(Boolean).join(' · '))}</span></button>`).join('');
+  if(!GOOGLE_MAPS_KEY)box.insertAdjacentHTML('beforeend','<p class="mut" style="padding:6px 12px;margin:0;font-size:13px">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></p>');
   box.hidden=false;$('#nPlace').setAttribute('aria-expanded','true');
 }
 function hideSug(){$('#sug').hidden=true;$('#nPlace').setAttribute('aria-expanded','false')}
 function pick(p){
   picked=p;hideSug();$('#nPlace').value=p.name;$('#nPhone').value=p.phones.join(', ');
   $('#picked').innerHTML=`<div class="pz"><div class="top"><b>${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia pizzeria</button></div></div>`;
+  if(p.osm&&!p.phones.length){osmPhones(p).then(ph=>{if(picked!==p||!ph.length)return;p.phones=ph;if(!$('#nPhone').value.trim()){$('#nPhone').value=ph.join(', ');toast('Telefono trovato su OpenStreetMap')}}).catch(()=>{})}
 }
 function clearPick(){picked=null;$('#picked').innerHTML=''}
 function pizzeriaData(){
@@ -508,10 +510,28 @@ function pizzeriaData(){
   return {id:base.id,name,address:base.address,rating:base.rating,count:base.count,phones,maps:mapsUrl(base)};
 }
 let tq;
+/* OpenStreetMap: suggerimenti (Photon) e telefono (Overpass), senza chiavi */
+async function osmSearch(q){
+  const u='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=8&bbox=6.6,35.4,18.6,47.1&osm_tag=amenity:restaurant&osm_tag=amenity:fast_food'+(myLoc?`&lat=${myLoc.lat}&lon=${myLoc.lng}`:'');
+  const r=await fetch(u);if(!r.ok)throw new Error('osm');const j=await r.json();
+  return (j.features||[]).filter(f=>f.properties&&f.properties.name).map(f=>{const p=f.properties,c=f.geometry?.coordinates||[];
+    const addr=[[p.street,p.housenumber].filter(Boolean).join(' '),p.city||p.town||p.village||p.county].filter(Boolean).join(', ');
+    return{id:'',osm:(p.osm_type||'')+(p.osm_id||''),name:String(p.name).slice(0,80),address:addr,rating:null,count:0,phones:[],phoneIntl:'',maps:'',lat:c[1]??null,lng:c[0]??null}});
+}
+async function osmPhones(p){
+  const t={N:'node',W:'way',R:'relation'}[p.osm?.[0]],id=p.osm?.slice(1);
+  if(!t||!/^\d+$/.test(id||''))return [];
+  const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(`[out:json][timeout:10];${t}(${id});out tags;`));
+  if(!r.ok)return [];const j=await r.json(),tg=j.elements?.[0]?.tags||{};
+  return [...new Set([tg.phone,tg['contact:phone'],tg['contact:mobile'],tg.mobile].filter(Boolean).join(';').split(';').map(x=>x.trim()).filter(Boolean))].slice(0,4);
+}
 $('#nPlace').addEventListener('input',e=>{
   if(picked&&e.target.value!==picked.name)clearPick();
   clearTimeout(tq);const q=e.target.value.trim();
-  if(q.length<3||!GOOGLE_MAPS_KEY){hideSug();return}
+  if(q.length<3){hideSug();return}
+  if(!GOOGLE_MAPS_KEY){tq=setTimeout(async()=>{const my=++seq;
+    try{const l=await osmSearch(q);if(my===seq)showSug(l,'Nessuna pizzeria trovata su OpenStreetMap: puoi scriverla a mano')}
+    catch(err){if(my===seq)showSug([],'Suggerimenti non disponibili: scrivi il nome a mano')}},400);return}
   tq=setTimeout(async()=>{const my=++seq;
     try{const P=await maps();const req={textQuery:q,fields:FIELDS,maxResultCount:6,language:'it',region:'it'};
       if(myLoc)req.locationBias={center:myLoc,radius:20000};
@@ -552,7 +572,7 @@ function pzLines(){
   return ['',`*Pizzeria:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
 }
 
-if(!GOOGLE_MAPS_KEY){$('#nPhone').placeholder='Es. 0586 123456';$('#nPlace').placeholder='Es. Da Gennaro';$('#near').lastChild.textContent='Cerca pizzerie qui vicino su Google Maps'}
+if(!GOOGLE_MAPS_KEY){$('#nPhone').placeholder='Si compila da solo se OpenStreetMap conosce il numero';$('#nPlace').placeholder='Scrivi il nome: ti suggerisco le pizzerie';$('#near').lastChild.textContent='Cerca pizzerie qui vicino su Google Maps'}
 
 /* ---------- link esterni e bozza del modulo ---------- */
 const mobile=matchMedia('(pointer:coarse)').matches;
