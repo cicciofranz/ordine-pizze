@@ -1,0 +1,24 @@
+{
+  "name": "Stasera? Cosa mangiamo?",
+  "short_name": "Stasera?",
+  "description": "Raccogli gli ordini del gruppo per pizza, sushi, piadina, hamburger e poke e manda il riepilogo su WhatsApp.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b2624",
+  "theme_color": "#2b2624",
+  "categories": ["food", "lifestyle", "social"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Stasera Pizza?", "url": "./?c=pizza", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stasera Sushi?", "url": "./?c=sushi", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stasera Hamburger?", "url": "./?c=hamburger", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stasera Poke?", "url": "./?c=poke", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

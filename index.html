@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stasera? Cosa mangiamo?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2c4 0 7.6 1.6 9.6 4.3L12 22 2.4 6.3C4.4 3.6 8 2 12 2z%27 fill=%27%23d7261e%27/%3E%3Ccircle cx=%279.5%27 cy=%279.5%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2714.5%27 cy=%2711%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2712%27 cy=%2715%27 r=%271.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b2624">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stasera?">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -147,6 +154,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 @media (prefers-reduced-motion:reduce){.guide .gtrack{scroll-behavior:auto}}
 </style>
 <div id="gLanding"></div>
+<style>
+#inst{margin:12px 0 0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+#inst img{width:44px;height:44px;border-radius:10px}
+#inst b{display:block;font-size:15px}#inst span{font-size:13px;color:var(--mut)}
+#inst button{min-height:44px}
+@media(max-width:420px){#inst{grid-template-columns:44px minmax(0,1fr)}#inst button{grid-column:1/-1}}
+</style>
+<div id="inst" hidden><img src="icons/icon-192.png" alt=""><div><b>Installa l'app sul telefono</b><span id="instTx">Icona nella schermata Home e apertura a schermo intero, senza browser.</span></div><button class="pri" id="instBtn" type="button">Installa</button></div>
 <div id="tiles"></div>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
 <div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
@@ -398,6 +413,23 @@ if(cur!=='it'){
 }
 }
 </script>
+<script>
+/* PWA: service worker e installazione */
+{
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+let deferred=null;
+const box=()=>document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){box().hidden=false}});
+addEventListener('appinstalled',()=>{box().hidden=true;deferred=null});
+addEventListener('DOMContentLoaded',()=>{
+  if(standalone)return;
+  if(ios){box().hidden=false;document.getElementById('instTx').textContent='Su iPhone: tocca il pulsante Condividi di Safari, poi "Aggiungi alla schermata Home".';document.getElementById('instBtn').hidden=true}
+  document.getElementById('instBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r&&r.outcome==='accepted')box().hidden=true});
+});
+}
+</script>
 <script src="catalog.js"></script>
 <script type="module">
 /* ============================================================
@@ -441,7 +473,7 @@ const FAV=e=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3
 function setFav(e){const l=document.querySelector('link[rel=icon]');if(l)l.href=FAV(e)}
 const NEAR={pizza:'pizzerie',sushi:'ristoranti di sushi',piadina:'piadinerie',hamburger:'hamburgerie',poke:'pokerie'};
 function setCat(c){
-  CAT=F.CATS[c]?c:'pizza';const d=C();document.documentElement.dataset.cat=CAT;
+  CAT=F.CATS[c]?c:'pizza';const d=C();document.documentElement.dataset.cat=CAT;document.querySelector('meta[name=theme-color]').content=TH[CAT][0];
   $('#cTitle').textContent=d.t;$('#cArt').setAttribute('href','#art-'+CAT);$('#sArt').setAttribute('href','#art-'+CAT);
   $('#lPlace').textContent=d.place+' (facoltativo)';$('#sUnit').textContent=d.unit;
   $('#tfT').textContent=`Stasera ${d.short} al tavolo?`;
@@ -493,7 +525,7 @@ function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 
 /* ---------- HOME ---------- */
 function showLanding(){
-  CAT='pizza';document.documentElement.dataset.cat='home';setFav('🍽️');$('#tfT').textContent='Stasera al ristorante?';
+  CAT='pizza';document.documentElement.dataset.cat='home';document.querySelector('meta[name=theme-color]').content='#2b2624';setFav('🍽️');$('#tfT').textContent='Stasera al ristorante?';
   $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
   $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   guideLanding();
