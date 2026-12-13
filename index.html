@@ -115,7 +115,9 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo WhatsApp: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
 <main>
 <style>
-#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+#tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+@media(min-width:560px){#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles .tile{grid-column:span 3}#tiles .tile:last-child{grid-column:span 6}}
+@media(min-width:780px){#tiles .tile{grid-column:span 2}#tiles .tile:nth-child(n+4){grid-column:span 3}#tiles .tile:last-child{grid-column:span 3}#tiles .tile{grid-template-columns:minmax(0,1fr) 80px}#tiles .tile svg{width:80px}}
 .tile{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:8px;text-decoration:none;background:var(--tc);color:var(--to);border-radius:18px;padding:18px 16px;min-height:120px;position:relative;overflow:hidden}
 .tile b{display:block;font-size:24px;line-height:1.1;font-weight:800}
 .tile span{display:block;font-size:14px;opacity:.85;margin-top:6px}
