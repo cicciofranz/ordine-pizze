@@ -299,6 +299,12 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 <pre id="sum" class="mut" translate="no">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
 <div class="acts"><a class="btn wa" id="sendSum" target="_blank" rel="noopener">Manda il riepilogo su WhatsApp</a><button class="sec" id="copySum">Copia testo</button></div>
 
+<section id="callBox" hidden>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Ordina al locale</h2>
+<p class="mut" id="callHint">Chiama con l'ordine davanti a te, a caratteri grandi, oppure mandalo su WhatsApp se il locale lo usa.</p>
+<div class="acts"><button id="callOpen" type="button"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Chiama tu</button><button class="sec" id="waShop" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Invia su WhatsApp al locale</button></div>
+</section>
+
 <style>
 .payrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
 .paid{color:var(--ok);font-weight:600}
@@ -734,7 +740,74 @@ function renderOrders(){
   const s=summary();
   $('#sum').textContent=s||'Il riepilogo comparirà qui appena arriva il primo ordine.';$('#sum').className=s?'':'mut';
   $('#sendSum').href=s?wa(s):'#';$('#sendSum').style.opacity=s?1:.5;
+  renderCallBox();if($('#cv').classList.contains('on'))cvRender();
 }
+
+/* ---------- Ordina al locale: "Chiama tu" e WhatsApp al locale ---------- */
+function orderRows(){
+  const bl=C().brandList||[],agg=new Map();
+  orders.forEach(o=>o.items.forEach(i=>{const br=bl.length?(F.BY[CAT][i.k]?.brand||'Altri prodotti'):'';const kk=br+'\u0001'+nameOf(i.k)+'\u0001'+(i.note||'');agg.set(kk,(agg.get(kk)||0)+i.q)}));
+  const bi=b=>{const x=bl.indexOf(b);return x<0?99:x};
+  return [...agg].map(([kk,q])=>{const [br,name,note]=kk.split('\u0001');return{br,name,note,q}}).sort((a,b)=>bi(a.br)-bi(b.br)||a.name.localeCompare(b.name,'it')||a.note.localeCompare(b.note,'it'));
+}
+const shopPhones=()=>((sess&&sess.pizzeria&&sess.pizzeria.phones)||[]).filter(Boolean);
+const waNum=n=>{let d=String(n).trim();const plus=d.startsWith('+');d=d.replace(/\D/g,'');if(!d)return '';if(plus)return d;if(d.startsWith('00'))return d.slice(2);if(d.startsWith('39')&&d.length>=11)return d;return '39'+d};
+const CV={get name(){return $('#cvName').value.trim()},get del(){return $('#cvMode').value==='c'},get addr(){return $('#cvAddr').value.trim()}};
+function shopMsg(){
+  const rows=orderRows(),n=rows.reduce((s,r)=>s+r.q,0),bl=(C().brandList||[]).length;let cur=null;const L=[];
+  for(const r of rows){if(bl&&r.br!==cur){cur=r.br;L.push('','*'+r.br+'*')}L.push(`${r.q}× ${r.name}${r.note?' ('+r.note+')':''}`)}
+  return ['Buonasera! Vorrei ordinare '+(CV.del?'con consegna a domicilio':'da asporto')+(CV.name?' a nome di '+CV.name:'')+'.',
+    sess.time?(CV.del?'Consegna':'Ritiro')+' alle '+sess.time+', se possibile.':'',
+    CV.del&&CV.addr?'Indirizzo: '+CV.addr:'','',`*Ordine (${n} ${C().unit})*`,...L,'','Potete confermarmi orario e totale? Grazie!'].filter((l,i,a)=>l!==''||(a[i-1]!==''&&i>0)).join('\n');
+}
+function renderCallBox(){
+  const box=$('#callBox');if(!box)return;
+  box.hidden=!orders.length;if(!orders.length)return;
+  const ph=shopPhones();
+  $('#callHint').textContent=ph.length?"Chiama con l'ordine davanti a te, a caratteri grandi, oppure mandalo su WhatsApp se il locale lo usa.":"Il numero del locale non è stato inserito: puoi comunque aprire l'ordine a caratteri grandi o mandarlo su WhatsApp scegliendo tu il contatto.";
+}
+function cvRender(){
+  const rows=orderRows();let cur=null,h='';const bl=(C().brandList||[]).length;
+  rows.forEach((r,i)=>{if(bl&&r.br!==cur){cur=r.br;h+=`<li class="br">${esc(r.br)}</li>`}h+=`<li><button type="button" aria-pressed="false" data-i="${i}"><span class="q">${r.q}×</span><span>${esc(r.name)}${r.note?`<span class="nt">${esc(r.note)}</span>`:''}</span></button></li>`});
+  $('#cvList').innerHTML=h;
+  const n=rows.reduce((s,r)=>s+r.q,0);let t=0,miss=0;orders.forEach(o=>{const r=ordTot(o);t+=r.t;miss+=r.miss});
+  $('#cvTot').textContent=`${n} ${C().unit} in tutto · totale previsto ${eur(t)}${miss?' (alcuni prezzi mancano)':''}`;
+  cvSay();
+}
+function cvSay(){
+  $('#cvAddrW').hidden=!CV.del;
+  const t=sess.time;
+  $('#cvSay').textContent='«Buonasera, vorrei fare un ordine '+(CV.del?'con consegna a domicilio':'da asporto')+(CV.name?' a nome di '+CV.name:'')+(t?(CV.del?', consegna alle ':', ritiro alle ')+t:'')+(CV.del&&CV.addr?', in '+CV.addr:'')+'.» Poi leggi le righe qui sotto e alla fine chiedi conferma di orario e totale.';
+  const ph=shopPhones();
+  $('#cvFoot').innerHTML=(ph.length?ph.map(n=>`<a class="btn pri" href="${esc(telHref(n))}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Chiama ${esc(n)}</a>`).join(''):'<p class="mut" style="margin:0;flex-basis:100%;text-align:center;font-size:14px">Nessun numero salvato per il locale.</p>')+'<button class="sec" id="cvWa" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Invia su WhatsApp</button>';
+}
+let wakeLock=null;
+async function keepAwake(on){try{if(on&&'wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen');else if(!on&&wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
+function cvOpen(){
+  if(!orders.length){toast('Ancora nessun ordine');return}
+  $('#cvT').textContent=(sess.pizzeria&&sess.pizzeria.name)||sess.place||sess.title;
+  if(!$('#cvName').value)$('#cvName').value=LS.get('pz-name','')||'';
+  cvRender();$('#cv').classList.add('on');document.body.style.overflow='hidden';keepAwake(true);$('#cvX').focus();
+}
+function cvClose(){$('#cv').classList.remove('on');document.body.style.overflow='';keepAwake(false)}
+function sendShop(){
+  if(!orders.length){toast('Ancora nessun ordine');return}
+  if(!$('#cvName').value)$('#cvName').value=LS.get('pz-name','')||'';
+  const ph=shopPhones().map(waNum).filter(Boolean),txt=encodeURIComponent(shopMsg());
+  const mob=ph.find(n=>/^393/.test(n))||ph[0];
+  window.open(mob?`https://wa.me/${mob}?text=${txt}`:`https://wa.me/?text=${txt}`,'_blank','noopener');
+  if(!mob)toast('Scegli tu il contatto del locale su WhatsApp');
+}
+$('#callOpen').addEventListener('click',cvOpen);
+$('#waShop').addEventListener('click',sendShop);
+$('#cvX').addEventListener('click',cvClose);
+$('#cv').addEventListener('keydown',e=>{if(e.key==='Escape')cvClose()});
+$('#cvList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+['cvName','cvAddr'].forEach(id=>$('#'+id).addEventListener('input',cvSay));
+$('#cvMode').addEventListener('change',cvSay);
+$('#cvFoot').addEventListener('click',e=>{if(e.target.closest('#cvWa'))sendShop()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#cv').classList.contains('on'))keepAwake(true)});
+
 function renderPrices(){
   const ks=[...new Set(orders.flatMap(o=>o.items.map(i=>i.k)))];
   const box=$('#prices');
@@ -1097,6 +1170,43 @@ addEventListener('popstate',()=>route(...here()));
 try{await initStore()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p class="note" style="margin:16px">Connessione al database non riuscita. Controlla la configurazione Firebase e il dominio autorizzato.</p>');throw e}
 route(...here());
 </script>
+<style>
+#cv{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:12;display:none;flex-direction:column}
+#cv.on{display:flex}
+#cv .cvh{background:var(--red);color:var(--on,#fff);padding:12px 16px;display:flex;gap:10px;align-items:center}
+#cv .cvh b{flex:1;font-size:18px;line-height:1.2}
+#cv .cvh button{background:transparent;color:inherit;border:2px solid currentColor;min-height:40px;padding:6px 12px}
+#cv .cvb{flex:1;overflow:auto;padding:14px 16px 20px;max-width:760px;width:100%;margin:0 auto}
+#cv .fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#cv .fl label{font-size:13px;color:var(--mut);display:block}
+#cv .fl input,#cv .fl select{width:100%}
+#cv .say{background:var(--redk);border-radius:14px;padding:12px 14px;font-size:19px;line-height:1.4;margin:6px 0 12px}
+#cv .say small{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+#cvList{list-style:none;padding:0;margin:0}
+#cvList li{border-bottom:1px solid var(--line)}
+#cvList .br{font-size:14px;font-weight:700;color:var(--mut);padding:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+#cvList button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 4px;cursor:pointer;font-size:24px;line-height:1.25;font-weight:600}
+#cvList button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cvList .q{min-width:2.2em;color:var(--red);font-weight:800}
+#cvList .nt{display:block;font-size:16px;font-weight:400;color:var(--mut)}
+#cvList button[aria-pressed=true]{opacity:.35;text-decoration:line-through}
+#cv .cvf{border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg)}
+#cv .cvf .btn,#cv .cvf button{flex:1 1 160px}
+#cv .tot{font-size:16px;color:var(--mut);margin:12px 0 0}
+@media(max-width:420px){#cv .fl{grid-template-columns:1fr}#cvList button{font-size:22px}}
+</style>
+<div id="cv" role="dialog" aria-modal="true" aria-labelledby="cvT">
+<div class="cvh"><b id="cvT" translate="no">Ordine</b><button id="cvX" type="button">Chiudi</button></div>
+<div class="cvb">
+<div class="fl"><div><label for="cvName">A nome di</label><input id="cvName" maxlength="40" autocomplete="name"></div><div><label for="cvMode">Ritiro o consegna</label><select id="cvMode"><option value="r">Ritiro al locale</option><option value="c">Consegna a domicilio</option></select></div>
+<div id="cvAddrW" hidden style="grid-column:1/-1"><label for="cvAddr">Indirizzo di consegna</label><input id="cvAddr" maxlength="120" autocomplete="street-address" placeholder="Via, numero, citofono"></div></div>
+<div class="say"><small>Cosa dire</small><span id="cvSay"></span></div>
+<p class="mut" style="font-size:14px;margin:0 0 4px">Tocca ogni riga quando l'hai detta, così non perdi il segno.</p>
+<ul id="cvList" translate="no"></ul>
+<p class="tot" id="cvTot"></p>
+</div>
+<div class="cvf" id="cvFoot"></div>
+</div>
 <style>
 #legal{max-width:760px;margin:0 auto 28px;padding:0 16px;text-align:center;font-size:13px;color:var(--mut)}
 #legal a{color:inherit}
