@@ -1,4 +1,4 @@
-# Stasera Pizza?: come metterla online (circa 15 minuti, gratis)
+# Stasera? Cosa mangiamo?: come metterla online (circa 15 minuti, gratis)
 
 Finché non colleghi Firebase, l'app funziona in **modalità demo**: puoi provarla, ma i dati restano sul tuo telefono o PC.
 
@@ -61,3 +61,8 @@ Serve per avere i suggerimenti con le stelle, la ricerca "qui vicino", il telefo
    - in "Restrizioni API" scegli **Limita chiave** e seleziona le due API del punto 3.
 5. Per stare tranquillo, in **API e servizi › Places API (New) › Quote** imposta un limite giornaliero basso (per esempio 50 richieste al giorno) e in **Fatturazione › Budget e avvisi** crea un avviso a 1 €.
 6. Copia la chiave in `index.html` nella riga `const GOOGLE_MAPS_KEY = "";`, oppure mandala a Claude.
+
+## Categorie e cataloghi
+L'app ha cinque sezioni: pizza, sushi, piadina, hamburger e poke. Menu, ingredienti e illustrazioni stanno nel file `catalog.js`. Una riga per prodotto, nel formato `nome|illustrazione|ingredienti|prezzo`; le righe che iniziano con `#` sono titoli di sezione.
+Per hamburger, piadina e poke ci sono i cataloghi delle catene principali più una lista "Altro". I menu delle catene cambiano spesso: aggiorna `catalog.js` quando serve. I prezzi delle catene restano vuoti, perché variano da locale a locale.
+Le illustrazioni sono disegni originali: non vengono usate foto né loghi delle catene.

@@ -3,39 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stasera Pizza?</title>
+<title>Stasera? Cosa mangiamo?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2c4 0 7.6 1.6 9.6 4.3L12 22 2.4 6.3C4.4 3.6 8 2 12 2z%27 fill=%27%23d7261e%27/%3E%3Ccircle cx=%279.5%27 cy=%279.5%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2714.5%27 cy=%2711%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2712%27 cy=%2715%27 r=%271.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14100f);--ink:light-dark(#1d1716,#f4ece9);--mut:light-dark(#6d625f,#b5a8a4);--red:#d7261e;--redk:light-dark(#fbe6e4,#3a1714);--line:light-dark(#eadedb,#3a302e);--card:light-dark(#fff8f6,#1f1918);--ok:#1f9d55;--okd:#17824a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14100f);--ink:light-dark(#1d1716,#f4ece9);--mut:light-dark(#6d625f,#b5a8a4);--red:#d7261e;--redk:light-dark(#fbe6e4,#3a1714);--line:light-dark(#eadedb,#3a302e);--card:light-dark(#fff8f6,#1f1918);--ok:#1f9d55;--okd:#17824a;--on:#fff;--on2:#ffe3df;--acc:#d7261e}
+:root[data-cat=home]{--red:#2b2624;--redk:light-dark(#f1ede9,#2a2523);--on2:#e9dfd9;--acc:#d7261e}
+:root[data-cat=sushi]{--red:#1f2a44;--redk:light-dark(#e8ebf3,#1c2233);--on2:#cfd6e8;--acc:#e8573a}
+:root[data-cat=piadina]{--red:#0f766e;--redk:light-dark(#e1f2ef,#12302c);--on2:#cdeae5;--acc:#c27c0e}
+:root[data-cat=hamburger]{--red:#f2b705;--redk:light-dark(#fdf3d0,#33290c);--on:#1d1716;--on2:#4a3a10;--acc:#c2410c}
+:root[data-cat=poke]{--red:#0b6fa4;--redk:light-dark(#e1f0f8,#10293a);--on2:#cfe6f3;--acc:#e5534b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:0 16px 80px}
 h2{font-size:22px;line-height:1.15;margin:34px 0 12px;font-weight:800}
 button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 label{display:block;color:var(--mut);font-size:14px;margin:12px 0 4px}
 .wa{background:var(--ok);color:#fff}.wa:hover{background:var(--okd)}
-.pri{background:var(--red);color:#fff}.sec{background:var(--redk);color:var(--ink)}
+.pri{background:var(--red);color:var(--on)}.sec{background:var(--redk);color:var(--ink)}
 .mut{color:var(--mut);font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.acts>*{flex:1 1 200px}
 .note{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:var(--redk);font-size:14px}
-header{background:var(--red);color:#fff;padding:22px 16px 26px}
+header{background:var(--red);color:var(--on);padding:22px 16px 26px}
 header>div{max-width:760px;margin:0 auto}
 header h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0;font-weight:800}
-header .sub{color:#ffe3df;margin-top:6px}
-header .btn,header button{background:#fff;color:var(--red)}
+header .sub{color:var(--on2);margin-top:6px}
+header .btn,header button{background:var(--on);color:var(--red)}
 header .wa{background:var(--ok);color:#fff}
 #stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}
 #stats b{font-size:26px;display:block;line-height:1.1}
 [hidden]{display:none!important}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-h2{display:flex;align-items:center;gap:10px}h2 .ic{color:var(--red);width:26px;height:26px}
+h2{display:flex;align-items:center;gap:10px}h2 .ic{color:var(--acc);width:26px;height:26px}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-.art{width:clamp(120px,32vw,230px);height:auto;color:#fff;margin-bottom:-26px}
+.art{width:clamp(120px,32vw,230px);height:auto;color:var(--on);margin-bottom:-26px}
 #sess .art{margin-bottom:0}
 .art.sm{width:clamp(96px,22vw,150px)}
 header{position:relative;overflow:hidden}
@@ -58,6 +63,23 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6a2 2 0 0 1-2-2 2 2 0 0 1 2-2h11v4"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
 <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M7 3v0"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="art-sushi" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><path d="M28 130h150v10H28z"/><path d="M44 140v8M162 140v8"/>
+<rect x="44" y="104" width="46" height="22" rx="11"/><path d="M38 106c4-16 54-18 58-4 1 5-2 7-7 7H46c-5 0-9-1-8-3z" fill="currentColor" fill-opacity=".22"/><path d="M52 98l6 10M64 96l6 12M76 96l6 12" opacity=".6"/>
+<circle cx="124" cy="110" r="17"/><circle cx="124" cy="110" r="12" opacity=".55"/><circle cx="124" cy="110" r="5" fill="currentColor" fill-opacity=".3"/>
+<circle cx="158" cy="112" r="14"/><circle cx="158" cy="112" r="9" opacity=".55"/><circle cx="158" cy="112" r="4" fill="currentColor" fill-opacity=".3"/>
+<path d="M150 34 226 116M140 40 220 124"/><ellipse cx="206" cy="140" rx="20" ry="5"/></g></symbol>
+<symbol id="art-piadina" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><path d="M26 134a66 66 0 0 1 132 0z" fill="currentColor" fill-opacity=".14"/><path d="M26 134h132"/>
+<path d="M36 130q11-8 22 0t22 0t22 0t22 0t22 0" opacity=".75"/><circle cx="66" cy="102" r="2.6"/><circle cx="90" cy="88" r="2.6"/><circle cx="116" cy="98" r="2.6"/><circle cx="100" cy="114" r="2"/><circle cx="74" cy="118" r="2"/><circle cx="132" cy="116" r="2"/>
+<g transform="rotate(-24 196 100)"><rect x="168" y="92" width="58" height="16" rx="8"/><path d="M156 100h12M226 100h12"/></g></g></symbol>
+<symbol id="art-hamburger" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><path d="M36 92c0-36 108-36 108 0z" fill="currentColor" fill-opacity=".14"/><path d="M66 70l4-2M88 63l4 1M108 69l4 2M80 79l3-2M100 78l4 1M122 78l3 2"/>
+<path d="M32 102q9-9 18 0t18 0t18 0t18 0t18 0t18 0"/><rect x="34" y="104" width="112" height="13" rx="6.5" fill="currentColor" fill-opacity=".3"/><path d="M38 119h104l-9 9-9-9-9 11-9-11"/><rect x="36" y="128" width="108" height="11" rx="5.5"/>
+<path d="M170 98h54l-7 42h-40z"/><path d="M178 98l-6-38M188 98l-2-44M198 98l2-42M208 98l5-38M216 98l8-30"/></g></symbol>
+<symbol id="art-poke" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><path d="M48 96c0 30 30 44 72 44s72-14 72-44z" fill="currentColor" fill-opacity=".14"/><ellipse cx="120" cy="96" rx="72" ry="16"/>
+<rect x="78" y="84" width="15" height="10" rx="3" fill="currentColor" fill-opacity=".35"/><rect x="99" y="80" width="15" height="10" rx="3"/><circle cx="130" cy="86" r="6"/><circle cx="148" cy="88" r="5" fill="currentColor" fill-opacity=".35"/><path d="M160 92c4-6 10-6 14 0"/><path d="M62 92c4-5 9-5 12 0"/>
+<path d="M150 26 212 92M162 22 222 86"/></g></symbol>
+<symbol id="art-home" viewBox="0 0 240 160"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 140h224"/><circle cx="120" cy="84" r="50"/><circle cx="120" cy="84" r="36" opacity=".5"/>
+<path d="M46 36v34a7 7 0 0 0 14 0V36M53 36v104"/><path d="M194 140V36c-9 7-13 20-13 32v14h13"/><path d="M108 46c-6-6 6-10 0-16M124 46c-6-6 6-10 0-16M140 46c-6-6 6-10 0-16" opacity=".55"/></g></symbol>
+<symbol id="art-pizza" viewBox="0 0 240 160"><use href="#art-oven"/></symbol>
 <symbol id="art-oven" viewBox="0 0 240 160">
 <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M8 140h224"/>
@@ -77,20 +99,43 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 </g></symbol>
 </svg>
 
-<!-- ===== HOME ===== -->
+<!-- ===== PAGINA INIZIALE ===== -->
+<div id="landing" hidden>
+<header><div class="hd"><div><h1 translate="no">Stasera? Cosa mangiamo?</h1><div class="sub">Scegli cosa ordinare, crea l'ordine e manda il link nel gruppo: ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-home"/></svg></div></header>
+<main>
+<style>
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:8px;text-decoration:none;background:var(--tc);color:var(--to);border-radius:18px;padding:18px 16px;min-height:120px;position:relative;overflow:hidden}
+.tile b{display:block;font-size:24px;line-height:1.1;font-weight:800}
+.tile span{display:block;font-size:14px;opacity:.85;margin-top:6px}
+.tile svg{width:96px;height:auto;color:var(--to)}
+.tile:hover{filter:brightness(1.06)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.catchip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--redk);color:var(--ink);margin-left:6px}
+</style>
+<div id="tiles"></div>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
+<div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
+</main>
+</div>
+
+<!-- ===== NUOVO ORDINE (per categoria) ===== -->
 <div id="home" hidden>
-<header><div class="hd"><div><h1>Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div><svg class="art" viewBox="0 0 240 160" role="img" aria-label="Forno a legna con la pala del pizzaiolo"><use href="#art-oven"/></svg></div></header>
+<header><div>
+<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" class="toLanding">‹ Tutte le scelte</a></div>
+<div class="hd"><div><h1 id="cTitle" translate="no">Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge il suo.</div></div><svg class="art" viewBox="0 0 240 160" aria-hidden="true"><use id="cArt" href="#art-pizza"/></svg></div></div></header>
 <main>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>Nuovo ordine</h2>
-<label for="nTitle">Nome della serata</label><input id="nTitle" value="Pizza di stasera" maxlength="60">
+<label for="nTitle">Nome della serata</label><input id="nTitle" value="" maxlength="60">
 <style>
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
 .ps{position:relative}
 #sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--bg);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;z-index:5;max-height:360px;overflow:auto}
 #sug button,.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;color:var(--ink);font-weight:400;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px}
 #sug button:hover,#sug button:focus-visible{background:var(--redk)}
 #sug b,.pz b{font-weight:600}
-.stars{color:var(--red);font-size:14px;white-space:nowrap}
+.stars{color:var(--acc);font-size:14px;white-space:nowrap}
 .addr{grid-column:1/-1;color:var(--mut);font-size:14px}
 .pz{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
 .pz .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
@@ -98,19 +143,19 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .pz .btn .ic,#near .ic{width:20px;height:20px}
 #near{margin-top:8px;width:100%}
 </style>
-<label for="nPlace">Pizzeria (facoltativo)</label>
+<div id="brandBox" hidden><label for="nBrand">Catena o locale</label><select id="nBrand"></select>
+<p class="mut">Il menu della catena è già pronto e chi partecipa può cambiare catena dal menu a tendina. I prezzi cambiano da locale a locale: si inseriscono durante l'ordine, nella sezione Prezzi.</p></div>
+<label for="nPlace" id="lPlace">Pizzeria (facoltativo)</label>
 <div class="ps"><input id="nPlace" maxlength="80" placeholder="Scrivi il nome della pizzeria" autocomplete="off" role="combobox" aria-controls="sug" aria-expanded="false"><div id="sug" role="listbox" hidden></div></div>
 <button class="sec" id="near" type="button"><svg class="ic" aria-hidden="true"><use href="#i-near"/></svg>Cerca pizzerie qui vicino</button>
 <div id="picked"></div>
-<label for="nPhone">Telefono pizzeria (più numeri separati da virgola)</label><input id="nPhone" type="tel" maxlength="80" placeholder="Si compila da solo se scegli da Google Maps">
+<label for="nPhone" id="lPhone">Telefono (più numeri separati da virgola)</label><input id="nPhone" type="tel" maxlength="80" placeholder="Si compila da solo se scegli da Google Maps">
 <label for="nTime">Ritiro alle (facoltativo)</label><input id="nTime" type="time">
-<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Menù e prezzi</summary>
-<p class="mut">Una pizza per riga: nome; prezzo. I prezzi di partenza sono di esempio. Il prezzo si può lasciare vuoto.</p>
+<details style="margin-top:14px" id="menuBox"><summary style="cursor:pointer;font-weight:600">Menù e prezzi</summary>
+<p class="mut">Un prodotto per riga: nome; prezzo. I prezzi di partenza sono di esempio. Il prezzo si può lasciare vuoto.</p>
 <textarea id="nMenu" style="min-height:220px"></textarea>
 </details>
 <div class="acts"><button class="pri" id="create">Crea ordine e ottieni il link</button></div>
-<h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
-<div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
 </main>
 </div>
 
@@ -119,14 +164,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <header><div>
 <style>
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
-.brand b{font-size:clamp(22px,5vw,28px);font-weight:800;line-height:1.1;color:#fff}
-.brand a{color:#ffe3df;text-decoration:none;font-size:14px}
+.brand b{font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.1;color:var(--on)}
+.brand a{color:var(--on2);text-decoration:none;font-size:14px}
 .brand a:hover{text-decoration:underline}
 #sTitle{font-size:clamp(26px,6.5vw,40px)}
 </style>
-<div class="brand"><b translate="no">Stasera Pizza?</b><a href="?" id="back">‹ Le mie sessioni</a></div>
-<div class="hd"><div><h1 id="sTitle" translate="no">…</h1><div class="sub" id="sSub" translate="no"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-oven"/></svg></div>
-<div id="stats"><span><b id="sN">0</b>pizze</span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
+<div class="brand"><b translate="no">Stasera? Cosa mangiamo?</b><a href="?" id="back">‹ Le mie sessioni</a></div>
+<div class="hd"><div><h1 id="sTitle" translate="no">…</h1><div class="sub" id="sSub" translate="no"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use id="sArt" href="#art-pizza"/></svg></div>
+<div id="stats"><span><b id="sN">0</b><span id="sUnit">pizze</span></span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
 </div></header>
 <main>
@@ -135,13 +180,19 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <p class="note" id="gone" hidden>Questa sessione non esiste più o il link è sbagliato.</p>
 
 <style>
-#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-#menu button{position:relative;padding-right:38px!important;background:var(--card);border:2px solid var(--line);color:var(--ink);flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:10px 12px;min-height:64px;font-weight:500}
-#menu button:hover{border-color:var(--red)}
-#menu button span{color:var(--mut);font-size:14px}
-#menu button .ic{position:absolute;top:10px;right:10px;width:20px;height:20px;color:var(--red);opacity:.55}
-#menu button.on .ic{opacity:1}
-#menu button.on{border-color:var(--red);background:var(--redk)}
+#mtools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:2px}
+#menu .sh{grid-column:1/-1;font-weight:700;font-size:15px;color:var(--mut);margin:10px 0 0}
+.mi{position:relative}
+.mi .add{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;align-items:center;justify-items:start;text-align:left;background:var(--card);border:2px solid var(--line);color:var(--ink);padding:8px 40px 8px 8px;min-height:64px;font-weight:500}
+.mi .add:hover{border-color:var(--red)}
+.mi.on .add{border-color:var(--acc);background:var(--redk)}
+.mi .th{width:44px;height:44px;grid-row:1/3}
+.mi .th svg,.thb svg{width:100%;height:100%;display:block}
+.mi .nm{font-size:15px;line-height:1.2}
+.mi .pp{color:var(--mut);font-size:13px}
+.mi .info{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:var(--bg);border:2px solid var(--line);color:var(--acc);font:italic 700 16px/1 Georgia,serif}
+.mi .info:hover{border-color:var(--acc)}
 #cart{margin:14px 0;display:grid;gap:8px}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
 .row .nm{font-weight:600}.row input{padding:6px 10px;margin-top:4px}
@@ -154,10 +205,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 <section id="orderBox">
 <h2><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg>Il tuo ordine</h2>
 <label for="who">Il tuo nome</label><input id="who" placeholder="Es. Marco" maxlength="40" autocomplete="given-name">
-<p class="mut" style="margin:16px 0 8px">Tocca una pizza per aggiungerla</p>
+<div id="mtools"><select id="brandSel" aria-label="Catena" hidden></select><input id="mq" type="search" placeholder="Cerca nel menu" aria-label="Cerca nel menu"></div>
+<p class="mut" style="margin:0 0 8px">Tocca un prodotto per aggiungerlo; tocca la <b>i</b> per vedere illustrazione e ingredienti.</p>
 <div id="menu"></div>
-<details style="margin-top:10px" id="customBox"><summary style="cursor:pointer;font-weight:600">Pizza non in elenco</summary>
-<div id="custom"><input id="cName" placeholder="Nome pizza" maxlength="40"><input id="cPrice" placeholder="€ (facolt.)" inputmode="decimal"><button class="sec" id="cAdd">Aggiungi al mio ordine</button></div>
+<details style="margin-top:10px" id="customBox"><summary style="cursor:pointer;font-weight:600">Non è in elenco?</summary>
+<div id="custom"><input id="cName" placeholder="Nome del prodotto" maxlength="40"><input id="cPrice" placeholder="€ (facolt.)" inputmode="decimal"><button class="sec" id="cAdd">Aggiungi al mio ordine</button></div>
 <p class="mut">Se non sai il prezzo lascialo vuoto: chiunque abbia il link potrà inserirlo dopo in "Prezzi".</p>
 </details>
 <div id="cart"></div>
@@ -168,7 +220,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
 .ord b{display:block}.oa{display:flex;gap:4px;align-items:center}.edit{min-height:40px;padding:0 12px;font-size:14px;background:var(--redk);color:var(--ink)}.ord.editing{background:var(--redk);border-radius:10px;padding-inline:8px}.ord .eur{font-weight:700}
 .del{min-height:40px;min-width:40px;padding:0;background:transparent;color:var(--mut);font-size:22px}
-.tbd{color:var(--red);font-weight:600}
+.tbd{color:var(--acc);font-weight:600}
 </style>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-peel"/></svg>Ordini raccolti</h2>
 <div id="orders"><p class="mut">Nessun ordine ancora.</p></div>
@@ -180,7 +232,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 </style>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Prezzi</h2>
 <p class="mut">Finché la raccolta è aperta chiunque abbia il link può correggerli; dopo, solo chi ha creato l'ordine. Totali e pagamenti si aggiornano per tutti.</p>
-<div id="prices"><p class="mut">Compariranno qui le pizze ordinate.</p></div>
+<div id="prices"><p class="mut">Compariranno qui i prodotti ordinati.</p></div>
 
 <style>#sum{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Rubik,system-ui,sans-serif;margin:0}</style>
 <h2><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Riepilogo per il gruppo</h2>
@@ -199,7 +251,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;ba
 .me b{font-size:28px;display:block;line-height:1.1}
 #payForm input{margin-bottom:2px}
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
-select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pmr{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin-top:10px}
 .pmr .hdr{display:flex;justify-content:space-between;align-items:center}
 .pmr .hdr b{font-weight:600}
@@ -237,21 +289,37 @@ select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #tf{max-width:760px;margin:24px auto 32px;padding:0 16px}
 #tf a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
 #tf a:hover{border-color:var(--red)}
-#tf .ico{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+#tf .ico{width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center}
 #tf .ico .ic{width:26px;height:26px}
 #tf b{display:block;font-size:17px;line-height:1.25}
-#tf .go{background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600;white-space:nowrap}
+#tf .go{background:var(--red);color:var(--on);border-radius:12px;padding:10px 14px;font-weight:600;white-space:nowrap}
 #tf small{display:block;color:var(--mut);font-size:13px;margin-top:6px;text-align:center}
 @media(max-width:480px){#tf a{grid-template-columns:auto minmax(0,1fr)}#tf .go{grid-column:1/-1;text-align:center}}
 </style>
 <aside id="tf" aria-label="Prenota un tavolo">
 <a id="tfLink" href="https://www.thefork.it/" target="_blank" rel="noopener sponsored">
 <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg></span>
-<span><b>Stasera pizza al tavolo?</b><span class="mut">Trova e prenota un tavolo nella tua pizzeria preferita su TheFork.</span></span>
+<span><b id="tfT">Stasera al ristorante?</b><span class="mut" id="tfS">Trova e prenota un tavolo nel tuo locale preferito su TheFork.</span></span>
 <span class="go">Prenota su TheFork</span>
 </a>
 <small id="tfNote" hidden>Link affiliato: se prenoti da qui, l'app riceve una piccola commissione senza costi per te.</small>
 </aside>
+<style>
+#info{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:8}
+#info.on{display:grid}
+#info .box{background:var(--bg);color:var(--ink);border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:92vh;overflow:auto;position:relative}
+#info .thb{width:min(260px,70vw);height:min(260px,70vw);margin:4px auto 8px;background:var(--redk);border-radius:16px;padding:14px}
+#info h3{margin:6px 0 2px;font-size:22px;line-height:1.2}
+#info .x{position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--redk);color:var(--ink);font-size:22px}
+#info .cap{font-size:12px;color:var(--mut);text-align:center;margin:0}
+</style>
+<div id="info" role="dialog" aria-modal="true" aria-labelledby="infoName"><div class="box">
+<button class="x" id="infoX" aria-label="Chiudi">×</button>
+<div class="thb" id="infoArt"></div><p class="cap">Illustrazione indicativa</p>
+<h3 id="infoName" translate="no"></h3><p class="mut" id="infoBrand" style="margin:0"></p>
+<p id="infoIng"></p><p id="infoPrice" class="mut"></p>
+<div class="acts"><button class="pri" id="infoAdd">Aggiungi al mio ordine</button></div>
+</div></div>
 <div id="toast"></div>
 <div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
 
@@ -290,6 +358,7 @@ if(cur!=='it'){
 }
 }
 </script>
+<script src="catalog.js"></script>
 <script type="module">
 /* ============================================================
    CONFIGURAZIONE FIREBASE
@@ -313,7 +382,6 @@ const FIREBASE_CONFIG = {
   appId: "1:1000465496533:web:1317ab18ef20b812b4a55c"
 };
 
-const MENU0=[["Margherita",6],["Marinara",5],["Diavola",7],["Capricciosa",8],["Prosciutto e funghi",7.5],["Quattro formaggi",8],["Napoli",7],["Tonno e cipolla",7.5],["Vegetariana",7.5],["Wurstel e patatine",7.5],["Bufala",9],["Calzone",8]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>'€'+(Math.round(n*100)/100).toFixed(2).replace('.',',');
@@ -324,6 +392,18 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const ask=txt=>new Promise(r=>{$('#dlgTxt').textContent=txt;$('#dlg').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');$('#dlgYes').onclick=$('#dlgNo').onclick=null;r(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)});
 const linkOf=id=>location.origin+location.pathname+'?s='+encodeURIComponent(id);
+const F=window.FOOD;
+let CAT='pizza';
+const C=()=>F.CATS[CAT];
+const TH={pizza:['#d7261e','#fff'],sushi:['#1f2a44','#fff'],piadina:['#0f766e','#fff'],hamburger:['#f2b705','#1d1716'],poke:['#0b6fa4','#fff']};
+const NEAR={pizza:'pizzerie',sushi:'ristoranti di sushi',piadina:'piadinerie',hamburger:'hamburgerie',poke:'pokerie'};
+function setCat(c){
+  CAT=F.CATS[c]?c:'pizza';const d=C();document.documentElement.dataset.cat=CAT;
+  $('#cTitle').textContent=d.t;$('#cArt').setAttribute('href','#art-'+CAT);$('#sArt').setAttribute('href','#art-'+CAT);
+  $('#lPlace').textContent=d.place+' (facoltativo)';$('#sUnit').textContent=d.unit;
+  $('#tfT').textContent=`Stasera ${d.short} al tavolo?`;
+  $('#near').lastChild.textContent=`Cerca ${NEAR[CAT]} qui vicino${GOOGLE_MAPS_KEY?'':' su Google Maps'}`;
+}
 
 /* ---------- archivio dati: Firebase o demo locale ---------- */
 let S;
@@ -364,30 +444,43 @@ async function initStore(){
 
 /* ---------- le mie sessioni (su questo dispositivo) ---------- */
 const mine=()=>LS.get('pz-mine',[]);
-function remember(id,title,owner){const m=mine().filter(x=>x.id!==id);m.unshift({id,title,owner:owner||mine().find(x=>x.id===id)?.owner||false,ts:Date.now()});LS.set('pz-mine',m.slice(0,30))}
+function remember(id,title,owner,cat){const m=mine().filter(x=>x.id!==id);m.unshift({id,title,cat:cat||'pizza',owner:owner||mine().find(x=>x.id===id)?.owner||false,ts:Date.now()});LS.set('pz-mine',m.slice(0,30))}
 function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
 
 /* ---------- HOME ---------- */
-function showHome(){
-  setTimeout(loadDraft,0);
-  $('#home').hidden=false;$('#sess').hidden=true;document.title='Stasera Pizza?';
-  if(!$('#nMenu').value)$('#nMenu').value=LS.get('pz-menu',MENU0).map(m=>m[0]+'; '+(m[1]==null?'':String(m[1]).replace('.',','))).join('\n');
+function showLanding(){
+  CAT='pizza';document.documentElement.dataset.cat='home';$('#tfT').textContent='Stasera al ristorante?';
+  $('#landing').hidden=false;$('#home').hidden=true;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo?';
+  $('#tiles').innerHTML=F.ORDER.map(c=>{const d=F.CATS[c],t=TH[c];return `<a class="tile" href="?c=${c}" data-cat="${c}" style="--tc:${t[0]};--to:${t[1]}"><div><b translate="no">${esc(d.t)}</b><span>${esc(d.sub)}</span></div><svg viewBox="0 0 240 160" aria-hidden="true"><use href="#art-${c}"/></svg></a>`}).join('');
   const m=mine();
-  $('#mine').innerHTML=m.length?m.map(x=>`<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+  $('#mine').innerHTML=m.length?m.map(x=>{const d=F.CATS[x.cat]||F.CATS.pizza;return `<div class="ord"><div><b translate="no">${esc(x.title)}</b><span class="mut">${esc(d.e)} ${esc(d.short)} · ${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`}).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+}
+$('#tiles').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){e.preventDefault();go(null,a.dataset.cat)}});
+document.querySelectorAll('.toLanding').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(null)}));
+function showHome(c){
+  setCat(c);const d=C();
+  $('#landing').hidden=true;$('#home').hidden=false;$('#sess').hidden=true;document.title='Stasera? Cosa mangiamo? · '+d.t;
+  $('#brandBox').hidden=!d.brandList;$('#menuBox').hidden=!!d.brandList;
+  $('#nBrand').innerHTML=(d.brandList||[]).map(b=>`<option>${esc(b)}</option>`).join('');
+  $('#nTitle').value='';$('#nTitle').placeholder=d.def;$('#nPlace').value='';$('#nPhone').value='';$('#nTime').value='';clearPick();hideSug();
+  $('#nMenu').value=d.brandList?'':(LS.get('pz-menu-'+CAT,null)??F.ITEMS[CAT].map(x=>x.name+'; '+(x.price==null?'':String(x.price).replace('.',','))).join('\n'));
+  setTimeout(loadDraft,0);
 }
 $('#mine').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 $('#create').addEventListener('click',async()=>{
-  const lines=$('#nMenu').value.split('\n').map(l=>l.split(/[;\t]/)).filter(x=>x[0].trim());
-  const menuArr=[],prices={};
-  for(const x of lines){const n=x[0].trim().slice(0,40),k=key(n),p=num(x[1]);if(prices[k])continue;prices[k]={name:n,price:Number.isNaN(p)?null:p,menu:true};menuArr.push(k)}
-  if(!menuArr.length){toast('Il menù è vuoto');return}
-  LS.set('pz-menu',menuArr.map(k=>[prices[k].name,prices[k].price]));
-  const title=$('#nTitle').value.trim()||'Pizza';
+  const d=C(),menuArr=[],prices={};
+  if(!d.brandList){
+    const lines=$('#nMenu').value.split('\n').map(l=>l.split(/[;\t]/)).filter(x=>x[0].trim()&&!x[0].trim().startsWith('#'));
+    for(const x of lines){const n=x[0].trim().slice(0,40),k=key(n),p=num(x[1]);if(prices[k])continue;prices[k]={name:n,price:Number.isNaN(p)?null:p,menu:true};menuArr.push(k)}
+    if(!menuArr.length){toast('Il menù è vuoto');return}
+    LS.set('pz-menu-'+CAT,$('#nMenu').value);
+  }
+  const title=$('#nTitle').value.trim()||d.def;
   $('#create').disabled=true;
   try{
     const pz=pizzeriaData();
-    const id=await S.create({title,place:pz?pz.name:'',pizzeria:pz,time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),menu:menuArr,prices});
-    LS.set('pz-draft',null);remember(id,title,true);clearPick();$('#nPlace').value='';$('#nPhone').value='';go(id);toast('Sessione creata: ora invita il gruppo');
+    const id=await S.create({cat:CAT,brand:d.brandList?$('#nBrand').value:'',title,place:pz?pz.name:'',pizzeria:pz,time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),menu:menuArr,prices});
+    LS.set('pz-draft-'+CAT,null);remember(id,title,true,CAT);clearPick();$('#nPlace').value='';$('#nPhone').value='';go(id);toast('Sessione creata: ora invita il gruppo');
   }catch(e){toast('Creazione non riuscita: controlla la connessione')}
   $('#create').disabled=false;
 });
@@ -396,28 +489,31 @@ $('#create').addEventListener('click',async()=>{
 let sid=null,sess=null,orders=[],cart=[],unsub=[],editing=null;
 const itemsTxt=o=>o.items.map(i=>i.q+'× '+nameOf(i.k)+(i.note?' – '+i.note:'')).join(', ');
 const priceOf=k=>sess?.prices?.[k]?.price??null;
-const nameOf=k=>sess?.prices?.[k]?.name??k;
+const nameOf=k=>sess?.prices?.[k]?.name??F.BY[CAT]?.[k]?.name??k;
 const isOwner=()=>sess&&sess.owner===S.uid;
 const isOpen=()=>sess&&sess.status==='open';
 const ordTot=o=>{let t=0,miss=0;o.items.forEach(i=>{const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q});return{t,miss}};
 
 function showSess(id){
   sid=id;sess=null;orders=[];cart=[];editing=null;$('#save').textContent='Aggiungi alla lista';$('#cancelEd').hidden=true;
-  $('#home').hidden=true;$('#sess').hidden=false;$('#gone').hidden=true;
+  $('#landing').hidden=true;$('#home').hidden=true;$('#sess').hidden=false;$('#gone').hidden=true;$('#mq').value='';
   $('#who').value=LS.get('pz-name','');
   renderCart();
   unsub.forEach(u=>u&&u());
   const fail=()=>{$('#gone').hidden=false;$('#orderBox').hidden=true};
   unsub=[
-    S.watchSession(id,s=>{if(!s){fail();$('#sTitle').textContent='Sessione non trovata';return}sess=s;remember(id,s.title,s.owner===S.uid);renderSess()},fail),
+    S.watchSession(id,s=>{if(!s){fail();$('#sTitle').textContent='Sessione non trovata';return}sess=s;setCat(s.cat||'pizza');remember(id,s.title,s.owner===S.uid,CAT);renderSess()},fail),
     S.watchOrders(id,o=>{orders=o;if(editing&&!o.some(x=>x.id===editing.id)){editing=null;$('#save').textContent='Aggiungi alla lista';$('#cancelEd').hidden=true}renderOrders()},()=>{})
   ];
 }
 function renderSess(){
-  document.title='Stasera Pizza? · '+sess.title;
+  const d=C();document.title='Stasera? Cosa mangiamo? · '+sess.title;
   $('#sTitle').textContent=sess.title;
-  $('#sSub').textContent=[sess.place,sess.time&&'ritiro alle '+sess.time].filter(Boolean).join(' · ');
-  $('#invite').href=wa(`🍕 ${sess.title}${sess.place?' da '+sess.place:''}: aggiungi qui le tue pizze\n${linkOf(sid)}`);
+  $('#sSub').textContent=[d.t,sess.place,sess.time&&'ritiro alle '+sess.time].filter(Boolean).join(' · ');
+  $('#invite').href=wa(`${d.e} ${sess.title}${sess.place?' da '+sess.place:''}: aggiungi qui il tuo ordine\n${linkOf(sid)}`);
+  const bs=$('#brandSel');bs.hidden=!d.brandList;
+  if(d.brandList&&bs.dataset.for!==sid){bs.dataset.for=sid;bs.innerHTML=d.brandList.map(b=>`<option>${esc(b)}</option>`).join('');
+    const want=LS.get('pz-brand-'+sid,null)||sess.brand||d.brandList[0];bs.value=d.brandList.includes(want)?want:d.brandList[0]}
   renderPz();
   $('#arch').hidden=isOpen();$('#orderBox').hidden=!isOpen();
   $('#ownerBox').hidden=!isOwner();
@@ -425,9 +521,41 @@ function renderSess(){
   fillPayForm();
   renderMenu();renderOrders();
 }
-function renderMenu(){
-  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}"><svg class="ic" aria-hidden="true"><use href="#i-pizza"/></svg><span translate="no" style="color:inherit;font-size:inherit">${esc(nameOf(k))}</span><span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
+function menuItems(){
+  const d=C();
+  if(d.brandList){const b=$('#brandSel').value||d.brandList[0];return F.ITEMS[CAT].filter(x=>x.brand===b)}
+  return (sess.menu||[]).map(k=>{const it=F.BY[CAT][k];return it?{...it,name:nameOf(k)}:{k,name:nameOf(k),art:d.fall,ing:'',sec:'',brand:''}});
 }
+function renderMenu(){
+  if(!sess)return;
+  const q=$('#mq').value.trim().toLowerCase(),d=C();
+  let list=menuItems();if(q)list=list.filter(x=>x.name.toLowerCase().includes(q)||x.ing.toLowerCase().includes(q));
+  let h='',sec=null;
+  for(const x of list){
+    if(!q&&x.sec&&x.sec!==sec){sec=x.sec;h+=`<p class="sh">${esc(sec)}</p>`}
+    const p=priceOf(x.k);
+    h+=`<div class="mi${cart.some(c=>c.k===x.k)?' on':''}"><button class="add" data-k="${esc(x.k)}"><span class="th">${F.art(x.art||d.fall)}</span><span class="nm" translate="no">${esc(x.name)}</span><span class="pp">${p==null?(d.brandList?'prezzo da inserire':'prezzo da definire'):eur(p)}</span></button><button class="info" data-i="${esc(x.k)}" aria-label="Illustrazione e ingredienti di ${esc(x.name)}">i</button></div>`;
+  }
+  $('#menu').innerHTML=h||'<p class="mut">Nessun prodotto trovato.</p>';
+}
+let infoK=null;
+function openInfo(k){
+  const d=C(),it=F.BY[CAT][k]||{name:nameOf(k),art:d.fall,ing:'',brand:'',sec:''};infoK=k;
+  $('#infoArt').innerHTML=F.art(it.art||d.fall);$('#infoName').textContent=nameOf(k);
+  $('#infoBrand').textContent=[it.brand,it.sec].filter(Boolean).join(' · ');
+  const ing=it.ing||'';
+  $('#infoIng').innerHTML=ing?`<b>${ing.includes(',')?'Ingredienti':'Descrizione'}</b><br>${esc(ing)}`:'<span class="mut">Ingredienti non indicati: chiedi al locale.</span>';
+  const p=priceOf(k);$('#infoPrice').textContent=p==null?'Prezzo da inserire':'Prezzo: '+eur(p);
+  $('#infoAdd').hidden=!isOpen();
+  $('#info').classList.add('on');$('#infoX').focus();
+}
+function closeInfo(){$('#info').classList.remove('on');infoK=null}
+$('#infoX').addEventListener('click',closeInfo);
+$('#info').addEventListener('click',e=>{if(e.target.id==='info')closeInfo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#info').classList.contains('on'))closeInfo()});
+$('#infoAdd').addEventListener('click',()=>{if(infoK){addToCart(infoK,nameOf(infoK));toast('Aggiunto al tuo ordine')}closeInfo()});
+$('#mq').addEventListener('input',renderMenu);
+$('#brandSel').addEventListener('change',e=>{LS.set('pz-brand-'+sid,e.target.value);$('#mq').value='';renderMenu()});
 function addToCart(k,name,price){
   const c=cart.find(x=>x.k===k&&!x.note);
   if(c)c.q++;else cart.push({k,name,q:1,note:'',price});
@@ -436,7 +564,7 @@ function addToCart(k,name,price){
 function renderCart(){
   $('#cart').innerHTML=cart.map((c,i)=>{const p=c.price??priceOf(c.k);return `<div class="row" data-i="${i}">
     <div class="qty"><button data-d="-1" aria-label="Togli una">−</button><b>${c.q}</b><button data-d="1" aria-label="Aggiungi una">+</button></div>
-    <div><div class="nm" translate="no">${esc(c.name)}</div><input data-n placeholder="Note (ben cotta, senza origano…)" value="${esc(c.note)}" maxlength="80"></div>
+    <div><div class="nm" translate="no">${esc(c.name)}</div><input data-n placeholder="${esc(C().note)}" value="${esc(c.note)}" maxlength="80"></div>
     <div>${p==null?'<span class="tbd">da def.</span>':eur(p*c.q)}</div></div>`}).join('');
 }
 function renderOrders(){
@@ -456,7 +584,7 @@ function renderOrders(){
 function renderPrices(){
   const ks=[...new Set(orders.flatMap(o=>o.items.map(i=>i.k)))];
   const box=$('#prices');
-  if(!ks.length){box.innerHTML='<p class="mut">Compariranno qui le pizze ordinate.</p>';box.dataset.ks='';return}
+  if(!ks.length){box.innerHTML='<p class="mut">Compariranno qui i prodotti ordinati.</p>';box.dataset.ks='';return}
   const canP=isOpen()||isOwner(),sig=ks.join('|')+(canP?'1':'0');
   if(box.dataset.ks!==sig){
     box.dataset.ks=sig;
@@ -468,20 +596,23 @@ function renderPrices(){
 }
 function summary(){
   if(!orders.length)return '';
-  const agg=new Map();let n=0,t=0,miss=0;
-  orders.forEach(o=>o.items.forEach(i=>{const lbl=nameOf(i.k)+(i.note?' — '+i.note:'');agg.set(lbl,(agg.get(lbl)||0)+i.q);n+=i.q;const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q}));
+  const d=C(),bl=d.brandList||[],agg=new Map();let n=0,t=0,miss=0;
+  orders.forEach(o=>o.items.forEach(i=>{const br=bl.length?(F.BY[CAT][i.k]?.brand||'Altri prodotti'):'';const lbl=nameOf(i.k)+(i.note?' — '+i.note:'');const kk=br+'\u0001'+lbl;agg.set(kk,(agg.get(kk)||0)+i.q);n+=i.q;const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q}));
+  const bi=b=>{const x=bl.indexOf(b);return x<0?99:x};
+  const rows=[...agg].map(([kk,q])=>{const [br,lbl]=kk.split('\u0001');return {br,lbl,q}}).sort((a,b)=>bi(a.br)-bi(b.br)||a.lbl.localeCompare(b.lbl,'it'));
+  const toOrder=[];let cur=null;for(const r of rows){if(bl.length&&r.br!==cur){cur=r.br;toOrder.push('_'+r.br+'_')}toOrder.push(`${r.q}× ${r.lbl}`)}
   const head=[sess.pizzeria?'':sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
-  return [`🍕 *${sess.title}* — riepilogo`,head,`${n} pizze · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} pizze senza prezzo)`:''}`,'','*Da ordinare in pizzeria*',
-    ...[...agg].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([l,q])=>`${q}× ${l}`),'','*Quanto paga ciascuno*',
+  return [`${d.e} *${sess.title}* — riepilogo`,head,`${n} ${d.unit} · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} senza prezzo)`:''}`,'',`*Da ordinare ${d.at}*`,
+    ...toOrder,'','*Quanto paga ciascuno*',
     ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);const ps=payState(o),st=ps.st==='ok'?' ✅ pagato':ps.st==='part'?` — mancano ${eur(ps.diff)}`:ps.st==='over'?` — da restituire ${eur(-ps.diff)}`:'';
       return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''} (${itemsTxt(o)})${st}`}),
     ...pzLines(),...payLines()].filter((l,i)=>l!==''||i>2).join('\n');
 }
 
-$('#menu').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)addToCart(b.dataset.k,nameOf(b.dataset.k))});
+$('#menu').addEventListener('click',e=>{const inf=e.target.closest('button.info');if(inf){openInfo(inf.dataset.i);return}const b=e.target.closest('button.add');if(b)addToCart(b.dataset.k,nameOf(b.dataset.k))});
 $('#cAdd').addEventListener('click',()=>{
   const n=$('#cName').value.trim(),p=num($('#cPrice').value);
-  if(!n){toast('Scrivi il nome della pizza');return}
+  if(!n){toast('Scrivi il nome del prodotto');return}
   if(Number.isNaN(p)){toast('Prezzo non valido: lascialo vuoto se non lo sai');return}
   addToCart(key(n),n,p);$('#cName').value='';$('#cPrice').value='';
 });
@@ -491,7 +622,7 @@ $('#who').addEventListener('input',e=>LS.set('pz-name',e.target.value.trim()));
 $('#save').addEventListener('click',async()=>{
   const name=$('#who').value.trim();
   if(!name){toast('Scrivi il tuo nome');$('#who').focus();return}
-  if(!cart.length){toast('Prima scegli almeno una pizza');return}
+  if(!cart.length){toast('Prima scegli almeno un prodotto');return}
   $('#save').disabled=true;
   try{
     const patch={};
@@ -559,7 +690,7 @@ const telHref=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
 
 function showSug(list,label){
   results=list;const box=$('#sug');
-  if(!list.length){box.innerHTML=`<p class="mut" style="padding:10px 12px;margin:0">${esc(label||'Nessuna pizzeria trovata')}</p>`}
+  if(!list.length){box.innerHTML=`<p class="mut" style="padding:10px 12px;margin:0">${esc(label||'Nessun locale trovato')}</p>`}
   else box.innerHTML=list.map((p,i)=>`<button type="button" role="option" data-i="${i}"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc([km(p),p.address].filter(Boolean).join(' · '))}</span></button>`).join('');
   if(!GOOGLE_MAPS_KEY)box.insertAdjacentHTML('beforeend','<p class="mut" style="padding:6px 12px;margin:0;font-size:13px">Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a></p>');
   box.hidden=false;$('#nPlace').setAttribute('aria-expanded','true');
@@ -567,7 +698,7 @@ function showSug(list,label){
 function hideSug(){$('#sug').hidden=true;$('#nPlace').setAttribute('aria-expanded','false')}
 function pick(p){
   picked=p;hideSug();$('#nPlace').value=p.name;$('#nPhone').value=p.phones.join(', ');
-  $('#picked').innerHTML=`<div class="pz"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia pizzeria</button></div></div>`;
+  $('#picked').innerHTML=`<div class="pz"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address)}</span></div><div class="acts"><a class="btn sec" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Vedi su Maps</a><button class="sec" type="button" id="unpick">Cambia locale</button></div></div>`;
   if(p.osm&&!p.phones.length){osmPhones(p).then(ph=>{if(picked!==p||!ph.length)return;p.phones=ph;if(!$('#nPhone').value.trim()){$('#nPhone').value=ph.join(', ');toast('Telefono trovato su OpenStreetMap')}}).catch(()=>{})}
 }
 function clearPick(){picked=null;$('#picked').innerHTML=''}
@@ -598,7 +729,7 @@ $('#nPlace').addEventListener('input',e=>{
   clearTimeout(tq);const q=e.target.value.trim();
   if(q.length<3){hideSug();return}
   if(!GOOGLE_MAPS_KEY){tq=setTimeout(async()=>{const my=++seq;
-    try{const l=await osmSearch(q);if(my===seq)showSug(l,'Nessuna pizzeria trovata su OpenStreetMap: puoi scriverla a mano')}
+    try{const l=await osmSearch(q);if(my===seq)showSug(l,'Nessun locale trovato su OpenStreetMap: puoi scriverlo a mano')}
     catch(err){if(my===seq)showSug([],'Suggerimenti non disponibili: scrivi il nome a mano')}},400);return}
   tq=setTimeout(async()=>{const my=++seq;
     try{const P=await maps();const req={textQuery:q,fields:FIELDS,maxResultCount:6,language:'it',region:'it'};
@@ -612,17 +743,17 @@ $('#sug').addEventListener('keydown',e=>{const b=e.target.closest('button');if(!
 document.addEventListener('click',e=>{if(!e.target.closest('.ps'))hideSug();if(e.target.id==='unpick'){clearPick();$('#nPlace').value='';$('#nPhone').value='';$('#nPlace').focus()}});
 $('#near').addEventListener('click',async()=>{
   const typed=$('#nPlace').value.trim();
-  if(!GOOGLE_MAPS_KEY){openExt(typed?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(typed):'https://www.google.com/maps/search/pizzeria/');return}
+  if(!GOOGLE_MAPS_KEY){openExt('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(typed||C().q));return}
   if(typed&&!picked){$('#nPlace').dispatchEvent(new Event('input'));return}
   if(!navigator.geolocation){toast('Posizione non disponibile su questo dispositivo');return}
-  $('#near').disabled=true;showSug([],'Cerco le pizzerie vicino a te…');
+  $('#near').disabled=true;showSug([],'Cerco i locali vicino a te…');
   try{
     const pos=await new Promise((r,j)=>navigator.geolocation.getCurrentPosition(r,j,{timeout:12000,maximumAge:300000}));
     myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
     const P=await maps();
-    let {places}=await P.Place.searchNearby({fields:FIELDS,locationRestriction:{center:myLoc,radius:4000},includedPrimaryTypes:['pizza_restaurant'],maxResultCount:10,language:'it',region:'it'});
-    if(!places.length)({places}=await P.Place.searchByText({textQuery:'pizzeria',fields:FIELDS,maxResultCount:10,locationBias:{center:myLoc,radius:5000},language:'it',region:'it'}));
-    showSug(places.map(plain),'Nessuna pizzeria nei dintorni');
+    let places=[];if(C().gt)({places}=await P.Place.searchNearby({fields:FIELDS,locationRestriction:{center:myLoc,radius:4000},includedPrimaryTypes:[C().gt],maxResultCount:10,language:'it',region:'it'}));
+    if(!places.length)({places}=await P.Place.searchByText({textQuery:C().q,fields:FIELDS,maxResultCount:10,locationBias:{center:myLoc,radius:5000},language:'it',region:'it'}));
+    showSug(places.map(plain),'Nessun locale nei dintorni');
   }catch(err){showSug([],err&&err.code===1?'Hai negato l\'accesso alla posizione':'Ricerca nei dintorni non riuscita')}
   $('#near').disabled=false;
 });
@@ -631,16 +762,16 @@ function renderPz(){
   const p=sess.pizzeria,box=$('#pzCard');
   if(!p||!p.name){box.hidden=true;return}
   box.hidden=false;
-  box.innerHTML=`<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>La pizzeria</h2><div class="pz" style="margin-top:0"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address||'')}</span></div>
+  box.innerHTML=`<h2><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>${esc(C().place)}</h2><div class="pz" style="margin-top:0"><div class="top"><b translate="no">${esc(p.name)}</b><span class="stars">${esc(starTxt(p))}</span><span class="addr">${esc(p.address||'')}</span></div>
   <div class="acts">${(p.phones||[]).map(n=>`<a class="btn wa" href="${esc(telHref(n))}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>${esc(n)}</a>`).join('')}
   <a class="btn sec" href="${esc(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Apri in Google Maps</a></div></div>`;
 }
 function pzLines(){
   const p=sess.pizzeria;if(!p||!p.name)return [];
-  return ['',`*Pizzeria:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
+  return ['',`*${C().place}:* ${p.name}`,...(p.phones||[]).map(n=>'📞 '+n),'📍 '+(/^https:\/\//.test(p.maps)?p.maps:mapsUrl(p))];
 }
 
-if(!GOOGLE_MAPS_KEY){$('#nPhone').placeholder='Si compila da solo se OpenStreetMap conosce il numero';$('#nPlace').placeholder='Scrivi il nome: ti suggerisco le pizzerie';$('#near').lastChild.textContent='Cerca pizzerie qui vicino su Google Maps'}
+if(!GOOGLE_MAPS_KEY){$('#nPhone').placeholder='Si compila da solo se OpenStreetMap conosce il numero';$('#nPlace').placeholder='Scrivi il nome: ti suggerisco i locali'}
 
 /* ---------- link esterni e bozza del modulo ---------- */
 const mobile=matchMedia('(pointer:coarse)').matches;
@@ -650,9 +781,9 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href');if(!h||h==='#')return;
   saveDraft();if(mobile){e.preventDefault();location.href=h}
 });
-const DRAFT=['#nTitle','#nPlace','#nPhone','#nTime','#nMenu'];
-function saveDraft(){if($('#home').hidden)return;LS.set('pz-draft',{v:DRAFT.map(id=>$(id).value),picked})}
-function loadDraft(){const d=LS.get('pz-draft',null);if(!d||!Array.isArray(d.v))return;DRAFT.forEach((id,i)=>{if(d.v[i]!=null&&d.v[i]!=='')$(id).value=d.v[i]});if(d.picked&&d.picked.name===$('#nPlace').value){pick(d.picked);$('#nPhone').value=d.v[2]||''}hideSug()}
+const DRAFT=['#nTitle','#nPlace','#nPhone','#nTime','#nMenu','#nBrand'];
+function saveDraft(){if($('#home').hidden)return;LS.set('pz-draft-'+CAT,{v:DRAFT.map(id=>$(id).value),picked})}
+function loadDraft(){const d=LS.get('pz-draft-'+CAT,null);if(!d||!Array.isArray(d.v))return;DRAFT.forEach((id,i)=>{if(d.v[i]!=null&&d.v[i]!=='')$(id).value=d.v[i]});if(d.picked&&d.picked.name===$('#nPlace').value){pick(d.picked);$('#nPhone').value=d.v[2]||''}hideSug()}
 DRAFT.forEach(id=>$(id).addEventListener('change',saveDraft));
 addEventListener('pagehide',saveDraft);
 
@@ -674,7 +805,7 @@ const PM={
   postepay:{n:'PostePay',a:['Numero di telefono','tel','Es. 333 1234567'],how:"Dall'app PostePay scegli «Invia denaro» e manda {amt} a questo numero",copy:'Copia numero'},
   hype:{n:'Hype',a:['Numero di telefono','tel','Es. 333 1234567'],how:"Dall'app Hype invia {amt} a questo contatto",copy:'Copia numero'},
   n26:{n:'N26',a:['Telefono o email','text','Es. 333 1234567'],how:"Dall'app N26 usa «Invia denaro» e manda {amt} a",copy:'Copia'},
-  cash:{n:'Contanti',a:['Dove e quando (facoltativo)','text','Es. al ritiro delle pizze'],opt:true,how:'Paga {amt} in contanti'},
+  cash:{n:'Contanti',a:['Dove e quando (facoltativo)','text','Es. al ritiro'],opt:true,how:'Paga {amt} in contanti'},
   other:{n:'Altro',a:['Nome del servizio','text','Es. Tinaba'],b:['Istruzioni o riferimento','text','Es. numero, email o link']}
 };
 function payList(p){
@@ -756,16 +887,17 @@ function payLines(){
 }
 
 /* ---------- navigazione ---------- */
-function go(id){
-  try{history.pushState(null,'',id?'?s='+encodeURIComponent(id):location.pathname)}catch(e){}
-  route(id);
+function go(id,cat){
+  try{history.pushState(null,'',id?'?s='+encodeURIComponent(id):cat?'?c='+encodeURIComponent(cat):location.pathname)}catch(e){}
+  route(id,cat);scrollTo(0,0);
 }
-function route(id){if(id)showSess(id);else{unsub.forEach(u=>u&&u());unsub=[];showHome()}}
+function route(id,cat){closeInfo();if(id)showSess(id);else{unsub.forEach(u=>u&&u());unsub=[];sess=null;if(cat&&F.CATS[cat])showHome(cat);else showLanding()}}
+const here=()=>{const u=new URLSearchParams(location.search);return [u.get('s'),u.get('c')]};
 $('#back').addEventListener('click',e=>{e.preventDefault();go(null)});
-addEventListener('popstate',()=>route(new URLSearchParams(location.search).get('s')));
+addEventListener('popstate',()=>route(...here()));
 
 try{await initStore()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p class="note" style="margin:16px">Connessione al database non riuscita. Controlla la configurazione Firebase e il dominio autorizzato.</p>');throw e}
-route(new URLSearchParams(location.search).get('s'));
+route(...here());
 </script>
 </body>
 </html>
