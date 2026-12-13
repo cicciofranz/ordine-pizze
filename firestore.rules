@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /sessions/{sid} {
+      function sess() { return get(/databases/$(database)/documents/sessions/$(sid)).data; }
+
+      // Chi ha il link legge la sessione; nessuno può elencarle tutte.
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if request.auth != null
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.status == 'open';
+
+      // Il creatore può cambiare tutto (archivia/riapri).
+      // Gli altri, a sessione aperta, possono toccare solo i prezzi.
+      allow update: if request.auth != null && (
+        resource.data.owner == request.auth.uid ||
+        (resource.data.status == 'open'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prices']))
+      );
+
+      // Solo il creatore elimina la sessione.
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      match /orders/{oid} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.resource.data.uid == request.auth.uid
+          && sess().status == 'open';
+        // Elimina: chi ha fatto l'ordine (a sessione aperta) o il creatore.
+        allow delete: if request.auth != null && (
+          (resource.data.uid == request.auth.uid && sess().status == 'open') ||
+          sess().owner == request.auth.uid
+        );
+        allow update: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordine pizze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14100f);--ink:light-dark(#1d1716,#f4ece9);--mut:light-dark(#6d625f,#b5a8a4);--red:#d7261e;--redk:light-dark(#fbe6e4,#3a1714);--line:light-dark(#eadedb,#3a302e);--card:light-dark(#fff8f6,#1f1918);--ok:#1f9d55;--okd:#17824a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:0 16px 80px}
+h2{font-size:22px;line-height:1.15;margin:34px 0 12px;font-weight:800}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+label{display:block;color:var(--mut);font-size:14px;margin:12px 0 4px}
+.wa{background:var(--ok);color:#fff}.wa:hover{background:var(--okd)}
+.pri{background:var(--red);color:#fff}.sec{background:var(--redk);color:var(--ink)}
+.mut{color:var(--mut);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.acts>*{flex:1 1 200px}
+.note{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:var(--redk);font-size:14px}
+header{background:var(--red);color:#fff;padding:22px 16px 26px}
+header>div{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0;font-weight:800}
+header .sub{color:#ffe3df;margin-top:6px}
+header .btn,header button{background:#fff;color:var(--red)}
+header .wa{background:var(--ok);color:#fff}
+#stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}
+#stats b{font-size:26px;display:block;line-height:1.1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home" hidden>
+<header><div><h1>Ordine pizze</h1><div class="sub">Crea una sessione, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div></header>
+<main>
+<p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
+<h2>Nuova sessione</h2>
+<label for="nTitle">Nome della serata</label><input id="nTitle" value="Pizza di stasera" maxlength="60">
+<label for="nPlace">Pizzeria (facoltativo)</label><input id="nPlace" maxlength="60" placeholder="Es. Da Gennaro">
+<label for="nTime">Ritiro alle (facoltativo)</label><input id="nTime" type="time">
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Menù e prezzi</summary>
+<p class="mut">Una pizza per riga: nome; prezzo. I prezzi di partenza sono di esempio. Il prezzo si può lasciare vuoto.</p>
+<textarea id="nMenu" style="min-height:220px"></textarea>
+</details>
+<div class="acts"><button class="pri" id="create">Crea sessione e ottieni il link</button></div>
+<h2>Le tue sessioni</h2>
+<div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
+</main>
+</div>
+
+<!-- ===== SESSIONE ===== -->
+<div id="sess" hidden>
+<header><div>
+<a href="?" id="back" class="mut" style="color:#ffe3df;text-decoration:none">‹ Le mie sessioni</a>
+<h1 id="sTitle">…</h1><div class="sub" id="sSub"></div>
+<div id="stats"><span><b id="sN">0</b>pizze</span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
+<div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
+</div></header>
+<main>
+<p class="note" id="arch" hidden>Questa sessione è archiviata: puoi consultarla ma non si possono più aggiungere ordini.</p>
+<p class="note" id="gone" hidden>Questa sessione non esiste più o il link è sbagliato.</p>
+
+<style>
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#menu button{background:var(--card);border:2px solid var(--line);color:var(--ink);flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:10px 12px;min-height:64px;font-weight:500}
+#menu button:hover{border-color:var(--red)}
+#menu button span{color:var(--mut);font-size:14px}
+#menu button.on{border-color:var(--red);background:var(--redk)}
+#cart{margin:14px 0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
+.row .nm{font-weight:600}.row input{padding:6px 10px;margin-top:4px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{min-height:40px;min-width:40px;padding:0;background:var(--redk);color:var(--ink)}
+.qty b{min-width:22px;text-align:center}
+#custom{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;margin-top:8px}
+#custom button{grid-column:1/-1}
+</style>
+<section id="orderBox">
+<h2>Il tuo ordine</h2>
+<label for="who">Il tuo nome</label><input id="who" placeholder="Es. Marco" maxlength="40" autocomplete="given-name">
+<p class="mut" style="margin:16px 0 8px">Tocca una pizza per aggiungerla</p>
+<div id="menu"></div>
+<details style="margin-top:10px" id="customBox"><summary style="cursor:pointer;font-weight:600">Pizza non in elenco</summary>
+<div id="custom"><input id="cName" placeholder="Nome pizza" maxlength="40"><input id="cPrice" placeholder="€ (facolt.)" inputmode="decimal"><button class="sec" id="cAdd">Aggiungi al mio ordine</button></div>
+<p class="mut">Se non sai il prezzo lascialo vuoto: chiunque abbia il link potrà inserirlo dopo in "Prezzi".</p>
+</details>
+<div id="cart"></div>
+<div class="acts"><button class="pri" id="save">Aggiungi alla lista</button></div>
+</section>
+
+<style>
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
+.ord b{display:block}.ord .eur{font-weight:700}
+.del{min-height:40px;min-width:40px;padding:0;background:transparent;color:var(--mut);font-size:22px}
+.tbd{color:var(--red);font-weight:600}
+</style>
+<h2>Ordini raccolti</h2>
+<div id="orders"><p class="mut">Nessun ordine ancora.</p></div>
+
+<style>
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.pr input{padding:8px 10px;text-align:right}
+.pr.miss input{border-color:var(--red)}
+</style>
+<h2>Prezzi</h2>
+<p class="mut">Chiunque abbia il link può correggerli. Il totale si aggiorna per tutti.</p>
+<div id="prices"><p class="mut">Compariranno qui le pizze ordinate.</p></div>
+
+<style>#sum{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Rubik,system-ui,sans-serif;margin:0}</style>
+<h2>Riepilogo per il gruppo</h2>
+<pre id="sum" class="mut">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
+<div class="acts"><a class="btn wa" id="sendSum" target="_blank" rel="noopener">Manda il riepilogo su WhatsApp</a><button class="sec" id="copySum">Copia testo</button></div>
+
+<section id="ownerBox" hidden>
+<h2>Gestione sessione</h2>
+<p class="mut">Questa parte la vedi solo tu, che hai creato la sessione.</p>
+<div class="acts"><button class="sec" id="archive">Archivia</button><button class="pri" id="delete">Elimina sessione</button></div>
+</section>
+</main>
+</div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;z-index:9}
+#toast.on{opacity:1}
+#dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:8}
+#dlg.on{display:grid}
+#dlg>div{background:var(--bg);border-radius:16px;padding:20px;max-width:400px}
+</style>
+<div id="toast"></div>
+<div id="dlg"><div><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="sec" id="dlgNo">Annulla</button><button class="pri" id="dlgYes">Conferma</button></div></div></div>
+
+<script type="module">
+/* ============================================================
+   CONFIGURAZIONE FIREBASE
+   Incolla qui l'oggetto firebaseConfig del tuo progetto
+   (Console Firebase › Impostazioni progetto › Le tue app › Web).
+   Se resta null, l'app gira in modalità demo (solo questo dispositivo).
+   ============================================================ */
+const FIREBASE_CONFIG = null;
+
+const MENU0=[["Margherita",6],["Marinara",5],["Diavola",7],["Capricciosa",8],["Prosciutto e funghi",7.5],["Quattro formaggi",8],["Napoli",7],["Tonno e cipolla",7.5],["Vegetariana",7.5],["Wurstel e patatine",7.5],["Bufala",9],["Calzone",8]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+(Math.round(n*100)/100).toFixed(2).replace('.',',');
+const num=s=>{s=String(s??'').trim();if(!s)return null;const v=parseFloat(s.replace(/\s|€/g,'').replace(',','.'));return isFinite(v)&&v>=0?Math.round(v*100)/100:NaN};
+const key=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'pizza';
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+const ask=txt=>new Promise(r=>{$('#dlgTxt').textContent=txt;$('#dlg').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');$('#dlgYes').onclick=$('#dlgNo').onclick=null;r(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)});
+const linkOf=id=>location.origin+location.pathname+'?s='+encodeURIComponent(id);
+
+/* ---------- archivio dati: Firebase o demo locale ---------- */
+let S;
+async function initStore(){
+  if(FIREBASE_CONFIG){
+    const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
+    const {initializeApp}=await import(B+'firebase-app.js');
+    const {getAuth,signInAnonymously}=await import(B+'firebase-auth.js');
+    const f=await import(B+'firebase-firestore.js');
+    const app=initializeApp(FIREBASE_CONFIG),auth=getAuth(app),db=f.getFirestore(app);
+    await signInAnonymously(auth);
+    const sd=id=>f.doc(db,'sessions',id),oc=id=>f.collection(db,'sessions',id,'orders');
+    S={uid:auth.currentUser.uid,
+      async create(d){return (await f.addDoc(f.collection(db,'sessions'),d)).id},
+      watchSession:(id,cb,err)=>f.onSnapshot(sd(id),s=>cb(s.exists()?s.data():null),err),
+      watchOrders:(id,cb,err)=>f.onSnapshot(f.query(oc(id),f.orderBy('ts')),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),err),
+      addOrder:(id,o)=>f.addDoc(oc(id),o),
+      delOrder:(id,oid)=>f.deleteDoc(f.doc(db,'sessions',id,'orders',oid)),
+      update:(id,p)=>f.updateDoc(sd(id),p),
+      async remove(id){const q=await f.getDocs(oc(id));for(const d of q.docs)await f.deleteDoc(d.ref);await f.deleteDoc(sd(id))}};
+  }else{
+    $('#demoNote').hidden=false;
+    const D=LS.get('pz-demo',{s:{},o:{}}),L=new Set(),rid=()=>Math.random().toString(36).slice(2,12);
+    const save=()=>{LS.set('pz-demo',D);L.forEach(f=>f())};
+    addEventListener('storage',e=>{if(e.key==='pz-demo'){Object.assign(D,LS.get('pz-demo',D));L.forEach(f=>f())}});
+    const sub=f=>{L.add(f);f();return()=>L.delete(f)},cp=x=>JSON.parse(JSON.stringify(x));
+    let uid=LS.get('pz-uid',null);if(!uid){uid=rid();LS.set('pz-uid',uid)}
+    S={uid,
+      async create(d){const id=rid();D.s[id]=d;D.o[id]={};save();return id},
+      watchSession:(id,cb)=>sub(()=>cb(D.s[id]?cp(D.s[id]):null)),
+      watchOrders:(id,cb)=>sub(()=>cb(Object.entries(D.o[id]||{}).map(([k,v])=>({id:k,...cp(v)})).sort((a,b)=>a.ts-b.ts))),
+      async addOrder(id,o){(D.o[id]??={})[rid()]=o;save()},
+      async delOrder(id,oid){delete D.o[id][oid];save()},
+      async update(id,p){const s=D.s[id];for(const[k,v]of Object.entries(p)){const[a,b]=k.split('.');if(b)(s[a]??={})[b]=v;else s[a]=v}save()},
+      async remove(id){delete D.s[id];delete D.o[id];save()}};
+  }
+}
+
+/* ---------- le mie sessioni (su questo dispositivo) ---------- */
+const mine=()=>LS.get('pz-mine',[]);
+function remember(id,title,owner){const m=mine().filter(x=>x.id!==id);m.unshift({id,title,owner:owner||mine().find(x=>x.id===id)?.owner||false,ts:Date.now()});LS.set('pz-mine',m.slice(0,30))}
+function forget(id){LS.set('pz-mine',mine().filter(x=>x.id!==id))}
+
+/* ---------- HOME ---------- */
+function showHome(){
+  $('#home').hidden=false;$('#sess').hidden=true;document.title='Ordine pizze';
+  if(!$('#nMenu').value)$('#nMenu').value=LS.get('pz-menu',MENU0).map(m=>m[0]+'; '+(m[1]==null?'':String(m[1]).replace('.',','))).join('\n');
+  const m=mine();
+  $('#mine').innerHTML=m.length?m.map(x=>`<div class="ord"><div><b>${esc(x.title)}</b><span class="mut">${x.owner?'creata da te':'partecipi'} · ${new Date(x.ts).toLocaleDateString('it-IT')}</span></div><span></span><a class="btn sec" href="?s=${encodeURIComponent(x.id)}" data-go="${esc(x.id)}">Apri</a></div>`).join(''):'<p class="mut">Nessuna sessione ancora.</p>';
+}
+$('#mine').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+$('#create').addEventListener('click',async()=>{
+  const lines=$('#nMenu').value.split('\n').map(l=>l.split(/[;\t]/)).filter(x=>x[0].trim());
+  const menuArr=[],prices={};
+  for(const x of lines){const n=x[0].trim().slice(0,40),k=key(n),p=num(x[1]);if(prices[k])continue;prices[k]={name:n,price:Number.isNaN(p)?null:p,menu:true};menuArr.push(k)}
+  if(!menuArr.length){toast('Il menù è vuoto');return}
+  LS.set('pz-menu',menuArr.map(k=>[prices[k].name,prices[k].price]));
+  const title=$('#nTitle').value.trim()||'Pizza';
+  $('#create').disabled=true;
+  try{
+    const id=await S.create({title,place:$('#nPlace').value.trim().slice(0,60),time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),menu:menuArr,prices});
+    remember(id,title,true);go(id);toast('Sessione creata: ora invita il gruppo');
+  }catch(e){toast('Creazione non riuscita: controlla la connessione')}
+  $('#create').disabled=false;
+});
+
+/* ---------- SESSIONE ---------- */
+let sid=null,sess=null,orders=[],cart=[],unsub=[];
+const priceOf=k=>sess?.prices?.[k]?.price??null;
+const nameOf=k=>sess?.prices?.[k]?.name??k;
+const isOwner=()=>sess&&sess.owner===S.uid;
+const isOpen=()=>sess&&sess.status==='open';
+const ordTot=o=>{let t=0,miss=0;o.items.forEach(i=>{const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q});return{t,miss}};
+
+function showSess(id){
+  sid=id;sess=null;orders=[];cart=[];
+  $('#home').hidden=true;$('#sess').hidden=false;$('#gone').hidden=true;
+  $('#who').value=LS.get('pz-name','');
+  renderCart();
+  unsub.forEach(u=>u&&u());
+  const fail=()=>{$('#gone').hidden=false;$('#orderBox').hidden=true};
+  unsub=[
+    S.watchSession(id,s=>{if(!s){fail();$('#sTitle').textContent='Sessione non trovata';return}sess=s;remember(id,s.title,s.owner===S.uid);renderSess()},fail),
+    S.watchOrders(id,o=>{orders=o;renderOrders()},()=>{})
+  ];
+}
+function renderSess(){
+  document.title=sess.title+' · Ordine pizze';
+  $('#sTitle').textContent=sess.title;
+  $('#sSub').textContent=[sess.place,sess.time&&'ritiro alle '+sess.time].filter(Boolean).join(' · ');
+  $('#invite').href=wa(`🍕 ${sess.title}: aggiungi qui le tue pizze\n${linkOf(sid)}`);
+  $('#arch').hidden=isOpen();$('#orderBox').hidden=!isOpen();
+  $('#ownerBox').hidden=!isOwner();
+  $('#archive').textContent=isOpen()?'Archivia (chiudi gli ordini)':'Riapri la sessione';
+  renderMenu();renderOrders();
+}
+function renderMenu(){
+  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}">${esc(nameOf(k))}<span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
+}
+function addToCart(k,name,price){
+  const c=cart.find(x=>x.k===k&&!x.note);
+  if(c)c.q++;else cart.push({k,name,q:1,note:'',price});
+  renderCart();if(sess)renderMenu();
+}
+function renderCart(){
+  $('#cart').innerHTML=cart.map((c,i)=>{const p=c.price??priceOf(c.k);return `<div class="row" data-i="${i}">
+    <div class="qty"><button data-d="-1" aria-label="Togli una">−</button><b>${c.q}</b><button data-d="1" aria-label="Aggiungi una">+</button></div>
+    <div><div class="nm">${esc(c.name)}</div><input data-n placeholder="Note (ben cotta, senza origano…)" value="${esc(c.note)}" maxlength="80"></div>
+    <div>${p==null?'<span class="tbd">da def.</span>':eur(p*c.q)}</div></div>`}).join('');
+}
+function renderOrders(){
+  if(!sess)return;
+  let n=0,t=0,miss=0;
+  $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
+    const canDel=isOwner()||(o.uid===S.uid&&isOpen());
+    return `<div class="ord"><div><b>${esc(o.name)}</b><span class="mut">${o.items.map(i=>esc(i.q+'× '+nameOf(i.k)+(i.note?' ('+i.note+')':''))).join(', ')}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span>${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:'<span></span>'}</div>`}).join(''):'<p class="mut">Nessun ordine ancora. Manda il link nel gruppo.</p>';
+  $('#sN').textContent=n;$('#sP').textContent=orders.length;$('#sT').textContent=eur(t)+(miss?'+':'');
+  renderPrices();
+  const s=summary();
+  $('#sum').textContent=s||'Il riepilogo comparirà qui appena arriva il primo ordine.';$('#sum').className=s?'':'mut';
+  $('#sendSum').href=s?wa(s):'#';$('#sendSum').style.opacity=s?1:.5;
+}
+function renderPrices(){
+  const ks=[...new Set(orders.flatMap(o=>o.items.map(i=>i.k)))];
+  const box=$('#prices');
+  if(!ks.length){box.innerHTML='<p class="mut">Compariranno qui le pizze ordinate.</p>';box.dataset.ks='';return}
+  const sig=ks.join('|')+(isOpen()?'1':'0');
+  if(box.dataset.ks!==sig){
+    box.dataset.ks=sig;
+    box.innerHTML=ks.map(k=>`<div class="pr" data-k="${esc(k)}"><span>${esc(nameOf(k))}</span><input inputmode="decimal" placeholder="€ ?" aria-label="Prezzo ${esc(nameOf(k))}" ${isOpen()?'':'disabled'}></div>`).join('');
+  }
+  box.querySelectorAll('.pr').forEach(r=>{const k=r.dataset.k,p=priceOf(k),inp=r.querySelector('input');
+    r.classList.toggle('miss',p==null);
+    if(document.activeElement!==inp)inp.value=p==null?'':String(p.toFixed(2)).replace('.',',');});
+}
+function summary(){
+  if(!orders.length)return '';
+  const agg=new Map();let n=0,t=0,miss=0;
+  orders.forEach(o=>o.items.forEach(i=>{const lbl=nameOf(i.k)+(i.note?' — '+i.note:'');agg.set(lbl,(agg.get(lbl)||0)+i.q);n+=i.q;const p=priceOf(i.k);if(p==null)miss+=i.q;else t+=p*i.q}));
+  const head=[sess.place,sess.time&&'ritiro '+sess.time].filter(Boolean).join(' · ');
+  return [`🍕 *${sess.title}* — riepilogo`,head,`${n} pizze · ${orders.length} ordini · totale ${eur(t)}${miss?` (+${miss} pizze senza prezzo)`:''}`,'','*Da ordinare in pizzeria*',
+    ...[...agg].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([l,q])=>`${q}× ${l}`),'','*Quanto paga ciascuno*',
+    ...[...orders].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(o=>{const r=ordTot(o);return `• ${o.name}: ${eur(r.t)}${r.miss?' + da definire':''}`})].filter((l,i)=>l!==''||i>2).join('\n');
+}
+
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)addToCart(b.dataset.k,nameOf(b.dataset.k))});
+$('#cAdd').addEventListener('click',()=>{
+  const n=$('#cName').value.trim(),p=num($('#cPrice').value);
+  if(!n){toast('Scrivi il nome della pizza');return}
+  if(Number.isNaN(p)){toast('Prezzo non valido: lascialo vuoto se non lo sai');return}
+  addToCart(key(n),n,p);$('#cName').value='';$('#cPrice').value='';
+});
+$('#cart').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const i=+b.closest('.row').dataset.i;cart[i].q+=+b.dataset.d;if(cart[i].q<1)cart.splice(i,1);renderCart();renderMenu()});
+$('#cart').addEventListener('input',e=>{if(e.target.matches('[data-n]'))cart[+e.target.closest('.row').dataset.i].note=e.target.value.slice(0,80)});
+$('#who').addEventListener('input',e=>LS.set('pz-name',e.target.value.trim()));
+$('#save').addEventListener('click',async()=>{
+  const name=$('#who').value.trim();
+  if(!name){toast('Scrivi il tuo nome');$('#who').focus();return}
+  if(!cart.length){toast('Prima scegli almeno una pizza');return}
+  $('#save').disabled=true;
+  try{
+    const patch={};
+    for(const c of cart){const cur=sess.prices?.[c.k];
+      if(!cur)patch['prices.'+c.k]={name:c.name,price:c.price??null,menu:false};
+      else if(cur.price==null&&c.price!=null)patch['prices.'+c.k]={...cur,price:c.price};}
+    if(Object.keys(patch).length)await S.update(sid,patch);
+    await S.addOrder(sid,{name,uid:S.uid,ts:Date.now(),items:cart.map(c=>({k:c.k,q:c.q,note:c.note.trim()}))});
+    cart=[];renderCart();renderMenu();toast('Ordine aggiunto alla lista');
+  }catch(e){toast('Non salvato: la sessione potrebbe essere chiusa')}
+  $('#save').disabled=false;
+});
+$('#orders').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;if(!await ask('Eliminare questo ordine?'))return;try{await S.delOrder(sid,b.dataset.id)}catch(err){toast('Non hai i permessi per eliminarlo')}});
+$('#prices').addEventListener('change',async e=>{
+  const inp=e.target.closest('input');if(!inp)return;const k=inp.closest('.pr').dataset.k,p=num(inp.value);
+  if(Number.isNaN(p)){toast('Prezzo non valido');renderPrices();return}
+  try{await S.update(sid,{['prices.'+k]:{...(sess.prices?.[k]||{name:k,menu:false}),price:p}});toast(p==null?'Prezzo tolto':'Prezzo aggiornato per tutti')}catch(err){toast('Prezzo non salvato')}
+});
+$('#prices').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('#copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(linkOf(sid));toast('Link copiato')}catch(e){toast(linkOf(sid))}});
+$('#copySum').addEventListener('click',async()=>{const s=summary();if(!s){toast('Ancora nessun ordine');return}try{await navigator.clipboard.writeText(s);toast('Riepilogo copiato')}catch(e){toast('Copia non riuscita: seleziona il testo a mano')}});
+$('#sendSum').addEventListener('click',e=>{if(!orders.length){e.preventDefault();toast('Ancora nessun ordine')}});
+$('#archive').addEventListener('click',async()=>{
+  const open=isOpen();
+  if(open&&!await ask('Archiviare la sessione? Nessuno potrà più aggiungere ordini, ma la lista resta consultabile. Puoi riaprirla quando vuoi.'))return;
+  try{await S.update(sid,{status:open?'archived':'open'});toast(open?'Sessione archiviata':'Sessione riaperta')}catch(e){toast('Operazione non riuscita')}
+});
+$('#delete').addEventListener('click',async()=>{
+  if(!await ask('Eliminare definitivamente la sessione e tutti gli ordini? Il link smetterà di funzionare.'))return;
+  try{unsub.forEach(u=>u&&u());unsub=[];await S.remove(sid);forget(sid);toast('Sessione eliminata');go(null)}catch(e){toast('Eliminazione non riuscita')}
+});
+
+/* ---------- navigazione ---------- */
+function go(id){
+  try{history.pushState(null,'',id?'?s='+encodeURIComponent(id):location.pathname)}catch(e){}
+  route(id);
+}
+function route(id){if(id)showSess(id);else{unsub.forEach(u=>u&&u());unsub=[];showHome()}}
+$('#back').addEventListener('click',e=>{e.preventDefault();go(null)});
+addEventListener('popstate',()=>route(new URLSearchParams(location.search).get('s')));
+
+try{await initStore()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p class="note" style="margin:16px">Connessione al database non riuscita. Controlla la configurazione Firebase e il dominio autorizzato.</p>');throw e}
+route(new URLSearchParams(location.search).get('s'));
+</script>
+</body>
+</html>
