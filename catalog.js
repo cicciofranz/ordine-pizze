@@ -72,6 +72,7 @@ const K={
     f.forEach((c,i)=>{const ang=i*6.283/f.length-1.57;o+=scatter(32+12*Math.cos(ang),32+12*Math.sin(ang),6,[c],5,3.4,i)});
     return o+scatter(32,32,22,['#f3e3b5','#333'],16,.9,3)},
   taco(a){const f=col(a||'#d9a441,#6db33f,#e04a32');return f.map((c,i)=>`<path d="M${12+i*3} 40c2-14 10-${20-i*2} 20-${20-i*2}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+`<path d="M6 46c0-18 12-30 26-30s26 12 26 30z" fill="#f2c14e" opacity=".0"/><path d="M8 48A24 24 0 0 1 56 48" fill="none" stroke="#f2c14e" stroke-width="7"/>`},
+  combo(a,b,c){const main=(K[a]||K.burger)(b,c);return `<g transform="translate(30 -2) scale(.56)">${K.drink('#c8102e')}</g><g transform="translate(-4 0) scale(.52)">${K.fries(c&&c[0]==='#'?c:'#d7261e')}</g><g transform="translate(9 17) scale(.74)">${main}</g>`},
   generic(a){return `<circle cx="32" cy="32" r="24" fill="${a||'#e9e4dc'}"/><path d="M22 18v14a4 4 0 0 0 8 0V18M26 18v28M40 18c-4 2-6 8-6 12v4h6v12" stroke="#7a6f68" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
 };
 function art(spec){const [k,a,b,c]=String(spec||'generic').split(':');return svg((K[k]||K.generic)(a,b,c))}
@@ -142,7 +143,16 @@ Riso saltato|noodles:#f6ecd2:rice|Riso saltato con uovo, verdure e salsa di soia
 Mochi (3 pezzi)|mochi|Dolcetti di pasta di riso glutinoso ripieni di gelato|5`},
 piadina:{t:'Stasera Piadina?',e:'🫓',short:'piadina',unit:'prodotti',place:'Piadineria',at:'in piadineria',q:'piadineria',gt:'',def:'Piadina di stasera',note:'Note (piadina o rotolo, senza salse…)',sub:'Crudo e squacquerone, rotoli, crescioni…',fall:'piadina',
 brands:{
-'La Piadineria':`#Le classiche
+'La Piadineria':`#Le combo e i menù
+La Combo Salata - Il Patapollo|combo:rotolo:#d9a441,#f2c14e:#0f766e|Combo con Il Patapollo (composizione secondo il locale)|
+La Combo Salata - La Leggenda|combo:piadina:#e8a0a8,#fff6dc,#6db33f:#0f766e|Combo con La Leggenda (composizione secondo il locale)|
+La Combo Dolce - Il Patapollo|combo:rotolo:#d9a441,#f2c14e:#0f766e|Combo con Il Patapollo e un dolce (composizione secondo il locale)|
+La Combo Dolce - La Leggenda|combo:piadina:#e8a0a8,#fff6dc,#6db33f:#0f766e|Combo con La Leggenda e un dolce (composizione secondo il locale)|
+La Combo Famiglia x2|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Combo per due persone (composizione secondo il locale)|
+La Combo Famiglia x3|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Combo per tre persone (composizione secondo il locale)|
+Menù Bimbi Salato|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Menù per bambini salato|
+Menù Bimbi Dolce|combo:piadina:#5d3a1a:d|Menù per bambini dolce|
+#Le classiche
 La Leggerezza|piadina:#e8a0a8,#fff6dc,#6db33f|Disponibile come piadina o rotolo: indicalo nelle note|
 La Provenzale|piadina:#f3a3a3,#fff6dc,#e04a32|Disponibile come piadina o rotolo|
 La Belpaese|piadina:#e8a0a8,#f7d774|Disponibile come piadina o rotolo|
@@ -178,7 +188,11 @@ Piadina baby con Nutella|piadina:#5d3a1a:d|Piadina piccola con crema alle noccio
 Patatine fritte|fries:#0f766e|Patatine fritte|
 Acqua|bottle||
 Bibita in lattina|can:#c8102e||`,
-'Altro':`#Piadine classiche
+'Altro':`#Menu
+Menu piadina|combo:piadina:#e8a0a8,#fff6dc,#6db33f:#0f766e|Piadina a scelta con patatine e bibita|
+Menu rotolo|combo:rotolo:#f3a3a3,#f7d774:#0f766e|Rotolo a scelta con patatine e bibita|
+Menu bambini|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Piadina piccola, patatine e bibita|
+#Piadine classiche
 Crudo, squacquerone e rucola|piadina:#e8a0a8,#fffdf5,#6db33f|Prosciutto crudo, squacquerone, rucola|
 Cotto e mozzarella|piadina:#f3a3a3,#fff6dc|Prosciutto cotto, mozzarella|
 Cotto e fontina|piadina:#f3a3a3,#f7d774|Prosciutto cotto, fontina|
@@ -219,7 +233,20 @@ Birra|can:#e2b33c:#ffffff||`
 }},
 hamburger:{t:'Stasera Hamburger?',e:'🍔',short:'hamburger',unit:'prodotti',place:'Locale',at:'al locale',q:'hamburger',gt:'hamburger_restaurant',def:'Hamburger di stasera',note:'Note (senza cipolla, menu grande…)',sub:'Panini, patatine, nuggets, salse…',fall:'burger',
 brands:{
-"McDonald's":`#Panini di manzo
+"McDonald's":`#Menu
+McMenu Big Mac|combo:burger:lpcmlp|Big Mac con patatine medie e bibita media|
+McMenu Big Tasty|combo:burger:ltcp|Big Tasty con patatine medie e bibita media|
+McMenu McRoyal Deluxe|combo:burger:ltcp|McRoyal Deluxe con patatine medie e bibita media|
+McMenu Crispy McBacon|combo:burger:bcpbcp:x|Crispy McBacon con patatine medie e bibita media|
+McMenu Double Cheeseburger|combo:burger:cpcp:x|Double Cheeseburger con patatine medie e bibita media|
+McMenu McChicken|combo:burger:lk|McChicken con patatine medie e bibita media|
+McMenu Filet-O-Fish|combo:burger:scf:x|Filet-O-Fish con patatine medie e bibita media|
+McMenu 9 Chicken McNuggets|combo:nuggets:#da291c|9 Chicken McNuggets con patatine medie e bibita media|
+McMenu 5 McCrunchy Chicken Strips|combo:strips:#da291c|5 McCrunchy Chicken Strips con patatine medie e bibita media|
+McMenu 12 Chicken Wings per due|combo:wings|12 Chicken Wings con patatine e bibite per due persone (composizione secondo il locale)|
+Happy Meal|combo:burger:cp:x|Menu per bambini: panino o nuggets, contorno, bibita e sorpresa|
+McFamily Meal|combo:bucket:#da291c|Menu in compagnia per più persone (composizione secondo il locale)|
+#Panini di manzo
 Big Mac|burger:lpcmlp|Due hamburger di manzo, salsa Big Mac, lattuga, cheddar, cetriolini e cipolla, pane al sesamo con fetta centrale|
 Big Tasty|burger:ltcp|Hamburger di manzo, salsa Big Tasty, formaggio, lattuga, pomodoro, cipolla|
 Double Big Tasty|burger:ltcpcp||
@@ -265,7 +292,24 @@ Tè freddo|drink:#e0a33a||
 Acqua|bottle||
 Succo di frutta|drink:#ffb300||
 Spremuta d'arancia|drink:#ff9800||`,
-'Burger King':`#Burger di manzo
+'Burger King':`#Menu
+Menu Whopper|combo:burger:otlp|Whopper con patatine e bibita|
+Menu Double Whopper|combo:burger:otlpp|Double Whopper con patatine e bibita|
+Menu Triple Whopper|combo:burger:otlppp|Triple Whopper con patatine e bibita|
+Menu Bacon King|combo:burger:bcpbcp|Bacon King con patatine e bibita|
+Menu Bacon King 3.0|combo:burger:bcpbcp|Bacon King 3.0 con patatine e bibita|
+Menu Bacon King Compact|combo:burger:bcp|Bacon King Compact con patatine e bibita|
+Menu Big King XXL|combo:burger:lcpmcp|Big King XXL con patatine e bibita|
+Menu Bronx Steakhouse|combo:burger:obcp|Bronx Steakhouse con patatine e bibita|
+Menu Crazy Cheese BBQ|combo:burger:ccp|Crazy Cheese BBQ con patatine e bibita|
+Menu Crazy Cheese BBQ Chicken|combo:burger:cck|Crazy Cheese BBQ Chicken con patatine e bibita|
+Menu Double Cheese King|combo:burger:cpcp:x|Double Cheese King con patatine e bibita|
+Menu Chicken Royale|combo:burger:lk|Chicken Royale con patatine e bibita|
+Menu Baby Burger|combo:burger:cp:x|Baby Burger con patatine e bibita|
+Burger Together (2 menu medi)|combo:burger:otlp|Due menu medi da condividere (composizione secondo il locale)|
+King Junior|combo:burger:cp:x|Menu per bambini (composizione secondo il locale)|
+Snackbox|combo:nuggets:#d62300|Box di snack misti (composizione secondo il locale)|
+#Burger di manzo
 Whopper|burger:otlp|Hamburger di manzo alla griglia, pomodoro, lattuga, cipolla, cetriolini, maionese, ketchup, pane al sesamo|
 Double Whopper|burger:otlpp|Due hamburger di manzo alla griglia, pomodoro, lattuga, cipolla, cetriolini, maionese, ketchup|
 Triple Whopper|burger:otlppp||
@@ -321,7 +365,22 @@ Fuze Tea pesca|drink:#f0a35a||
 Acqua naturale|bottle||
 Acqua frizzante|bottle:#a9d6ef||
 Birra|can:#e2b33c:#ffffff||`,
-'KFC':`#Burger e panini
+'KFC':`#Menu
+Box Meal|combo:bucket:#a3080c|Menu con pollo, contorno e bibita (composizione secondo il locale)|
+Menu per Uno|combo:strips:#a3080c|Menu individuale (composizione secondo il locale)|
+Menu per Due|combo:bucket:#a3080c|Menu da condividere in due (composizione secondo il locale)|
+Bucket x2 Menu Large|combo:bucket:#a3080c|Bucket con due menu large (composizione secondo il locale)|
+Junior Box Meal|combo:nuggets:#a3080c|Menu per bambini|
+Menu Focaccia all'Americana|combo:toast:#f4c430|Focaccia all'Americana con contorno e bibita|
+Menu Double Focaccia all'Americana|combo:toast:#b5442f|Double Focaccia all'Americana con contorno e bibita|
+Menu Colonel's Burger|combo:burger:lk|Colonel's Burger con contorno e bibita|
+Menu Kentucky Cheese and Bacon|combo:burger:bck|Kentucky Cheese and Bacon con contorno e bibita|
+Menu Twister|combo:wrap:#d9a441,#6db33f,#e04a32|Twister con contorno e bibita|
+Sando Teriyaki Menu|combo:burger:lsk|Sando Teriyaki Burger con contorno e bibita|
+Menu 5 Alette Piccanti|combo:wings:#b5442f|5 alette piccanti con contorno e bibita|
+#Burger e panini
+Focaccia all'Americana|toast:#f4c430||
+Double Focaccia all'Americana|toast:#b5442f||
 Colonel's Burger|burger:lk||
 Double Colonel's Burger|burger:lkk||
 Kentucky Cheese and Bacon|burger:bck||
@@ -373,7 +432,16 @@ Tè freddo limone|drink:#e0c33a||
 Tè freddo pesca|drink:#f0a35a||
 Acqua|bottle||
 Birra|can:#e2b33c:#ffffff||`,
-'Altro':`#Hamburger
+'Altro':`#Menu
+Menu hamburger|combo:burger:otlp|Hamburger con patatine e bibita|
+Menu cheeseburger|combo:burger:tlcp|Cheeseburger con patatine e bibita|
+Menu bacon cheeseburger|combo:burger:lbcp|Bacon cheeseburger con patatine e bibita|
+Menu doppio burger|combo:burger:cpcp|Doppio burger con patatine e bibita|
+Menu chicken burger|combo:burger:tlk|Chicken burger con patatine e bibita|
+Menu veggie burger|combo:burger:tlv|Veggie burger con patatine e bibita|
+Menu nuggets|combo:nuggets:#d7261e|Chicken nuggets con patatine e bibita|
+Menu bambini|combo:burger:cp:x|Panino piccolo o nuggets, patatine piccole e bibita|
+#Hamburger
 Hamburger classico|burger:otlp|Hamburger di manzo, pomodoro, lattuga, cipolla, salsa|
 Cheeseburger|burger:tlcp|Hamburger di manzo, formaggio, lattuga, pomodoro|
 Bacon cheeseburger|burger:lbcp|Hamburger di manzo, bacon, formaggio, lattuga|
@@ -461,7 +529,10 @@ Birra analcolica|can:#5d8aa8:#ffffff|`
 }},
 poke:{t:'Stasera Poke?',e:'🥗',short:'poke',unit:'prodotti',place:'Pokeria',at:'in pokeria',q:'poke',gt:'',def:'Poke di stasera',note:'Note (base, salse, senza sesamo…)',sub:'Bowl di salmone, tonno, pollo, veggie…',fall:'poke',
 brands:{
-'I Love Poke':`#Top poke
+'I Love Poke':`#Menu
+Capitan Polletto Menu|combo:poke:#d9a441,#e53935,#fdd835,#ff8a3d,#7cb342|Menu kids con la bowl Capitan Polletto (composizione secondo il locale)|
+Piovono polpettine Menu|combo:poke:#8d6e63,#e53935,#fdd835,#ff8a3d,#7cb342|Menu kids con la bowl Piovono polpettine (composizione secondo il locale)|
+#Top poke
 Tropical Salmon|poke:#f4774f,#9ccc65,#ffb300,#ffffff,#7cb342|Riso bianco, salmone, avocado, mango, formaggio spalmabile, edamame, pomodorini, salsa teriyaki, sesamo|
 Chicken Teriyaki|poke:#d9a441,#9ccc65,#ff8a3d,#e53935,#fdd835|Riso bianco, petto di pollo, avocado, carote, pomodorini, mais, salsa teriyaki, cipolla croccante|
 Exotic Salmon|poke:#f4774f,#e53935,#7cb342,#9ccc65|Riso bianco, salmone alla hawaiana, pomodorini, edamame, avocado, salsa teriyaki, sesamo|
@@ -491,7 +562,9 @@ Greek Mix|salad:#ffffff:#ffffff,#e53935,#aed581|Feta, pomodorini, cetriolo|
 Edamame al naturale|edamame|Edamame al vapore con sale|
 Edamame piccante|edamame|Edamame al vapore con sriracha|
 Alghe Wakame|salad:#3d7a2a:#4c8c2b,#2f6b22,#e8d49c|Alghe wakame|`,
-'Poke House':`#Poke bowl
+'Poke House':`#Menu
+Menu Deal|combo:poke:#f4774f,#9ccc65,#7cb342,#8e44ad|Menu con poke bowl (composizione secondo il locale)|
+#Poke bowl
 Crea la tua Poke (small)|poke:#f4774f,#9ccc65,#7cb342|Bowl da comporre con base, proteina e ingredienti a scelta|
 Crea la tua Poke (medium)|poke:#f4774f,#c3283f,#9ccc65,#7cb342|Bowl da comporre con base, proteine e ingredienti a scelta|
 Crea la tua Poke (large)|poke:#f4774f,#c3283f,#d9a441,#9ccc65,#7cb342|Bowl da comporre con base, proteine e ingredienti a scelta|
@@ -512,7 +585,10 @@ Avo & Salmon Toast|toast:#f4774f|Pane tostato, formaggio spalmabile, avocado, sa
 Avo & Eggs Toast|toast:#9ccc65|Pane tostato, avocado, uovo sodo, salsa menta e basilico|
 Avocado House Toast|toast:#9ccc65|Pane tostato, avocado, feta sbriciolata, peperoncino, olio al limone, sesamo|
 Avocado Toast Simple|toast:#9ccc65|Pane tostato, avocado, sesamo|`,
-'Altro':`#Poke bowl
+'Altro':`#Menu
+Menu poke e bibita|combo:poke:#f4774f,#9ccc65,#7cb342,#ffb300|Poke bowl a scelta con bibita|
+Menu poke, contorno e bibita|combo:poke:#f4774f,#c3283f,#9ccc65,#7cb342|Poke bowl a scelta con contorno e bibita|
+#Poke bowl
 Poke salmone|poke:#f4774f,#9ccc65,#7cb342,#aed581|Riso, salmone, avocado, edamame, cetriolo, salsa di soia, sesamo|
 Poke tonno|poke:#c3283f,#9ccc65,#3d7a2a,#ff8a3d|Riso, tonno, avocado, alghe wakame, carote, salsa ponzu, sesamo|
 Poke salmone e tonno|poke:#f4774f,#c3283f,#9ccc65,#ffb300|Riso, salmone, tonno, avocado, mango, sesamo|
