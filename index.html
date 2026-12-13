@@ -795,16 +795,19 @@ function sendShop(){
   if(!$('#cvName').value)$('#cvName').value=LS.get('pz-name','')||'';
   const ph=shopPhones().map(waNum).filter(Boolean),txt=encodeURIComponent(shopMsg());
   const mob=ph.find(n=>/^393/.test(n))||ph[0];
-  window.open(mob?`https://wa.me/${mob}?text=${txt}`:`https://wa.me/?text=${txt}`,'_blank','noopener');
   if(!mob)toast('Scegli tu il contatto del locale su WhatsApp');
+  openExt(mob?`https://wa.me/${mob}?text=${txt}`:`https://wa.me/?text=${txt}`);
 }
 $('#callOpen').addEventListener('click',cvOpen);
 $('#waShop').addEventListener('click',sendShop);
 $('#cvX').addEventListener('click',cvClose);
 $('#cv').addEventListener('keydown',e=>{if(e.key==='Escape')cvClose()});
 $('#cvList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
-['cvName','cvAddr'].forEach(id=>$('#'+id).addEventListener('input',cvSay));
-$('#cvMode').addEventListener('change',cvSay);
+const cvKeep=()=>LS.set('pz-cv',{m:$('#cvMode').value,a:$('#cvAddr').value});
+{const k=LS.get('pz-cv',null);if(k){$('#cvMode').value=k.m==='c'?'c':'r';$('#cvAddr').value=k.a||''}}
+$('#cvName').addEventListener('input',e=>{LS.set('pz-name',e.target.value.trim());cvSay()});
+$('#cvAddr').addEventListener('input',()=>{cvKeep();cvSay()});
+$('#cvMode').addEventListener('change',()=>{cvKeep();cvSay()});
 $('#cvFoot').addEventListener('click',e=>{if(e.target.closest('#cvWa'))sendShop()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#cv').classList.contains('on'))keepAwake(true)});
 
