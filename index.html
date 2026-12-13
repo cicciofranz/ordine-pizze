@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stasera Pizza?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2c4 0 7.6 1.6 9.6 4.3L12 22 2.4 6.3C4.4 3.6 8 2 12 2z%27 fill=%27%23d7261e%27/%3E%3Ccircle cx=%279.5%27 cy=%279.5%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2714.5%27 cy=%2711%27 r=%271.4%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2712%27 cy=%2715%27 r=%271.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,17 +32,52 @@ header .wa{background:var(--ok);color:#fff}
 #stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}
 #stats b{font-size:26px;display:block;line-height:1.1}
 [hidden]{display:none!important}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{display:flex;align-items:center;gap:10px}h2 .ic{color:var(--red);width:26px;height:26px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.art{width:clamp(120px,32vw,230px);height:auto;color:#fff;margin-bottom:-26px}
+#sess .art{margin-bottom:0}
+.art.sm{width:clamp(96px,22vw,150px)}
+header{position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#ffffff40 0 10px,transparent 10px 20px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 3c3.8 0 7.2 1.5 9 4L12 21 3 7c1.8-2.5 5.2-4 9-4z"/><path d="M5 8.6C7 6.8 9.3 6 12 6s5 .8 7 2.6"/><circle cx="10" cy="10.5" r="1"/><circle cx="14.2" cy="11.5" r="1"/><circle cx="12" cy="15" r="1"/></symbol>
+<symbol id="i-hat" viewBox="0 0 24 24"><path d="M7 14.5C4.6 14 3.4 11.6 4.4 9.6s3.6-2.6 5.2-1.4C10.2 6 11 4.5 12 4.5s1.8 1.5 2.4 3.7c1.6-1.2 4.2-.6 5.2 1.4s-.2 4.4-2.6 4.9"/><path d="M7 14.5V20h10v-5.5"/><path d="M7 17h10"/></symbol>
+<symbol id="i-oven" viewBox="0 0 24 24"><path d="M3 20v-6a9 9 0 0 1 18 0v6"/><path d="M2 20h20"/><path d="M8 20v-3a4 4 0 0 1 8 0v3"/><path d="M12 19.5c-1 0-1.7-.7-1.7-1.5 0-1 .8-1.4 1.1-2.2.7.5 1 1 1 1.6.3-.2.4-.5.4-.8.6.5.9 1 .9 1.5 0 .8-.7 1.4-1.7 1.4z"/><path d="M15.5 6.2V3h2.5v4.6"/></symbol>
+<symbol id="i-peel" viewBox="0 0 24 24"><circle cx="9" cy="15" r="6"/><path d="M13.2 10.8 21 3"/><circle cx="7.5" cy="14" r=".8"/><circle cx="10.5" cy="16" r=".8"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11.5V4h7.5L21 14.5 13.5 22z"/><circle cx="7.5" cy="8" r="1.4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="art-oven" viewBox="0 0 240 160">
+<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 140h224"/>
+<path d="M24 140v8h132v-8"/>
+<path d="M30 140v-40a60 60 0 0 1 120 0v40"/>
+<path d="M42 100a48 48 0 0 1 96 0" opacity=".45"/>
+<path d="M54 74l-8-6M72 60l-4-9M90 54v-10M108 60l4-9M126 74l8-6" opacity=".45"/>
+<path d="M65 140v-24a25 25 0 0 1 50 0v24"/>
+<path d="M90 136c-8 0-13-4.5-13-10.5 0-7 6-9.5 8-16 4 3 7 7 7 11 2-2 3-4 3-7 5 4 8 8.5 8 12.5 0 6-5 10-13 10z" fill="currentColor" fill-opacity=".22"/>
+<path d="M74 139l32-5M74 134l32 5" opacity=".7"/>
+<path d="M117 46V22h14v34"/>
+<path d="M126 15c-5-4 4-7-1-11M119 13c-3-3 2-5-1-8" opacity=".55"/>
+<path d="M196 100 218 22"/>
+<ellipse cx="188" cy="122" rx="20" ry="22" transform="rotate(16 188 122)"/>
+<circle cx="188" cy="122" r="13" fill="currentColor" fill-opacity=".18"/>
+<circle cx="183" cy="117" r="2.4"/><circle cx="193" cy="121" r="2.4"/><circle cx="186" cy="128" r="2.4"/>
+</g></symbol>
+</svg>
 
 <!-- ===== HOME ===== -->
 <div id="home" hidden>
-<header><div><h1>Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div></header>
+<header><div class="hd"><div><h1>Stasera Pizza?</h1><div class="sub">Crea un Ordine, manda il link nel gruppo, ognuno aggiunge le sue pizze.</div></div><svg class="art" viewBox="0 0 240 160" role="img" aria-label="Forno a legna con la pala del pizzaiolo"><use href="#art-oven"/></svg></div></header>
 <main>
 <p class="note" id="demoNote" hidden>Modalità demo: i dati restano solo su questo dispositivo. Per condividere davvero il link, collega Firebase (istruzioni nel file LEGGIMI).</p>
-<h2>Nuovo ordine</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-oven"/></svg>Nuovo ordine</h2>
 <label for="nTitle">Nome della serata</label><input id="nTitle" value="Pizza di stasera" maxlength="60">
 <label for="nPlace">Pizzeria (facoltativo)</label><input id="nPlace" maxlength="60" placeholder="Es. Da Gennaro">
 <label for="nTime">Ritiro alle (facoltativo)</label><input id="nTime" type="time">
@@ -50,7 +86,7 @@ header .wa{background:var(--ok);color:#fff}
 <textarea id="nMenu" style="min-height:220px"></textarea>
 </details>
 <div class="acts"><button class="pri" id="create">Crea ordine e ottieni il link</button></div>
-<h2>Le tue sessioni</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Le tue sessioni</h2>
 <div id="mine"><p class="mut">Nessuna sessione ancora.</p></div>
 </main>
 </div>
@@ -59,7 +95,7 @@ header .wa{background:var(--ok);color:#fff}
 <div id="sess" hidden>
 <header><div>
 <a href="?" id="back" class="mut" style="color:#ffe3df;text-decoration:none">‹ Le mie sessioni</a>
-<h1 id="sTitle">…</h1><div class="sub" id="sSub"></div>
+<div class="hd"><div><h1 id="sTitle">…</h1><div class="sub" id="sSub"></div></div><svg class="art sm" viewBox="0 0 240 160" aria-hidden="true"><use href="#art-oven"/></svg></div>
 <div id="stats"><span><b id="sN">0</b>pizze</span><span><b id="sP">0</b>ordini</span><span><b id="sT">€0,00</b>totale</span></div>
 <div class="acts"><a class="btn wa" id="invite" target="_blank" rel="noopener">Invita il gruppo su WhatsApp</a><button id="copyLink">Copia link</button></div>
 </div></header>
@@ -69,9 +105,11 @@ header .wa{background:var(--ok);color:#fff}
 
 <style>
 #menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-#menu button{background:var(--card);border:2px solid var(--line);color:var(--ink);flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:10px 12px;min-height:64px;font-weight:500}
+#menu button{position:relative;padding-right:38px!important;background:var(--card);border:2px solid var(--line);color:var(--ink);flex-direction:column;align-items:flex-start;gap:0;text-align:left;padding:10px 12px;min-height:64px;font-weight:500}
 #menu button:hover{border-color:var(--red)}
 #menu button span{color:var(--mut);font-size:14px}
+#menu button .ic{position:absolute;top:10px;right:10px;width:20px;height:20px;color:var(--red);opacity:.55}
+#menu button.on .ic{opacity:1}
 #menu button.on{border-color:var(--red);background:var(--redk)}
 #cart{margin:14px 0;display:grid;gap:8px}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
@@ -83,7 +121,7 @@ header .wa{background:var(--ok);color:#fff}
 #custom button{grid-column:1/-1}
 </style>
 <section id="orderBox">
-<h2>Il tuo ordine</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg>Il tuo ordine</h2>
 <label for="who">Il tuo nome</label><input id="who" placeholder="Es. Marco" maxlength="40" autocomplete="given-name">
 <p class="mut" style="margin:16px 0 8px">Tocca una pizza per aggiungerla</p>
 <div id="menu"></div>
@@ -101,7 +139,7 @@ header .wa{background:var(--ok);color:#fff}
 .del{min-height:40px;min-width:40px;padding:0;background:transparent;color:var(--mut);font-size:22px}
 .tbd{color:var(--red);font-weight:600}
 </style>
-<h2>Ordini raccolti</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-peel"/></svg>Ordini raccolti</h2>
 <div id="orders"><p class="mut">Nessun ordine ancora.</p></div>
 
 <style>
@@ -109,17 +147,17 @@ header .wa{background:var(--ok);color:#fff}
 .pr input{padding:8px 10px;text-align:right}
 .pr.miss input{border-color:var(--red)}
 </style>
-<h2>Prezzi</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Prezzi</h2>
 <p class="mut">Chiunque abbia il link può correggerli. Il totale si aggiorna per tutti.</p>
 <div id="prices"><p class="mut">Compariranno qui le pizze ordinate.</p></div>
 
 <style>#sum{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;font:15px/1.5 Rubik,system-ui,sans-serif;margin:0}</style>
-<h2>Riepilogo per il gruppo</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Riepilogo per il gruppo</h2>
 <pre id="sum" class="mut">Il riepilogo comparirà qui appena arriva il primo ordine.</pre>
 <div class="acts"><a class="btn wa" id="sendSum" target="_blank" rel="noopener">Manda il riepilogo su WhatsApp</a><button class="sec" id="copySum">Copia testo</button></div>
 
 <section id="ownerBox" hidden>
-<h2>Gestione sessione</h2>
+<h2><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Gestione sessione</h2>
 <p class="mut">Questa parte la vedi solo tu, che hai creato la sessione.</p>
 <div class="acts"><button class="sec" id="archive">Archivia</button><button class="pri" id="delete">Elimina sessione</button></div>
 </section>
@@ -260,7 +298,7 @@ function renderSess(){
   renderMenu();renderOrders();
 }
 function renderMenu(){
-  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}">${esc(nameOf(k))}<span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
+  $('#menu').innerHTML=(sess.menu||[]).map(k=>{const p=priceOf(k);return `<button data-k="${esc(k)}" class="${cart.some(c=>c.k===k)?'on':''}"><svg class="ic" aria-hidden="true"><use href="#i-pizza"/></svg>${esc(nameOf(k))}<span>${p==null?'prezzo da definire':eur(p)}</span></button>`}).join('');
 }
 function addToCart(k,name,price){
   const c=cart.find(x=>x.k===k&&!x.note);
@@ -276,9 +314,10 @@ function renderCart(){
 function renderOrders(){
   if(!sess)return;
   let n=0,t=0,miss=0;
+  const empty='<p class="mut" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="color:var(--red);opacity:.6" aria-hidden="true"><use href="#i-peel"/></svg>Nessun ordine ancora. Manda il link nel gruppo.</p>';
   $('#orders').innerHTML=orders.length?orders.map(o=>{const r=ordTot(o);n+=o.items.reduce((s,i)=>s+i.q,0);t+=r.t;miss+=r.miss;
     const canDel=isOwner()||(o.uid===S.uid&&isOpen());
-    return `<div class="ord"><div><b>${esc(o.name)}</b><span class="mut">${o.items.map(i=>esc(i.q+'× '+nameOf(i.k)+(i.note?' ('+i.note+')':''))).join(', ')}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span>${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:'<span></span>'}</div>`}).join(''):'<p class="mut">Nessun ordine ancora. Manda il link nel gruppo.</p>';
+    return `<div class="ord"><div><b>${esc(o.name)}</b><span class="mut">${o.items.map(i=>esc(i.q+'× '+nameOf(i.k)+(i.note?' ('+i.note+')':''))).join(', ')}</span></div><span class="eur">${eur(r.t)}${r.miss?'<br><span class="tbd" style="font-size:13px">+ da definire</span>':''}</span>${canDel?`<button class="del" data-id="${esc(o.id)}" aria-label="Elimina ordine di ${esc(o.name)}">×</button>`:'<span></span>'}</div>`}).join(''):empty;
   $('#sN').textContent=n;$('#sP').textContent=orders.length;$('#sT').textContent=eur(t)+(miss?'+':'');
   renderPrices();
   const s=summary();
