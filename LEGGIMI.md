@@ -76,3 +76,15 @@ Ogni sessione e ogni ordine hanno un campo `exp` con la data di scadenza (90 gio
 3. Crea un secondo criterio: gruppo di raccolte `orders`, campo `exp` → Salva.
 
 Firebase cancella i documenti scaduti entro circa 24 ore dalla scadenza. L'informativa è in `privacy.html`.
+
+## Pagina delle statistiche (solo per l'amministratore)
+
+Indirizzo: https://cicciofranz.github.io/ordine-pizze/stats.html — non è collegata dall'app e non viene indicizzata dai motori di ricerca. Si entra solo con l'account Google francesco.clerissi@gmail.com: lo controllano le regole di Firestore, non solo la pagina.
+
+Da fare una volta sola nella console Firebase:
+
+1. **Authentication → Metodo di accesso → Aggiungi provider → Google** → Attiva, scegli l'email di assistenza → Salva.
+2. **Authentication → Impostazioni → Domini autorizzati**: verifica che ci sia `cicciofranz.github.io` (se manca, aggiungilo).
+3. **Firestore Database → Regole**: incolla il contenuto aggiornato di `firestore.rules` → Pubblica.
+
+L'app normale continua a usare l'accesso anonimo: l'accesso Google della pagina statistiche è separato e non cambia le sessioni create dal tuo telefono.

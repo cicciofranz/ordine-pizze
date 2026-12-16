@@ -2,12 +2,19 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Amministratore: solo l'account Google di Francesco può leggere le statistiche.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'francesco.clerissi@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
     match /sessions/{sid} {
       function sess() { return get(/databases/$(database)/documents/sessions/$(sid)).data; }
 
       // Chi ha il link legge la sessione; nessuno può elencarle tutte.
       allow get: if true;
-      allow list: if false;
+      allow list: if isAdmin();
 
       allow create: if request.auth != null
         && request.resource.data.owner == request.auth.uid
@@ -36,6 +43,23 @@ service cloud.firestore {
         );
         allow update: if false;
       }
+    }
+
+    // Lettura di tutti gli ordini (per le statistiche): solo amministratore.
+    match /{path=**}/orders/{oid} {
+      allow read: if isAdmin();
+    }
+
+    // Contatori giornalieri anonimi: chiunque usi l'app li incrementa,
+    // solo l'amministratore li legge.
+    match /stats/{day} {
+      allow read: if isAdmin();
+      allow create, update: if request.auth != null
+        && day.matches('d[0-9]{8}')
+        && request.resource.data.keys().hasOnly(['v','va','n','s','o','i',
+             's_pizza','s_sushi','s_piadina','s_hamburger','s_poke',
+             'o_pizza','o_sushi','o_piadina','o_hamburger','o_poke']);
+      allow delete: if isAdmin();
     }
   }
 }

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Statistiche · Stasera? Cosa mangiamo?</title>
+<meta name="theme-color" content="#2b2624">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light;--bg:#f6f2ef;--surface-1:#ffffff;--text-primary:#1d1716;--text-secondary:#6d625f;--line:#eadedb;--grid:#efe8e5;--series-1:#257de0;--head:#2b2624;--acc:#d7261e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#100d0c;--surface-1:#1b1716;--text-primary:#f4ece9;--text-secondary:#b5a8a4;--line:#3a302d;--grid:#2a2321;--series-1:#338ced;--head:#1b1716}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.5 Rubik,system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;flex:1;min-width:200px;line-height:1.2}
+header h1 small{display:block;font-size:13px;font-weight:400;color:#cbbfba}
+header a{color:#e9dfd9;font-weight:700;text-decoration:none}
+button,select{font:inherit;border-radius:10px;border:2px solid var(--line);background:var(--surface-1);color:var(--text-primary);padding:7px 12px;min-height:40px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+header button{background:transparent;color:#fff;border-color:#ffffff55}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.gate{max-width:420px;margin:60px auto;background:var(--surface-1);border:2px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.gate h2{margin:0 0 8px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.bar .mut{flex:1}
+.mut{color:var(--text-secondary);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--text-secondary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h2{font-size:16px;margin:0 0 2px}
+.card .sub{font-size:13px;color:var(--text-secondary);margin:0 0 8px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:15px;font-family:inherit}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .bl{stroke:var(--line);stroke-width:1}
+.chart .m{fill:var(--series-1)}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover+.m,.chart g:hover .m{opacity:.8}
+.tip{position:absolute;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.hb .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{height:14px}
+.hb .tr i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--text-secondary);text-align:right}
+details{margin-top:8px;font-size:13px}
+details summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td,th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+td+td,th+th{text-align:right}
+.empty{color:var(--text-secondary);font-size:14px;padding:10px 0}
+.err{background:#fde8e6;color:#7a1a12;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Statistiche<small>Stasera? Cosa mangiamo? · area riservata</small></h1><a href="./">‹ App</a><button id="out" hidden type="button">Esci</button></div></header>
+<main>
+<div class="gate" id="gate">
+  <h2>Area riservata</h2>
+  <p class="mut" id="gateTxt">Accedi con il tuo account Google per vedere le statistiche.</p>
+  <button class="pri" id="login" type="button">Accedi con Google</button>
+</div>
+<div id="dash" hidden>
+  <div class="bar"><span class="mut" id="upd"></span>
+    <label class="mut" for="range" style="flex:none">Periodo</label>
+    <select id="range"><option value="7">Ultimi 7 giorni</option><option value="30" selected>Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="0">Tutto</option></select>
+    <button id="reload" type="button">Aggiorna</button></div>
+  <div id="errs"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <section class="card"><h2>Dispositivi attivi al giorno</h2><p class="sub">Persone diverse che hanno aperto l'app, giorno per giorno</p><div class="chart" id="cVisits"></div></section>
+    <section class="card"><h2>Ordini creati al giorno</h2><p class="sub">Nuove sessioni d'ordine aperte</p><div class="chart" id="cSess"></div></section>
+    <section class="card"><h2>Ordini per categoria</h2><p class="sub">Sessioni create nel periodo</p><div id="cCat"></div></section>
+    <section class="card"><h2>A che ora si ordina</h2><p class="sub">Ordini dei partecipanti per ora del giorno</p><div class="chart" id="cHour"></div></section>
+    <section class="card"><h2>Prodotti più ordinati</h2><p class="sub">Pezzi ordinati, primi 10</p><div id="cProd"></div></section>
+    <section class="card"><h2>Locali più scelti</h2><p class="sub">Numero di ordini, primi 10</p><div id="cShop"></div></section>
+    <section class="card"><h2>Metodi di pagamento</h2><p class="sub">Quante volte il creatore li ha proposti</p><div id="cPay"></div></section>
+    <section class="card"><h2>Come sono fatti gli ordini</h2><p class="sub">Medie per sessione d'ordine</p><div id="cAvg"></div></section>
+  </div>
+  <p class="mut" style="margin-top:14px">I contatori giornalieri sono anonimi e partono dal 16 dicembre 2026. Prodotti, locali, orari e importi vengono dagli ordini ancora presenti: quelli eliminati o più vecchi di 90 giorni non ci sono più.</p>
+</div>
+</main>
+<script src="catalog.js"></script>
+<script type="module">
+const FIREBASE_CONFIG={apiKey:"AIzaSyDVmG1VOSChW64iGTETGDIthAKZiJ-kjYM",authDomain:"stasera-pizza.firebaseapp.com",projectId:"stasera-pizza",storageBucket:"stasera-pizza.firebasestorage.app",messagingSenderId:"1000465496533",appId:"1:1000465496533:web:1317ab18ef20b812b4a55c"};
+const ADMIN='francesco.clerissi@gmail.com';
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('it-IT'),eur=v=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(v);
+const PAYN={satispay:'Satispay',paypal:'PayPal',revolut:'Revolut',wise:'Wise',iban:'Bonifico (IBAN)',bancomat:'Bancomat Pay',postepay:'PostePay',hype:'Hype',n26:'N26',cash:'Contanti',contanti:'Contanti',other:'Altro'};
+const F=window.FOOD,CATN={pizza:'Pizza',sushi:'Sushi',piadina:'Piadina',hamburger:'Hamburger',poke:'Poke'};
+
+const {initializeApp}=await import(B+'firebase-app.js');
+const A=await import(B+'firebase-auth.js');
+const f=await import(B+'firebase-firestore.js');
+// App separata: l'accesso Google qui non tocca l'utente anonimo dell'app normale.
+const app=initializeApp(FIREBASE_CONFIG,'admin'),auth=A.getAuth(app),db=f.getFirestore(app);
+const prov=new A.GoogleAuthProvider();prov.setCustomParameters({login_hint:ADMIN,prompt:'select_account'});
+
+$('#login').addEventListener('click',async()=>{
+  try{await A.signInWithPopup(auth,prov)}
+  catch(e){if(/popup/.test(e.code||''))A.signInWithRedirect(auth,prov);else gate('Accesso non riuscito: '+(e.code||e.message))}
+});
+$('#out').addEventListener('click',()=>A.signOut(auth));
+A.getRedirectResult(auth).catch(e=>gate('Accesso non riuscito: '+(e.code||e.message)));
+function gate(msg){$('#gate').hidden=false;$('#dash').hidden=true;$('#out').hidden=true;if(msg)$('#gateTxt').textContent=msg}
+
+let DATA=null;
+A.onAuthStateChanged(auth,async u=>{
+  if(!u){gate('Accedi con il tuo account Google per vedere le statistiche.');return}
+  if(u.email!==ADMIN||!u.emailVerified){await A.signOut(auth);gate('Questo account non ha accesso alle statistiche.');return}
+  $('#gate').hidden=true;$('#dash').hidden=false;$('#out').hidden=false;load();
+});
+$('#reload').addEventListener('click',load);
+$('#range').addEventListener('change',()=>DATA&&render());
+
+async function load(){
+  $('#upd').textContent='Caricamento…';$('#errs').innerHTML='';
+  const errs=[],safe=p=>p.catch(e=>{errs.push(e.code||e.message);return {docs:[]}});
+  const [st,ss,os]=await Promise.all([safe(f.getDocs(f.collection(db,'stats'))),safe(f.getDocs(f.collection(db,'sessions'))),safe(f.getDocs(f.collectionGroup(db,'orders')))]);
+  if(errs.length)$('#errs').innerHTML=`<p class="err">Alcuni dati non si sono caricati (${esc([...new Set(errs)].join(', '))}). Controlla di aver pubblicato le nuove regole di Firestore.</p>`;
+  const sessions=new Map(ss.docs.map(d=>[d.id,d.data()]));
+  DATA={stats:new Map(st.docs.map(d=>[d.id,d.data()])),sessions,orders:os.docs.map(d=>({sid:d.ref.parent.parent.id,...d.data()}))};
+  $('#upd').textContent='Aggiornato alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  render();
+}
+
+const z=n=>String(n).padStart(2,'0');
+const keyOf=d=>`d${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`;
+function days(){
+  const r=+$('#range').value,out=[],today=new Date();today.setHours(0,0,0,0);
+  let n=r;
+  if(!r){ // tutto: dal primo giorno con dati
+    let first=today;
+    for(const k of DATA.stats.keys()){const d=new Date(+k.slice(1,5),+k.slice(5,7)-1,+k.slice(7,9));if(d<first)first=d}
+    for(const s of DATA.sessions.values())if(s.created){const d=new Date(s.created);d.setHours(0,0,0,0);if(d<first)first=d}
+    n=Math.round((today-first)/864e5)+1;
+  }
+  for(let i=n-1;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);out.push(d)}
+  return out;
+}
+
+function render(){
+  const D=days(),from=D[0].getTime(),keys=D.map(keyOf);
+  const sum=k=>keys.reduce((t,d)=>t+(DATA.stats.get(d)?.[k]||0),0);
+  const sess=[...DATA.sessions.entries()].filter(([,s])=>(s.created||0)>=from);
+  const sids=new Set(sess.map(([id])=>id));
+  const ords=DATA.orders.filter(o=>sids.has(o.sid));
+  // le sessioni del periodo (se i contatori non ci sono ancora, si ricavano dalle sessioni)
+  const sessByDay=keys.map(k=>DATA.stats.get(k)?.s??sess.filter(([,s])=>keyOf(new Date(s.created))===k).length);
+  const visits=keys.map(k=>DATA.stats.get(k)?.v||0);
+  const totS=sessByDay.reduce((a,b)=>a+b,0),totV=sum('v'),appV=sum('va');
+  const totO=sum('o')||ords.length,totI=sum('i')||ords.reduce((t,o)=>t+o.items.reduce((a,i)=>a+i.q,0),0);
+  const people=sess.map(([id])=>new Set(ords.filter(o=>o.sid===id).map(o=>o.uid||o.name)).size).filter(n=>n>0);
+  const avgP=people.length?people.reduce((a,b)=>a+b,0)/people.length:0;
+
+  $('#kpis').innerHTML=[
+    [nf.format(totS),'ordini di gruppo creati'],
+    [nf.format(totO),'partecipanti che hanno ordinato'],
+    [nf.format(totI),'prodotti ordinati'],
+    [nf.format(totV),'visite (dispositivi al giorno)'],
+    [nf.format(sum('n')),'nuovi dispositivi'],
+    [totV?Math.round(appV/totV*100)+'%':'–','visite dall\'app installata'],
+    [avgP?avgP.toLocaleString('it-IT',{maximumFractionDigits:1}):'–','persone in media per ordine'],
+  ].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const lab=D.map(d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'}));
+  bars('#cVisits',lab,visits,v=>`${nf.format(v)} dispositivi`);
+  bars('#cSess',lab,sessByDay,v=>`${nf.format(v)} ordini creati`);
+
+  // categorie: contatori se presenti, altrimenti sessioni
+  const cats=Object.keys(CATN).map(c=>[CATN[c],sum('s_'+c)||sess.filter(([,s])=>s.cat===c).length]);
+  hbars('#cCat',cats.sort((a,b)=>b[1]-a[1]),'ordini');
+
+  const hours=Array(24).fill(0);ords.forEach(o=>{if(o.ts)hours[new Date(o.ts).getHours()]++});
+  bars('#cHour',hours.map((_,h)=>z(h)+':00'),hours,v=>`${nf.format(v)} ordini`,6);
+
+  // prodotti
+  const prod=new Map();
+  for(const o of ords){const s=DATA.sessions.get(o.sid);for(const it of o.items){const nm=s?.prices?.[it.k]?.name||F?.BY?.[s?.cat]?.[it.k]?.name||it.k;const k=nm+(s?.cat&&s.cat!=='pizza'?` (${CATN[s.cat]})`:'');prod.set(k,(prod.get(k)||0)+it.q)}}
+  hbars('#cProd',[...prod].sort((a,b)=>b[1]-a[1]).slice(0,10),'pezzi');
+
+  const shop=new Map();for(const [,s] of sess){const n=(s.pizzeria?.name||s.place||'').trim()||(s.brand||'');if(n)shop.set(n,(shop.get(n)||0)+1)}
+  hbars('#cShop',[...shop].sort((a,b)=>b[1]-a[1]).slice(0,10),'ordini');
+
+  const pay=new Map();for(const [,s] of sess)for(const m of s.pay?.list||[]){const n=PAYN[m.t]||m.t||'Altro';pay.set(n,(pay.get(n)||0)+1)}
+  hbars('#cPay',[...pay].sort((a,b)=>b[1]-a[1]),'volte');
+
+  // medie
+  const tot=sess.map(([id,s])=>{let t=0,ok=true;for(const o of ords.filter(o=>o.sid===id))for(const it of o.items){const p=s.prices?.[it.k]?.price;if(p==null||p==='')ok=false;else t+=it.q*+p}return {t,ok,n:ords.filter(o=>o.sid===id).length}}).filter(x=>x.n);
+  const priced=tot.filter(x=>x.ok&&x.t>0),arch=sess.filter(([,s])=>s.status==='archived').length;
+  const avgItems=tot.length?ords.reduce((t,o)=>t+o.items.reduce((a,i)=>a+i.q,0),0)/tot.length:0;
+  $('#cAvg').innerHTML=`<table><tbody>
+    <tr><td>Ordini con almeno un partecipante</td><td>${nf.format(tot.length)} su ${nf.format(sess.length)}</td></tr>
+    <tr><td>Persone per ordine</td><td>${avgP?avgP.toLocaleString('it-IT',{maximumFractionDigits:1}):'–'}</td></tr>
+    <tr><td>Prodotti per ordine</td><td>${avgItems?avgItems.toLocaleString('it-IT',{maximumFractionDigits:1}):'–'}</td></tr>
+    <tr><td>Spesa media per ordine</td><td>${priced.length?eur(priced.reduce((a,x)=>a+x.t,0)/priced.length):'–'}</td></tr>
+    <tr><td>Spesa media a persona</td><td>${priced.length&&avgP?eur(priced.reduce((a,x)=>a+x.t,0)/priced.reduce((a,x)=>a+x.n,0)):'–'}</td></tr>
+    <tr><td>Ordini chiusi dal creatore</td><td>${sess.length?Math.round(arch/sess.length*100)+'%':'–'}</td></tr>
+  </tbody></table>`;
+}
+
+/* Grafico a barre verticali: una serie, tooltip al passaggio, tabella dei numeri */
+function bars(sel,labels,vals,fmt,tickEvery){
+  const el=$(sel),W=560,H=230,L=40,R=8,T=10,Bm=30,n=vals.length;
+  if(!vals.some(v=>v>0)){el.innerHTML='<p class="empty">Ancora nessun dato nel periodo.</p>';return}
+  const mx=Math.max(1,...vals),step=nice(mx),top=Math.ceil(mx/step)*step;
+  const pw=W-L-R,ph=H-T-Bm,bw=pw/n,gap=Math.min(2,bw*.2),y=v=>T+ph-v/top*ph;
+  let g='';for(let v=0;v<=top;v+=step)g+=`<line class="${v?'gl':'bl'}" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${nf.format(v)}</text>`;
+  const every=tickEvery||Math.max(1,Math.ceil(n/5));
+  let b='';vals.forEach((v,i)=>{const x=L+i*bw+gap/2,w=Math.max(1,bw-gap),h=v/top*ph,r=Math.min(4,w/2,h);
+    const path=h>0?`M${x},${T+ph}V${T+ph-h+r}Q${x},${T+ph-h} ${x+r},${T+ph-h}H${x+w-r}Q${x+w},${T+ph-h} ${x+w},${T+ph-h+r}V${T+ph}Z`:'';
+    b+=`<g data-i="${i}"><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${ph}"/>${path?`<path class="m" d="${path}"/>`:''}</g>`;
+    if(i%every===0)b+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${esc(labels[i])}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(el.previousElementSibling.previousElementSibling.textContent)}">${g}${b}</svg><div class="tip"></div>
+  <details><summary>Vedi i numeri</summary><table><tbody>${vals.map((v,i)=>v?`<tr><td>${esc(labels[i])}</td><td>${nf.format(v)}</td></tr>`:'').join('')}</tbody></table></details>`;
+  const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+  svg.addEventListener('pointermove',e=>{const gEl=e.target.closest('g[data-i]');if(!gEl){tip.classList.remove('on');return}
+    const i=+gEl.dataset.i,box=svg.getBoundingClientRect(),sx=box.width/W;
+    tip.textContent=`${labels[i]}: ${fmt(vals[i])}`;tip.style.left=(L+(i+.5)*bw)*sx+'px';tip.style.top=y(vals[i])*sx+'px';tip.classList.add('on')});
+  svg.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+}
+function nice(m){const raw=m/4,p=10**Math.floor(Math.log10(raw)),k=raw/p;return Math.max(1,(k<=1?1:k<=2?2:k<=5?5:10)*p)}
+/* Barre orizzontali con etichetta e valore scritto */
+function hbars(sel,rows,unit){
+  const el=$(sel);rows=rows.filter(r=>r[1]>0);
+  if(!rows.length){el.innerHTML='<p class="empty">Ancora nessun dato nel periodo.</p>';return}
+  const mx=Math.max(...rows.map(r=>r[1]));
+  el.innerHTML=`<div class="hb">${rows.map(([l,v])=>`<span class="lb" title="${esc(l)}">${esc(l)}</span><span class="tr" title="${esc(l)}: ${nf.format(v)} ${unit}"><i style="width:${v/mx*100}%"></i></span><span class="v">${nf.format(v)}</span>`).join('')}</div>`;
+}
+</script>
+</body>
+</html>

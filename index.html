@@ -558,7 +558,8 @@ async function initStore(){
       addOrder:(id,o)=>f.addDoc(oc(id),o),
       delOrder:(id,oid)=>f.deleteDoc(f.doc(db,'sessions',id,'orders',oid)),
       update:(id,p)=>f.updateDoc(sd(id),p),
-      async remove(id){const q=await f.getDocs(oc(id));for(const d of q.docs)await f.deleteDoc(d.ref);await f.deleteDoc(sd(id))}};
+      async remove(id){const q=await f.getDocs(oc(id));for(const d of q.docs)await f.deleteDoc(d.ref);await f.deleteDoc(sd(id))},
+      bump(p){const u={};for(const[k,v]of Object.entries(p))u[k]=f.increment(v);return f.setDoc(f.doc(db,'stats',dayKey()),u,{merge:true}).catch(()=>{})}};
   }else{
     $('#demoNote').hidden=false;
     const D=LS.get('pz-demo',{s:{},o:{}}),L=new Set(),rid=()=>Math.random().toString(36).slice(2,12);
@@ -573,9 +574,14 @@ async function initStore(){
       async addOrder(id,o){(D.o[id]??={})[rid()]=o;save()},
       async delOrder(id,oid){delete D.o[id][oid];save()},
       async update(id,p){const s=D.s[id];for(const[k,v]of Object.entries(p)){const[a,b]=k.split('.');if(b)(s[a]??={})[b]=v;else s[a]=v}save()},
-      async remove(id){delete D.s[id];delete D.o[id];save()}};
+      async remove(id){delete D.s[id];delete D.o[id];save()},
+      async bump(){}};
   }
 }
+/* Statistiche anonime: solo contatori giornalieri, nessun dato personale */
+function dayKey(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `d${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`}
+const APPMODE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function countVisit(){const k=dayKey();if(LS.get('pz-seen','')===k)return;LS.set('pz-seen',k);const p={v:1};if(APPMODE)p.va=1;if(!LS.get('pz-first',0)){LS.set('pz-first',1);p.n=1}S.bump(p)}
 
 /* ---------- le mie sessioni (su questo dispositivo) ---------- */
 const mine=()=>LS.get('pz-mine',[]);
@@ -639,6 +645,7 @@ $('#create').addEventListener('click',async()=>{
   try{
     const pz=pizzeriaData();
     const id=await S.create({cat:CAT,brand:d.brandList?$('#nBrand').value:'',title,place:pz?pz.name:'',pizzeria:pz,time:$('#nTime').value,owner:S.uid,status:'open',created:Date.now(),exp:EXP(),menu:menuArr,prices});
+    S.bump({s:1,['s_'+CAT]:1});
     LS.set('pz-draft-'+CAT,null);remember(id,title,true,CAT);clearPick();$('#nPlace').value='';$('#nPhone').value='';go(id);toast('Sessione creata: ora invita il gruppo');
   }catch(e){toast('Creazione non riuscita: controlla la connessione')}
   $('#create').disabled=false;
@@ -862,6 +869,7 @@ $('#save').addEventListener('click',async()=>{
     if(Object.keys(patch).length)await S.update(sid,patch);
     const was=editing;
     await S.addOrder(sid,{name,uid:S.uid,ts:was?was.ts:Date.now(),items:cart.map(c=>({k:c.k,q:c.q,note:c.note.trim()})),exp:EXP()});
+    if(!was){const q=cart.reduce((t,c)=>t+c.q,0);S.bump({o:1,i:Math.min(q,50),['o_'+CAT]:1})}
     if(was){try{await S.delOrder(sid,was.id)}catch(e){}}
     endEdit();cart=[];renderCart();renderMenu();toast(was?'Ordine aggiornato':'Ordine aggiunto alla lista');
   }catch(e){toast('Non salvato: la sessione potrebbe essere chiusa')}
@@ -1170,7 +1178,7 @@ const here=()=>{const u=new URLSearchParams(location.search);return [u.get('s'),
 $('#back').addEventListener('click',e=>{e.preventDefault();go(null)});
 addEventListener('popstate',()=>route(...here()));
 
-try{await initStore()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p class="note" style="margin:16px">Connessione al database non riuscita. Controlla la configurazione Firebase e il dominio autorizzato.</p>');throw e}
+try{await initStore();countVisit()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p class="note" style="margin:16px">Connessione al database non riuscita. Controlla la configurazione Firebase e il dominio autorizzato.</p>');throw e}
 route(...here());
 </script>
 <style>
