@@ -154,20 +154,24 @@ Enjoy Menu Salato|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Menù per bambini: piadi
 Enjoy Menu Salato con Patatine Fritte|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Menù per bambini: piadina baby salata, patatine baby, bibita e gioco|
 Enjoy Menu Dolce|combo:piadina:#5d3a1a:d|Menù per bambini: piadina baby dolce, bibita e gioco|
 Enjoy Menu Salato Grande|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Piadina salata, bibita e gioco|
+Enjoy Menu Salato Grande con Patatine Fritte|combo:piadina:#f3a3a3,#fff6dc:#0f766e|Piadina salata, patatine baby, bibita e gioco|
+Menu Coccole x4|cake:#8d6e63|Quattro dolcetti Coccole (composizione secondo il locale)|
 Enjoy Menu Dolce Grande|combo:piadina:#5d3a1a:d|Piadina dolce, bibita e gioco|
 #Le classiche
 La Leggerezza|piadina:#e8a0a8,#fff6dc,#6db33f|Disponibile come piadina o rotolo: indicalo nelle note|
 La Provenzale|piadina:#f3a3a3,#fff6dc,#e04a32|Disponibile come piadina o rotolo|
 La Belpaese|piadina:#e8a0a8,#f7d774|Disponibile come piadina o rotolo|
 L'Emilia|piadina:#c0392b,#fff6dc|Disponibile come piadina o rotolo|
-La Fiammante|piadina:#a3261b,#f7d774,#e04a32|Disponibile come piadina o rotolo|
 La Leggenda|piadina:#e8a0a8,#fff6dc,#6db33f|Disponibile come piadina o rotolo|
 La Schietta|piadina:#fff6dc,#6db33f,#c0392b|Provola affumicata, lattuga, salame. Disponibile come piadina o rotolo|
 Crea la tua Piadina|piadina:#f3a3a3,#fff6dc,#6db33f|Piadina o rotolo con ingredienti a scelta|
 #Le gustose
 La Grintosa|piadina:#f3a3a3,#f7d774,#7cb342,#b5442f|Prosciutto cotto, maionese, rucola, Parmigiano Reggiano, cipolla rossa caramellata, bacon. Disponibile come piadina o rotolo|
 La Golosa|piadina:#e8a0a8,#fff6dc,#f49b6c,#6db33f|Mozzarella, prosciutto crudo, salsa cocktail, lattuga, mazzancolle. Disponibile come piadina o rotolo|
-La Dorata|piadina:#fff6dc,#7cb342,#6db33f,#f7d774|Mozzarella, zucchine grigliate, lattuga, frittata. Disponibile come piadina o rotolo|
+La Radiosa|piadina:#f3a3a3,#f7d774,#6db33f,#8e3b46|Prosciutto cotto, provola affumicata, rucola, crema di caponata. Disponibile come piadina o rotolo (edizione limitata)|
+La Straordinaria|piadina:#ffffff,#e8a0a8,#7cb342,#e04a32|Mozzarella di bufala, prosciutto crudo, zucchine grigliate, pomodoro, rucola. Disponibile come piadina o rotolo|
+La San Francisco|piadina:#f4774f,#6db33f,#9ccc65,#ffffff|Salmone, lattuga, crema di avocado, formaggio cremoso. Disponibile come piadina o rotolo|
+L'Allegra|piadina:#f3a3a3,#6db33f,#fff6dc,#b5442f|Prosciutto cotto, rucola, brie, cipolla rossa caramellata. Disponibile come piadina o rotolo|
 La Regina Polpetta con Polpette di Carne|rotolo:#8d6e63,#f7d774,#e5c98f|Rotolo con salsa boscaiola, polpette di carne, Asiago, crema di patate arrosto (edizione limitata)|
 La Regina Polpetta con Polpette di Zucca|rotolo:#e65100,#f7d774,#e5c98f|Rotolo con salsa boscaiola, polpette di zucca, Asiago, crema di patate arrosto (edizione limitata)|
 La Montagna|piadina:#8d6e63,#f7d774|Disponibile come piadina o rotolo|
@@ -177,7 +181,6 @@ La Rustica|piadina:#a1662f,#fff6dc,#7cb342|Disponibile come piadina o rotolo|
 La Semplice|piadina:#f3a3a3,#fff6dc|Disponibile come piadina o rotolo|
 L'Appetitosa|piadina:#c0392b,#f7d774|Disponibile come piadina o rotolo|
 La Mediterranea|piadina:#e04a32,#fff6dc,#6db33f|Disponibile come piadina o rotolo|
-La Spensierata|piadina:#d7b8a0,#6db33f|Disponibile come piadina o rotolo|
 La Piccante|piadina:#a3261b,#e65100|Disponibile come piadina o rotolo|
 La Sobrietà|piadina:#e8a0a8,#6db33f|Disponibile come piadina o rotolo|
 La Piacevole|piadina:#f3a3a3,#f7d774,#6db33f|Disponibile come piadina o rotolo|
@@ -185,8 +188,8 @@ La Piacevole|piadina:#f3a3a3,#f7d774,#6db33f|Disponibile come piadina o rotolo|
 Il Parmipollo|rotolo:#d9a441,#f7d774,#6db33f|Rotolo con pollo|
 Il Papripollo|rotolo:#d9a441,#e65100,#6db33f|Rotolo con pollo|
 Il Patapollo|rotolo:#d9a441,#f2c14e|Rotolo con pollo|
+L'Avopollo|rotolo:#d9a441,#9ccc65,#e04a32|Rotolo con filetto di pollo, crema di avocado, maionese, lattuga, pomodoro|
 #Le vegetariane
-La Filante|piadina:#fff6dc,#f7d774,#e04a32|Vegetariana, disponibile come piadina o rotolo|
 La Supergreen|rotolo:#6db33f,#9ccc65,#fff6dc|Rotolo vegetariano|
 La Cecilia|piadina:#7cb342,#6db33f,#6d4c41,#e5c98f|Zucchine grigliate, lattuga, melanzane condite, olio e limone, hummus. Disponibile come piadina o rotolo|
 #Le insalatone
@@ -194,7 +197,6 @@ La Pollo - Insalatona|salad:#6db33f:#d9a441,#e04a32,#9ccc65|Insalatona con pollo
 La Tonno - Insalatona|salad:#6db33f:#d7b8a0,#e04a32,#fdd835|Insalatona con tonno|
 La Green - Insalatona|salad:#6db33f:#9ccc65,#e04a32,#fff6dc|Insalatona vegetariana|
 La Bufala - Insalatona|salad:#6db33f:#ffffff,#6d4c41,#e04a32|Insalata, mozzarella di bufala, melanzane condite, olive, pomodoro datterino|
-La Frittata - Insalatona|salad:#6db33f:#f7d774,#ffffff,#b5442f,#e04a32|Insalata, frittata, bocconcini di mozzarella, bacon, pomodoro datterino|
 Crea la tua Insalatona|salad:#6db33f:#9ccc65,#e04a32,#f7d774|Insalatona con ingredienti a scelta|
 #Dolci, fritti e bibite
 Piadina grande con Nutella|piadina:#5d3a1a:d|Piadina con crema alle nocciole|
@@ -202,6 +204,13 @@ Piadina baby con Nutella|piadina:#5d3a1a:d|Piadina piccola con crema alle noccio
 Piadina Dolce Torta di Mele|piadina:#e5c98f:d|Composta di mele, crumble di biscotto, cannella|
 Piadina Dolce Dubai Style|piadina:#93c47d:d|Crema di pistacchio, pasta kataifi, Nutella|
 Piadina Dolce Cheesecake ai Mirtilli|piadina:#5e35b1:d|Composta di mirtilli, crumble di biscotto, ricotta|
+Coccola Dubai Style|cake:#93c47d|Tortina monoporzione|
+Coccola Tiramisù|cake:#8d6e63|Tortina monoporzione|
+Coccola Delizia al Limone|cake:#fdd835|Tortina monoporzione|
+Coccola Cacao e Lampone|cake:#c2185b|Tortina monoporzione|
+Dessert 3 Cioccolati|cake:#3e2723|Dolce al cucchiaio|
+Mascarpone ai Frutti di Bosco|cake:#8e44ad|Dolce al cucchiaio|
+Tiramisù|cake:#8d6e63|Dolce al cucchiaio|
 Patatine fritte|fries:#0f766e|Patatine fritte|
 Acqua|bottle||
 Coca-Cola|drink:#c8102e||
@@ -210,6 +219,17 @@ Fanta|drink:#f57c00||
 Sprite|drink:#2e9e4f||
 Estathè Limone|drink:#e0c33a||
 Estathè Pesca|drink:#f0a35a||
+FuzeTea Pesca e Rosa|drink:#f0a35a||
+FuzeTea Limone e Lemongrass|drink:#e0c33a||
+Aranciata|bottle:#f57c00||
+Aranciata Amara|bottle:#ef6c00||
+Aranciata Rossa|bottle:#c62828||
+Limonata|bottle:#fdd835||
+Chinotto|bottle:#3e2723||
+Gazzosa|bottle:#d6eef8||
+Red Bull|can:#1a4fa0:#c0c0c0||
+Birra Ichnusa Non Filtrata|bottle:#e2b33c||
+Birra S. Gabriel Rossa|bottle:#b5442f||
 Birra Menabrea|bottle:#e2b33c||
 Bibita in lattina|can:#c8102e||`,
 'Altro':`#Menu
@@ -278,6 +298,10 @@ McMenu 5 McCrunchy Chicken Strips|combo:strips:#da291c|5 McCrunchy Chicken Strip
 McMenu 12 Chicken Wings per due|combo:wings|12 Chicken Wings con patatine e bibite per due persone (composizione secondo il locale)|
 Happy Meal|combo:burger:cp:x|Menu per bambini: panino o nuggets, contorno, bibita e sorpresa|
 McFamily Meal|combo:bucket:#da291c|Menu in compagnia per più persone (composizione secondo il locale)|
+Menu Mamma, ho perso l'aereo|combo:burger:lpcmlp|Panino o 6 Chicken McNuggets a scelta, McShaker Fries Pizza, bibita e calze natalizie (edizione limitata di Natale)|
+2 McMenu Large + 6 Chicken McNuggets|combo:burger:lpcmlp|Due McMenu Large e 6 Chicken McNuggets da condividere|
+Menu Insalata pollo croccante e Parmigiano Reggiano|salad:#6db33f:#d9a441,#f7d774|Insalata con pollo croccante e Parmigiano Reggiano, con bibita|
+Menu Insalata Mista|salad:#6db33f:#e04a32,#ff8a3d,#9ccc65|Insalata mista con bibita|
 #Panini di manzo
 Big Mac|burger:lpcmlp|Due hamburger di manzo, salsa Big Mac, lattuga, cheddar, cetriolini e cipolla, pane al sesamo con fetta centrale|
 Big Tasty|burger:ltcp|Hamburger di manzo, salsa Big Tasty, formaggio, lattuga, pomodoro, cipolla|
@@ -302,8 +326,9 @@ Filet-O-Fish|burger:scf:x|Filetto di pesce impanato, formaggio, salsa tartara|
 Filet-O-Fish Deluxe|burger:ltcf||
 McCrunchy Chicken|burger:ltk||
 McCrunchy Chicken Bacon|burger:bltk||
+McCrunchy Chicken Bacon Cajun Ranch|burger:sbtlk|Filetto di pollo croccante, bacon, lattuga iceberg, pomodoro, salsa Cajun Ranch|
 Double Chicken BBQ|burger:sckck|Due filetti di pollo, formaggio, salsa barbecue|
-McWrap|wrap||
+McWrap pollo croccante e Parmigiano Reggiano|wrap:#d9a441,#6db33f,#f7d774|Pollo croccante e Parmigiano Reggiano|
 Crispy McWrap|wrap:#d9a441,#6db33f,#e04a32||
 McToast|toast:#f4c430|Prosciutto cotto e formaggio|
 Mac&Cheese Bites|bites:#f0b54a|Edizione limitata di Natale|
@@ -311,6 +336,7 @@ Chicken McNuggets 6 pezzi|nuggets:#da291c|Bocconcini di pollo impanati|
 Chicken McNuggets 9 pezzi|nuggets:#da291c|Bocconcini di pollo impanati|
 Chicken McNuggets 20 pezzi|nuggets:#da291c|Bocconcini di pollo impanati|
 McCrunchy Chicken Strips|strips:#da291c|Filetti di pollo croccanti|
+Snacking box con 3 McCrunchy Chicken Strips|strips:#da291c||
 Chicken Wings|wings||
 #Patatine
 Patatine piccole|fries:#da291c||
@@ -319,14 +345,21 @@ Patatine grandi|fries:#da291c||
 Le Ricche Fries Cheddar|fries:#da291c:#f4c430|Patatine con salsa al cheddar|
 Le Ricche Fries Cheese&Bacon|fries:#da291c:#f4c430,#b5442f|Patatine con salsa al formaggio e bacon|
 McShaker Fries Pizza|fries:#da291c:#e04a32|Patatine con condimento al pomodoro, erbe e formaggio (edizione limitata)|
+McShaker Fries Spicy|fries:#da291c:#c62828|Patatine con condimento piccante|
+Crocchette con spinaci e Parmigiano Reggiano|bites:#5f9e3e|Crocchette con spinaci e Parmigiano Reggiano|
 Snack di Parmigiano Reggiano|bites:#f7d774||
 Carotine Baby|sticks||
+#Insalate
+Insalata pollo croccante e Parmigiano Reggiano|salad:#6db33f:#d9a441,#f7d774|Insalata con pollo croccante e Parmigiano Reggiano|
+Insalata Mista|salad:#6db33f:#e04a32,#ff8a3d,#9ccc65||
+Insalata Verde con Pomodori|salad:#6db33f:#e04a32|Insalata verde e pomodori|
 #Dolci
 McFlurry Oreo|sundae:#2b2b2b||
 McFlurry Snickers|sundae:#8d5a2b||
 McFlurry Smarties|sundae:#e53950||
 McFlurry Baci Perugina|sundae:#5d3a1a||
 McFlurry Triple Treat|sundae:#2b2b2b|Gelato alla vaniglia con pezzi di Oreo e Smarties (edizione limitata)|
+McFlurry gusto Dubai Chocolate Style|sundae:#93c47d||
 Sundae caramello|sundae:#c98a3e||
 Sundae cioccolato|sundae:#5d3a1a||
 Cono gelato|cone||
@@ -338,6 +371,12 @@ Tiramisù|cake:#8d6e63||
 Cheesecake con Fragole|cake:#e53950||
 Pancake|pancake||
 Cinnamon Roll|donut||
+Festive Cupcake Yogurt|muffin|Edizione limitata di Natale|
+Festive Cupcake Red Velvet|muffin|Edizione limitata di Natale|
+Torta Cioccolato Multistrato|cake:#3e2723||
+McPops alla crema|bites:#f6e7c1||
+McPops al caramello|bites:#c98a3e||
+Mini Donut|donut||
 #Bibite
 Coca-Cola|drink:#c8102e||
 Coca-Cola Zero|drink:#1b1b1b||
@@ -348,19 +387,26 @@ Acqua|bottle||
 Succo di frutta|drink:#ffb300||
 Spremuta d'arancia|drink:#ff9800||
 McFizz Green Apple|drink:#7cb342||
+McFizz Festive Spice|drink:#c2185b|Edizione limitata di Natale|
+McFizz Sakura|drink:#f8bbd0|Bibita frizzante ai fiori di ciliegio|
+Iced Coconut Matcha Latte|drink:#9ccc65||
 Birra Peroni|can:#1a4fa0:#ffffff||`,
 'Burger King':`#Menu
 Menu Whopper|combo:burger:otlp|Whopper con patatine e bibita|
 Menu Double Whopper|combo:burger:otlpp|Double Whopper con patatine e bibita|
+Menu Triple Whopper|combo:burger:otlppp|Triple Whopper con patatine e bibita|
 Menu Bacon King|combo:burger:bcpbcp|Bacon King con patatine e bibita|
 Menu Bacon King 3.0|combo:burger:bcpbcp|Bacon King 3.0 con patatine e bibita|
+Menu Bacon King 3.0 Spicy|combo:burger:bcpcpcp|Bacon King 3.0 Spicy con patatine e bibita|
 Menu Bacon King Compact|combo:burger:bcp|Bacon King Compact con patatine e bibita|
 Menu Big King|combo:burger:lcpmp|Big King con patatine e bibita|
 Menu Big King XXL|combo:burger:lcpmcp|Big King XXL con patatine e bibita|
 Christmas King - menu|combo:burger:obcp|Christmas King con patatine e bibita (edizione limitata di Natale)|
 Chicken Christmas King - menu|combo:burger:obck|Chicken Christmas King con patatine e bibita (edizione limitata di Natale)|
 Menu Asian Fusion King|combo:burger:sop|Asian Fusion King con patatine e bibita|
+Menu Asian Fusion King Chicken|combo:burger:sok|Asian Fusion King Chicken con patatine e bibita|
 Menu Spicy King|combo:burger:scp|Spicy King con patatine e bibita|
+Menu Spicy King Chicken|combo:burger:sck|Spicy King Chicken con patatine e bibita|
 Menu The Parmigiano Reggiano Burger|combo:burger:cp|The Parmigiano Reggiano Burger con patatine e bibita|
 Cheese King - Menu|combo:burger:obcp|Cheese King con patatine e bibita|
 Menu Bronx Steakhouse|combo:burger:obcp|Bronx Steakhouse con patatine e bibita|
@@ -368,11 +414,24 @@ Menu Crazy Cheese BBQ|combo:burger:ccp|Crazy Cheese BBQ con patatine e bibita|
 Menu Crazy Cheese BBQ Chicken|combo:burger:cck|Crazy Cheese BBQ Chicken con patatine e bibita|
 Menu Double Cheese King|combo:burger:cpcp:x|Double Cheese King con patatine e bibita|
 Menu Chicken Royale|combo:burger:lk|Chicken Royale con patatine e bibita|
+Menu Chicken Royale Bacon Cheese|combo:burger:bck|Chicken Royale Bacon Cheese con patatine e bibita|
+Menu Double Chicken Royale Bacon Cheese|combo:burger:bckbck|Double Chicken Royale Bacon Cheese con patatine e bibita|
+Menu Chicken Bacon King|combo:burger:bckk|Chicken Bacon King con patatine e bibita|
 Menu Crispy Chicken|combo:burger:ltk|Crispy Chicken con patatine e bibita|
 Menu Chicken Krispper|combo:burger:ltk|Chicken Krispper con patatine e bibita|
+Menu Double Chicken Krispper|combo:burger:ltkk|Double Chicken Krispper con patatine e bibita|
+Menu Double Chicken Crazy Cheese BBQ|combo:burger:sckck|Double Chicken Crazy Cheese BBQ con patatine e bibita|
 Menu Wrap di Pollo Croccante|combo:wrap:#d9a441,#6db33f|Wrap di Pollo Croccante con patatine e bibita|
 Menu Spicy Wrap|combo:wrap:#d9a441,#f4c430,#e04a32|Spicy Wrap con patatine e bibita|
 Menu Krispper Tenders x4|combo:strips:#d62300|4 Krispper Tenders con patatine e bibita|
+Menu Whopper Plant Based|combo:burger:otlv|Whopper Plant Based con patatine e bibita|
+Menu Bacon King Plant Based|combo:burger:bcvbcv|Bacon King Plant Based con patatine e bibita|
+Menu Bacon King 3.0 Plant Based|combo:burger:bcvbcv|Bacon King 3.0 Plant Based con patatine e bibita|
+Menu Bronx Steakhouse Plant Based|combo:burger:obcv|Bronx Steakhouse Plant Based con patatine e bibita|
+Menu Crazy Cheese BBQ Plant Based|combo:burger:ccv|Crazy Cheese BBQ Plant Based con patatine e bibita|
+Menu Spicy King Plant Based|combo:burger:scv|Spicy King Plant Based con patatine e bibita|
+Menu Asian Fusion King Plant Based|combo:burger:sov|Asian Fusion King Plant Based con patatine e bibita|
+Menu Nugget Burger|combo:burger:sk:x|Nugget Burger con patatine e bibita|
 Burger Together (2 menu medi)|combo:burger:otlp|Due menu medi da condividere (composizione secondo il locale)|
 King Junior|combo:burger:cp:x|Menu per bambini (composizione secondo il locale)|
 Snackbox|combo:nuggets:#d62300|Box di snack misti (composizione secondo il locale)|
@@ -385,6 +444,7 @@ Bacon King|burger:bcpbcp|Due hamburger di manzo alla griglia, bacon croccante, c
 Bacon King 3.0|burger:bcpbcp||
 Bacon King 3.0 Smokey|burger:bcpbcp||
 Bacon King 3.0 Spicy|burger:bcpcpcp|Tre hamburger di manzo alla griglia, tre fette di cheddar, bacon|
+Bacon King Compact|burger:bcp||
 Christmas King|burger:obcp|Manzo alla griglia, formaggio fuso, bacon, cipolle croccanti, senape al miele (edizione limitata di Natale)|
 Asian Fusion King|burger:sop|Manzo alla griglia, coleslaw di cavolo rosso, cipolle croccanti, salsa teriyaki|
 Spicy King Beef|burger:scp|Manzo alla griglia, cheddar fuso, salsa algerina piccante|
@@ -424,22 +484,34 @@ King Nuggets|nuggets:#d62300||
 Chicken Strips|strips:#d62300||
 Chicken Wings|wings||
 Plant Based Nuggets|nuggets:#2e7d32||
+#Plant Based
+Whopper Plant Based|burger:otlv|Versione vegetale del Whopper|
+Bacon King Plant Based|burger:bcvbcv|Versione vegetale del Bacon King|
+Bacon King 3.0 Plant Based|burger:bcvbcv|Versione vegetale del Bacon King 3.0|
+Bronx Steakhouse Plant Based|burger:obcv|Versione vegetale del Bronx Steakhouse|
+Crazy Cheese BBQ Plant Based|burger:ccv|Versione vegetale del Crazy Cheese BBQ|
+Spicy King Plant Based|burger:jscv|Burger vegetale, formaggio, salsa algerina piccante, jalapeño|
+Asian Fusion King Plant Based|burger:sov|Burger vegetale, coleslaw di cavolo rosso, cipolle croccanti, salsa teriyaki|
 #Patatine e snack
 Patatine|fries:#d62300||
 Bacon King Fries|fries:#d62300:#f4c430,#b5442f||
 Onion Cheese Fries|fries:#d62300:#f4c430,#efe6f5||
 Bacon Mayo Fries|fries:#d62300:#fff6d8,#b5442f||
+Chili Cheese Fries|fries:#d62300:#f4c430,#a3261b||
 Onion Rings|rings||
 Chili Cheese Bites|bites:#f0a830||
 Fries Box|fries:#d62300|Secchiello di patatine formato XXL|
 #Dolci
 King Fusion Oreo|sundae:#2b2b2b||
 King Fusion Nutella|sundae:#5d3a1a||
+King Fusion Raspberry Cheesecake|sundae:#e53950||
 Crown Caramel Soufflé|cake:#c98a3e||
 Pancake alla nocciola|pancake||
 Mini Churros|sticks|6 mini churros|
 Mini Churros con cioccolato|sticks|6 mini churros con topping al cioccolato|
 Mini Churros con pistacchio|sticks|6 mini churros con topping al pistacchio|
+Mini Churros con Nutella e gelato|sticks|Mini churros con Nutella e gelato|
+Burger con Nutella|burger:s:x|Panino dolce con Nutella|
 Ben & Jerry's Cookie Dough|sundae:#c98a3e||
 Ben & Jerry's Choco Fudge Brownie|sundae:#5d3a1a||
 #Bibite
@@ -455,6 +527,14 @@ Red Bull|can:#1a4fa0:#c0c0c0||
 Birra|can:#e2b33c:#ffffff||`,
 'KFC':`#Menu
 Box Meal|combo:bucket:#a3080c|Menu con pollo, contorno e bibita (composizione secondo il locale)|
+Box Meal Doom Burger|combo:burger:lsck|Doom Burger, 1 tender croccante, patatine grandi, maionese verde affumicata e bibita (edizione limitata fino al 5 gennaio 2027)|
+Box Meal Double Doom Burger|combo:burger:lsckk|Double Doom Burger con contorni e bibita (edizione limitata fino al 5 gennaio 2027)|
+Box Meal Colonel's Burger|combo:burger:lk|Colonel's Burger, 2 tender croccanti, salsa, patatine grandi e bibita|
+Box Meal Kentucky Cheese and Bacon|combo:burger:bck|Kentucky Cheese and Bacon con contorni e bibita|
+Box Meal Kentucky BBQ & Bacon|combo:burger:sbk|Kentucky BBQ & Bacon con contorni e bibita|
+Box Meal Classic Original|combo:burger:lk:x|Classic Original con contorni e bibita|
+Box Meal Classic Original Spicy|combo:burger:ltsk|Classic Original Spicy con contorni e bibita|
+Box Meal Twister Cheese and Bacon|combo:wrap:#d9a441,#f4c430,#b5442f|Twister Cheese and Bacon con contorni e bibita|
 Menu per Uno|combo:strips:#a3080c|Menu individuale (composizione secondo il locale)|
 Menu per Due|combo:bucket:#a3080c|Menu da condividere in due (composizione secondo il locale)|
 Bucket x2 Menu Large|combo:bucket:#a3080c|Bucket con due menu large (composizione secondo il locale)|
@@ -462,18 +542,45 @@ Junior Box Meal|combo:nuggets:#a3080c|Menu per bambini|
 Menu Doom Burger|combo:burger:lsck|Doom Burger con contorno e bibita (edizione limitata fino al 5 gennaio 2027)|
 Menu Double Doom Burger|combo:burger:lsckk|Double Doom Burger con contorno e bibita (edizione limitata fino al 5 gennaio 2027)|
 Menu Doom Bucket 4 Tender Croccanti|combo:strips:#2b2b2b|Doom Bucket con contorno e bibita (edizione limitata fino al 5 gennaio 2027)|
+Menu Doom Bucket 5 Alette Piccanti|combo:wings:#b5442f|Doom Bucket con contorno e bibita (edizione limitata fino al 5 gennaio 2027)|
 Menu Colonel's Burger|combo:burger:lk|Colonel's Burger con contorno e bibita|
 Menu Double Colonel's Burger|combo:burger:lkk|Double Colonel's Burger con contorno e bibita|
 Menu Double Down|combo:burger:sbck|Double Down con contorno e bibita|
 Menu Classic Original|combo:burger:lk:x|Classic Original con contorno e bibita|
+Menu Classic Original Spicy|combo:burger:ltsk|Classic Original Spicy con contorno e bibita|
+Menu Classic Veggie|combo:burger:lv:x|Classic Veggie con contorno e bibita|
 Menu Double Crispy Fillet|combo:burger:lkk|Double Crispy Fillet con contorno e bibita|
+Menu Double Crispy Fillet BBQ|combo:burger:lsckk|Double Crispy Fillet BBQ con contorno e bibita|
 Menu 4 Tender Croccanti|combo:strips:#a3080c|4 Tender Croccanti con contorno e bibita|
+Menu 4 Nuggets + 3 Tender Croccanti|combo:strips:#a3080c|4 nuggets e 3 tender con contorno e bibita|
+Menu 2 Tender Croccanti + 3 Alette Piccanti|combo:strips:#a3080c|2 tender e 3 alette piccanti con contorno e bibita|
+Menu 9 Nuggets + 1 Salsa|combo:nuggets:#a3080c|9 nuggets e una salsa con contorno e bibita|
+Menu 10 Tender Croccanti|combo:bucket:#a3080c|10 tender da condividere in due (composizione secondo il locale)|
+Menu 14 Alette Piccanti|combo:bucket:#a3080c|14 alette piccanti da condividere in due (composizione secondo il locale)|
+Menu 20 Nuggets|combo:bucket:#a3080c|20 nuggets, 2 salse, 2 contorni e 2 bibite|
+Menu 6 Pezzi di Pollo con l'osso|combo:bucket:#a3080c|6 pezzi di pollo da condividere in due (composizione secondo il locale)|
+Menu 8 Nuggets + 6 Tender Croccanti|combo:bucket:#a3080c|8 nuggets e 6 tender da condividere in due (composizione secondo il locale)|
+Menu 6 Alette Piccanti + 4 Tender Croccanti|combo:bucket:#a3080c|6 alette piccanti e 4 tender da condividere in due (composizione secondo il locale)|
+Menu 4 Alette Piccanti + 2 Tender Croccanti + 2 Pezzi di Pollo con l'osso|combo:bucket:#a3080c|Bucket misto da condividere in due (composizione secondo il locale)|
+Party Bucket Combo|combo:bucket:#a3080c|Un bucket croccante e uno piccante da condividere (composizione secondo il locale)|
+All-in Combo|combo:bucket:#a3080c|Bucket misto da condividere (composizione secondo il locale)|
+Crispy Combo|combo:bucket:#a3080c|Pollo croccante da condividere (composizione secondo il locale)|
+Spicy Combo|combo:bucket:#a3080c|Pollo piccante da condividere (composizione secondo il locale)|
 Party Box Chicken Version|combo:bucket:#a3080c|9 tender, 12 alette piccanti e 5 salse|
 Party Box Burger Version|combo:bucket:#a3080c|3 burger Crispy Fillet, 3 patatine medie e 5 salse|
+Party Box Tender Version|combo:bucket:#a3080c|9 tender, 3 patatine medie e 5 salse|
+Party Box Complete Version|combo:bucket:#a3080c|3 burger Crispy Fillet, patatine medie, 6 cheese bites, 6 nuggets e 5 salse|
 Beer Combo per 1 persona|combo:nuggets:#a3080c|6 nuggets, 4 alette piccanti, un contorno e una birra|
 Beer Combo per 2 persone|combo:bucket:#a3080c|6 alette piccanti, 4 tender, 2 Crispy Fillet, 2 patatine e 2 birre|
 Menu Kentucky Cheese and Bacon|combo:burger:bck|Kentucky Cheese and Bacon con contorno e bibita|
+Menu Double Kentucky Cheese and Bacon|combo:burger:bckbck|Double Kentucky Cheese and Bacon con contorno e bibita|
+Menu Kentucky BBQ & Bacon|combo:burger:sbk|Kentucky BBQ & Bacon con contorno e bibita|
+Menu Double Kentucky BBQ & Bacon|combo:burger:sbkk|Double Kentucky BBQ & Bacon con contorno e bibita|
 Menu Twister|combo:wrap:#d9a441,#6db33f,#e04a32|Twister con contorno e bibita|
+Menu Twister Veggie|combo:wrap:#6f8f3a,#6db33f,#e04a32|Twister Veggie con contorno e bibita|
+Krunchy Mug + Twister Cheese&Bacon|combo:wrap:#d9a441,#f4c430,#b5442f|Twister Cheese&Bacon, patatine piccole, salsa, bibita e tazza da collezione|
+Krunchy Mug + Twister Crispy|combo:wrap:#d9a441,#6db33f|Twister Crispy con tazza da collezione (composizione secondo il locale)|
+Krunchy Mug + 5 Alette Piccanti|combo:wings:#b5442f|5 alette piccanti con tazza da collezione (composizione secondo il locale)|
 Sando Teriyaki Menu|combo:burger:lsk|Sando Teriyaki Burger con contorno e bibita|
 Menu 5 Alette Piccanti|combo:wings:#b5442f|5 alette piccanti con contorno e bibita|
 #Burger e panini
@@ -640,6 +747,7 @@ Birra analcolica|can:#5d8aa8:#ffffff|`
 poke:{t:'Stasera Poke?',e:'🥗',short:'poke',unit:'prodotti',place:'Pokeria',at:'in pokeria',q:'poke',gt:'',def:'Poke di stasera',note:'Note (base, salse, senza sesamo…)',sub:'Bowl di salmone, tonno, pollo, veggie…',fall:'poke',
 brands:{
 'I Love Poke':`#Menu
+Combo Menù Poke|combo:poke:#f4774f,#9ccc65,#ffb300,#7cb342|Un top poke a scelta, un contorno e acqua|
 Capitan Polletto Menu|combo:poke:#d9a441,#e53935,#fdd835,#ff8a3d,#7cb342|Menu kids con la bowl Capitan Polletto (composizione secondo il locale)|
 Piovono polpettine Menu|combo:poke:#8d6e63,#e53935,#fdd835,#ff8a3d,#7cb342|Menu kids con la bowl Piovono polpettine (composizione secondo il locale)|
 #Top poke
@@ -651,6 +759,9 @@ Tartar salmone|poke:#f4774f,#9ccc65,#e53935,#ffffff|Riso bianco, tartare di salm
 Salmone Teriyaki|poke:#f4774f,#9ccc65,#8e44ad,#ffb300,#aed581|Riso bianco, salmone, avocado, cavolo rosso, mango, cetriolo, salsa teriyaki, sesamo|
 Piovono Polpette|poke:#8d6e63,#e53935,#aed581,#ffffff:#e5c98f|Cous cous, hummus di ceci, polpette di soia, pomodorini, cetriolo, feta, salsa allo yogurt, sesamo|
 Pollo & Avocado|poke:#d9a441,#8e44ad,#ff8a3d,#fdd835,#9ccc65|Riso bianco, bocconcini di pollo, cavolo rosso, carote, mais, avocado, salsa teriyaki, patate croccanti|
+Super Protein|poke:#d9a441,#e5c98f,#ffffff,#7cb342,#ff8a3d:#2b2b35|Riso venere, petto di pollo, ceci, feta, zucchine, carote, salsa allo yogurt, sesamo|
+Gamberi Guacamole|poke:#f49b6c,#7cb342,#fdd835,#e53935,#ff8a3d:#2b2b35|Riso nero, gamberi al vapore, guacamole, mais, pomodorini, carote, salsa agropiccante, sesamo|
+Winter Love|poke:#f49b6c,#ffb300,#9ccc65,#aed581,#ff8a3d:#2b2b35|Riso venere, gamberi, mango, avocado, cetriolo, carote, salsa ponzu, sesamo (edizione limitata)|
 Poke Just Green|poke:#9ccc65,#7cb342,#aed581,#fdd835,#e53935|Basi e 6 ingredienti a scelta, senza proteina|
 Poke Bowl Light|poke:#f4774f,#9ccc65,#7cb342|Basi, 1 proteina e ingredienti a scelta|
 Poke Bowl Regular|poke:#f4774f,#c3283f,#9ccc65,#7cb342|Basi, 2 proteine e ingredienti a scelta|
@@ -662,6 +773,8 @@ Taco Tartare crispy|taco:#f4774f,#e53935,#f2c14e|Tartare di salmone, pomodorini,
 Taco Salmone Teriyaki|taco:#f4774f,#8e44ad|Salmone alla hawaiana, cavolo rosso, salsa teriyaki, sesamo|
 Taco Gamberi Tropicali|taco:#f49b6c,#8e44ad|Gamberi al vapore, cavolo rosso, salsa agrodolce tropicale, sesamo|
 Taco Caprese|taco:#ffffff,#e53935|Feta, pomodorini, salsa teriyaki, sesamo|
+Crea i tuoi Tacos (1 pezzo)|taco:#f4774f,#9ccc65|Taco con ingredienti a scelta|
+Crea i tuoi Tacos (2 pezzi)|taco:#d9a441,#8e44ad|Due tacos con ingredienti a scelta|
 #Kids
 Capitan Polletto|poke:#d9a441,#e53935,#fdd835,#ff8a3d,#7cb342|Riso, bocconcini di pollo, pomodorini, mais, carote, edamame, salsa teriyaki|
 Piovono polpettine|poke:#8d6e63,#e53935,#fdd835,#ff8a3d,#7cb342|Riso, polpette di soia, pomodorini, mais, carote, edamame, salsa teriyaki|
@@ -671,10 +784,22 @@ Hummus chips|nachos:#e5c98f|Hummus di ceci con chips di mais|
 Greek Mix|salad:#ffffff:#ffffff,#e53935,#aed581|Feta, pomodorini, cetriolo|
 Edamame al naturale|edamame|Edamame al vapore con sale|
 Edamame piccante|edamame|Edamame al vapore con sriracha|
-Alghe Wakame|salad:#3d7a2a:#4c8c2b,#2f6b22,#e8d49c|Alghe wakame|`,
-'Poke House':`#Menu
-Combo Cinnamon Toast con Nutella®|combo:poke:#f4774f,#9ccc65,#7cb342,#8e44ad|Due poke bowl e il Cinnamon Toast con Nutella (edizione limitata di Natale)|
-#Poke bowl
+Alghe Wakame|salad:#3d7a2a:#4c8c2b,#2f6b22,#e8d49c|Alghe wakame|
+#Dolci
+Mix Mango e Ananas|poke:#ffb300,#fdd835|Mango e ananas|
+Porzione Ananas|poke:#fdd835|Ananas fresco|
+#Bibite
+Coca-Cola|drink:#c8102e||
+Coca-Cola Zero|drink:#1b1b1b||
+Fuze Tea Limone Zero|drink:#e0c33a||
+Fuze Tea Pesca Zero|drink:#f0a35a||
+Gazzosa Lurisia|bottle:#d6eef8||
+Chinotto Lurisia|bottle:#3e2723||
+Red Bull|can:#1a4fa0:#c0c0c0||
+Acqua naturale|bottle||
+Acqua frizzante|bottle:#a9d6ef||
+Birra Poretti|bottle:#e2b33c||`,
+'Poke House':`#Poke bowl
 Crea la tua Poke (small)|poke:#f4774f,#9ccc65,#7cb342|Bowl da comporre con base, proteina e ingredienti a scelta|
 Crea la tua Poke (medium)|poke:#f4774f,#c3283f,#9ccc65,#7cb342|Bowl da comporre con base, proteine e ingredienti a scelta|
 Crea la tua Poke (large)|poke:#f4774f,#c3283f,#d9a441,#9ccc65,#7cb342|Bowl da comporre con base, proteine e ingredienti a scelta|
@@ -699,12 +824,14 @@ Avocado House Toast|toast:#9ccc65|Pane tostato, avocado, feta sbriciolata, peper
 Avocado Toast Simple|toast:#9ccc65|Pane tostato, avocado, sesamo|
 Zucca & Mandorle|salad:#e65100:#e65100,#e5c98f|Zucca arrosto e mandorle|
 Hummus & Platatine|nachos:#e5c98f|Hummus con chips di platano|
+Guacamole & Platatine|nachos:#7cb342|Guacamole con chips di platano|
 Cinnamon Toast con Nutella®|toast:#5d3a1a|Pane tostato, Nutella vegetale, noci al miele, cannella, scorza d'arancia (edizione limitata di Natale)|
 #Dolci e snack
 Hawaiian Mochi|mochi:#f8bbd0,#fff59d,#c5e1a5|Mini gelati avvolti in pasta di riso (da 1 a 3 pezzi)|
 Mini Fruit Bowl|poke:#ffb300,#7cb342|Mango fresco con lime|
 Barretta Proteica Arachidi & Caramello Salato|sticks||
 Barretta Proteica Cacao & Frutti Rossi|sticks||
+Barretta Proteica Arachidi & Cioccolato Fondente|sticks||
 Chips di Cocco al Cacao|nachos:#6d4c41||
 Edamame Tostati e Salati|edamame||
 #Smoothie e bibite
@@ -715,6 +842,7 @@ Creamy Nutty Fit|shake|Latte d'avena, banana, fiocchi d'avena, burro d'arachidi,
 Acqua di Cocco|bottle:#f6e7c1||
 Vanilla Oat Matcha Latte|drink:#9ccc65||
 Coól Mate|bottle:#7cb342|Bevanda alla yerba mate|
+Guaraná Antarctica|can:#2e7d32:#ffffff|Bibita gassata al guaranà|
 Coca-Cola|drink:#c8102e||
 Coca-Cola Zero|drink:#1b1b1b||
 Estathè al Limone|drink:#e0c33a||
